@@ -34,7 +34,7 @@ import javax.swing.JTable;
 import java.awt.Component;
 
 /**
- * {@code BlankingCellEditor} is a further specialization of
+ * {@code JxBlankingCellEditor} is a further specialization of
  * {@link JxTextFieldCellEditor} to handle cells that need to be blank due to he
  * irrelevance of data in that cell position.
  * <p>

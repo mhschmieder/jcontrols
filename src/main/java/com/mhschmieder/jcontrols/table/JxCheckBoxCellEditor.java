@@ -35,7 +35,7 @@ import javax.swing.JTable;
 import java.awt.Component;
 
 /**
- * {@code CheckBoxCellEditor} is a specialization of {@link JxCellEditor} to
+ * {@code JxCheckBoxCellEditor} is a specialization of {@link JxCellEditor} to
  * customize how Check Boxes are handled in the context of table cells.
  *
  * @version 1.0

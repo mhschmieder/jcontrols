@@ -36,7 +36,7 @@ import java.awt.Color;
 import java.awt.Component;
 
 /**
- * {@code ToggleButtonCellRenderer} is a further specialization of
+ * {@code JxToggleButtonCellRenderer} is a further specialization of
  * {@link JxCellRenderer} to handle cells that host toggle buttons, which we
  * generally want to fill the entire cell and which replace true/false text.
  *

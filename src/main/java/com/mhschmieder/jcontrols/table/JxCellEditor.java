@@ -37,7 +37,7 @@ import javax.swing.JComboBox;
 import javax.swing.JTextField;
 
 /**
- * {@code XCellEditor} is an abstract base class that extends
+ * {@code JxCellEditor} is an abstract base class that extends
  * {@link DefaultCellEditor} for the behavior and look to be used for regular
  * cells vs. row headers (when present).
  *

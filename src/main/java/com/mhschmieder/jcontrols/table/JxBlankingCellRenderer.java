@@ -36,7 +36,7 @@ import java.awt.Color;
 import java.awt.Component;
 
 /**
- * {@code BlankingCellRenderer} is a further specialization of
+ * {@code JxBlankingCellRenderer} is a further specialization of
  * {@link JxTextFieldCellRenderer} to handle cells that need to be blank due to
  * the irrelevance of data in that cell position.
  * <p>

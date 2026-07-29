@@ -36,7 +36,7 @@ import java.awt.Color;
 import java.awt.Component;
 
 /**
- * {@code SpinnerCellRenderer} is a further specialization of
+ * {@code JxSpinnerCellRenderer} is a further specialization of
  * {@link JxCellRenderer} to handle cells that host spinners, which we generally
  * want to fill the entire cell and which replace the current value display.
  *

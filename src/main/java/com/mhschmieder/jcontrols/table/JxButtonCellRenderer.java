@@ -36,7 +36,7 @@ import java.awt.Color;
 import java.awt.Component;
 
 /**
- * {@code ButtonCellRenderer} is a further specialization of
+ * {@code JxButtonCellRenderer} is a further specialization of
  * {@link JxCellRenderer} to handle cells that host regular action buttons, which
  * we generally want to fill the entire cell.
  *

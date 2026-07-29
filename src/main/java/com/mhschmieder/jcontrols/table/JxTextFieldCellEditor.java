@@ -38,7 +38,7 @@ import javax.swing.border.LineBorder;
 import java.awt.Component;
 
 /**
- * {@code TextFieldCellEditor} is a specialization of {@link JxCellEditor} to
+ * {@code JxTextFieldCellEditor} is a specialization of {@link JxCellEditor} to
  * customize how Text Fields are handled in the context of table cells.
  *
  * @version 1.0

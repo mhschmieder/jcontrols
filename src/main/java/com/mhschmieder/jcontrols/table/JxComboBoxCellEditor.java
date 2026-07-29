@@ -36,7 +36,7 @@ import java.awt.Component;
 import java.util.List;
 
 /**
- * {@code ComboBoxCellEditor} is a specialization of {@link JxCellEditor} to
+ * {@code JxComboBoxCellEditor} is a specialization of {@link JxCellEditor} to
  * customize how Combo Boxes are handled in the context of table cells.
  * <p>
  * The Combo Box is user configurable as dynamic, which means that anything the

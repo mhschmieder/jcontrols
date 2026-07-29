@@ -38,7 +38,7 @@ import java.awt.Component;
 import java.awt.Font;
 
 /**
- * {@code XCellRenderer} is a custom base class that extends
+ * {@code JxCellRenderer} is a custom base class that extends
  * {@link DefaultTableCellRenderer} for the behavior and look to be used for
  * regular cells vs. row headers (when present).
  * <p>

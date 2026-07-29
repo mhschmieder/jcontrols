@@ -38,7 +38,7 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 /**
- * {@code NumberCellRenderer} is a further specialization of
+ * {@code JxNumberCellRenderer} is a further specialization of
  * {@link JxTextFieldCellRenderer} to deal with the specifics of numeric text
  * strings. This includes model/view syncing issues with the rendering of
  * positive numbers that may have been typed with the plus sign by the user.

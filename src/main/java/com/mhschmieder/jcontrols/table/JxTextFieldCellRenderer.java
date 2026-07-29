@@ -36,7 +36,7 @@ import java.awt.Color;
 import java.awt.Component;
 
 /**
- * {@code TextFieldCellRenderer} customizes the special {@link JxCellRenderer}
+ * {@code JxTextFieldCellRenderer} customizes the special {@link JxCellRenderer}
  * further in order to focus on rendering aspects that are unique to text.
  *
  * @version 1.0
