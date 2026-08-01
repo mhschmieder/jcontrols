@@ -169,8 +169,8 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
         // We also avoid fonts larger than 12-point, as Nimbus uses large fonts
         // by default, which causes clipping problems when inside cell editors.
         final Font defaultFont = component.getFont();
-        final float boldFontSize = FastMath.max( 11f, preferredFontSize );
-        final float plainFontSize = FastMath.min( 12f, preferredFontSize );
+        final float boldFontSize = FastMath.max( 11.0f, preferredFontSize );
+        final float plainFontSize = FastMath.min( 12.0f, preferredFontSize );
         final Font tableCellFont = applyRowHeaderStyle
             ? defaultFont.deriveFont( Font.BOLD | Font.ITALIC, boldFontSize )
             : defaultFont.deriveFont( Font.PLAIN, plainFontSize );

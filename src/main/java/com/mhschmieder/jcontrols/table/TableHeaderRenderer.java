@@ -187,7 +187,7 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
         // smaller than 11-point, we use 11-point BOLD and/or ITALIC in such
         // cases. This may currently be a Windows-specific issue.
         final Font defaultFont = component.getFont();
-        final float boldFontSize = FastMath.max( 11f, preferredFontSize );
+        final float boldFontSize = FastMath.max( 11.0f, preferredFontSize );
         final Font tableCellFont = defaultFont.deriveFont( Font.BOLD | Font.ITALIC, boldFontSize );
         component.setFont( tableCellFont );
 
