@@ -32,10 +32,11 @@ package com.mhschmieder.jcontrols.component;
 
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 
-import javax.swing.SwingConstants;
 import java.awt.Dimension;
 import java.text.NumberFormat;
 import java.util.Locale;
+
+import javax.swing.SwingConstants;
 
 /**
  * {@code FrequencyRangeInformationTable} is a specialization of
@@ -49,60 +50,67 @@ import java.util.Locale;
  * with the background (as opposed to usual black text on white background) and
  * skipping the horizontal and vertical grid lines.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class FrequencyRangeInformationComponent
         extends JxDataViewComponent {
+    // Declare strings for the static part of the table data formatting.
+    public static final String RELATIVE_BANDWIDTH_LABEL = "Relative Bandwidth";
+            //$NON-NLS-1$
+    public static final String CENTER_FREQUENCY_LABEL = "Center Frequency";
+            //$NON-NLS-1$
+    public static final String START_FREQUENCY_LABEL = "Start Frequency";
+            //$NON-NLS-1$
+    public static final String STOP_FREQUENCY_LABEL = "Stop Frequency";
     /**
      *
      */
-    private static final long   serialVersionUID           = 345263636179115540L;
-
-    // Declare strings for the static part of the table data formatting.
-    public static final String  RELATIVE_BANDWIDTH_LABEL   = "Relative Bandwidth";               //$NON-NLS-1$
-    public static final String  CENTER_FREQUENCY_LABEL     = "Center Frequency";                 //$NON-NLS-1$
-    public static final String  START_FREQUENCY_LABEL      = "Start Frequency";                  //$NON-NLS-1$
-    public static final String  STOP_FREQUENCY_LABEL       = "Stop Frequency";                   //$NON-NLS-1$
-
-    private static final String BANDWIDTH_UNITS            = " octave";                          //$NON-NLS-1$
+    private static final long serialVersionUID = 345263636179115540L;
+            //$NON-NLS-1$
+    private static final String BANDWIDTH_UNITS = " octave";
+            //$NON-NLS-1$
 
     // Declare default formatted data for each table row.
     // NOTE: Unless we modify FrequencyRange.java, it is hard to special
     // case for not pre-computing the start and stop frequencies, so we just
     // null them all out.
-    private static final String RELATIVE_BANDWIDTH_DEFAULT = " Not Available";                   //$NON-NLS-1$
-    private static final String CENTER_FREQUENCY_DEFAULT   = " Not Available";                   //$NON-NLS-1$
-    private static final String START_FREQUENCY_DEFAULT    = " Not Available";                   //$NON-NLS-1$
-    private static final String STOP_FREQUENCY_DEFAULT     = " Not Available";                   //$NON-NLS-1$
+    private static final String RELATIVE_BANDWIDTH_DEFAULT = " Not Available";
+            //$NON-NLS-1$
+    private static final String CENTER_FREQUENCY_DEFAULT = " Not Available";
+            //$NON-NLS-1$
+    private static final String START_FREQUENCY_DEFAULT = " Not Available";
+            //$NON-NLS-1$
+    private static final String STOP_FREQUENCY_DEFAULT = " Not Available";
+            //$NON-NLS-1$
 
     // Declare the array of column names to be displayed in the table header.
     // NOTE: These are all empty strings, but are necessary to imply table
     // width.
-    private final Object[]      _columnNames               = { "" };                             //$NON-NLS-1$
+    private final Object[] _columnNames = { "" };
+            //$NON-NLS-1$
 
     // Declare an array of row data to be displayed in the rows of the table.
-    private final Object[][]    _rowData                   =
-                                         {
-                                           {
-                                             RELATIVE_BANDWIDTH_LABEL
-                                                     + RELATIVE_BANDWIDTH_DEFAULT },
-                                           { CENTER_FREQUENCY_LABEL + CENTER_FREQUENCY_DEFAULT },
-                                           { START_FREQUENCY_LABEL + START_FREQUENCY_DEFAULT },
-                                           { STOP_FREQUENCY_LABEL + STOP_FREQUENCY_DEFAULT } };
+    private final Object[][] _rowData = {
+            {
+                    RELATIVE_BANDWIDTH_LABEL + RELATIVE_BANDWIDTH_DEFAULT
+            },
+            { CENTER_FREQUENCY_LABEL + CENTER_FREQUENCY_DEFAULT },
+            { START_FREQUENCY_LABEL + START_FREQUENCY_DEFAULT },
+            { STOP_FREQUENCY_LABEL + STOP_FREQUENCY_DEFAULT }
+    };
 
     // Cache the start, stop and center frequencies and make them available
     // after prediction response file is closed.
-    public String               _relativeBandwidth         = RELATIVE_BANDWIDTH_DEFAULT;
-    public String               _centerFrequency           = CENTER_FREQUENCY_DEFAULT;
-    public String               _startFrequency            = START_FREQUENCY_DEFAULT;
-    public String               _stopFrequency             = STOP_FREQUENCY_DEFAULT;
+    public String _relativeBandwidth = RELATIVE_BANDWIDTH_DEFAULT;
+    public String _centerFrequency = CENTER_FREQUENCY_DEFAULT;
+    public String _startFrequency = START_FREQUENCY_DEFAULT;
+    public String _stopFrequency = STOP_FREQUENCY_DEFAULT;
 
     /**
      * Number format cache used for locale-specific number formatting.
      */
-    protected NumberFormat      numberFormat;
+    protected NumberFormat numberFormat;
 
     public FrequencyRangeInformationComponent() {
         // Always call the superclass constructor first!
@@ -140,10 +148,7 @@ public final class FrequencyRangeInformationComponent
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
      *
-     * @param locale
-     *            The locale to use for number formatting purposes
-     *
-     * @version 1.0
+     * @param locale The locale to use for number formatting purposes
      */
     private void initNumberFormatters( final Locale locale ) {
         // Cache the number formats so that we don't have to get information
@@ -152,9 +157,15 @@ public final class FrequencyRangeInformationComponent
     }
 
     public void reset() {
-        table.setValueAt( RELATIVE_BANDWIDTH_LABEL + RELATIVE_BANDWIDTH_DEFAULT, 0, 0 );
-        table.setValueAt( CENTER_FREQUENCY_LABEL + CENTER_FREQUENCY_DEFAULT, 1, 0 );
-        table.setValueAt( START_FREQUENCY_LABEL + START_FREQUENCY_DEFAULT, 2, 0 );
+        table.setValueAt( RELATIVE_BANDWIDTH_LABEL + RELATIVE_BANDWIDTH_DEFAULT,
+                          0,
+                          0 );
+        table.setValueAt( CENTER_FREQUENCY_LABEL + CENTER_FREQUENCY_DEFAULT,
+                          1,
+                          0 );
+        table.setValueAt( START_FREQUENCY_LABEL + START_FREQUENCY_DEFAULT,
+                          2,
+                          0 );
         table.setValueAt( STOP_FREQUENCY_LABEL + STOP_FREQUENCY_DEFAULT, 3, 0 );
 
         // Force a repaint event, to display/update the new table values.
@@ -163,17 +174,22 @@ public final class FrequencyRangeInformationComponent
 
     // Update the cached Frequency Range data.
     // NOTE: This method is generally called with a prediction response.
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     public void setFrequencyRange( final double startFrequency,
                                    final double stopFrequency,
                                    final String relativeBandwidth,
                                    final double centerFrequency ) {
-        final String sStartFrequency = FrequencySignalUtilities
-                .getFormattedFrequency( startFrequency, numberFormat );
-        final String sStopFrequency = FrequencySignalUtilities
-                .getFormattedFrequency( stopFrequency, numberFormat );
-        final String sCenterFrequency = FrequencySignalUtilities
-                .getFormattedFrequency( centerFrequency, numberFormat );
+        final String sStartFrequency
+                =
+                FrequencySignalUtilities.getFormattedFrequency( startFrequency,
+                                                                  numberFormat );
+        final String sStopFrequency
+                = FrequencySignalUtilities.getFormattedFrequency( stopFrequency,
+                                                                  numberFormat );
+        final String sCenterFrequency
+                = FrequencySignalUtilities.getFormattedFrequency(
+                centerFrequency,
+                numberFormat );
 
         _relativeBandwidth = " = " + relativeBandwidth + BANDWIDTH_UNITS;
         _centerFrequency = " = " + sCenterFrequency;

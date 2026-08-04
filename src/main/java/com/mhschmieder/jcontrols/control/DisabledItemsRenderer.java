@@ -30,26 +30,27 @@
  */
 package com.mhschmieder.jcontrols.control;
 
+import java.awt.Color;
+import java.awt.Component;
+
 import javax.swing.Icon;
 import javax.swing.JList;
 import javax.swing.LookAndFeel;
 import javax.swing.UIManager;
 import javax.swing.plaf.basic.BasicComboBoxRenderer;
 import javax.swing.plaf.nimbus.NimbusLookAndFeel;
-import java.awt.Color;
-import java.awt.Component;
 
 /**
  * {@code DisabledItemsRenderer} is a specialized Combo Box list cell renderer
  * that gives the user visual feedback when a list item is currently disabled.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class DisabledItemsRenderer extends BasicComboBoxRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = -7037535725607183944L;
 
@@ -61,7 +62,7 @@ public class DisabledItemsRenderer extends BasicComboBoxRenderer {
     /**
      * The background color to use for list items that are disabled.
      */
-    private final Color       disabledItemForeground;
+    private final Color disabledItemForeground;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -70,12 +71,10 @@ public class DisabledItemsRenderer extends BasicComboBoxRenderer {
      * visual feedback that certain items in a {@code ComboBox} drop-list are
      * currently disabled.
      *
-     * @param comboBoxOwner
-     *            The {@link JxComboBox} that is using this list cell renderer
-     *
-     * @version 1.0
+     * @param comboBoxOwner The {@link JxComboBox} that is using this list cell
+     *                      renderer
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     public DisabledItemsRenderer( final JxComboBox comboBoxOwner ) {
         // Always call the superclass constructor first!
         super();
@@ -84,8 +83,9 @@ public class DisabledItemsRenderer extends BasicComboBoxRenderer {
 
         final LookAndFeel lookAndFeel = UIManager.getLookAndFeel();
         disabledItemForeground = ( lookAndFeel instanceof NimbusLookAndFeel )
-            ? Color.GRAY
-            : UIManager.getColor( "Label.disabledForeground" );
+                                 ? Color.GRAY
+                                 : UIManager.getColor(
+                                         "Label.disabledForeground" );
     }
 
     //////////////// BasicComboBoxRenderer method overrides //////////////////
@@ -95,20 +95,13 @@ public class DisabledItemsRenderer extends BasicComboBoxRenderer {
      * cell, which in this case is always the current instance of this custom
      * renderer class.
      *
-     * @param list
-     *            The full list for the associated {@code ComboBox}
-     * @param value
-     *            The value of the current list cell
-     * @param index
-     *            The index of the current list cell
-     * @param isSelected
-     *            {@code true} if the list cell is currently selected
-     * @param cellHasFocus
-     *            {@code true} if the list cell currently has focus
-     *
-     * @version 1.0
+     * @param list         The full list for the associated {@code ComboBox}
+     * @param value        The value of the current list cell
+     * @param index        The index of the current list cell
+     * @param isSelected   {@code true} if the list cell is currently selected
+     * @param cellHasFocus {@code true} if the list cell currently has focus
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     @Override
     public Component getListCellRendererComponent( final JList list,
                                                    final Object value,
@@ -117,11 +110,15 @@ public class DisabledItemsRenderer extends BasicComboBoxRenderer {
                                                    final boolean cellHasFocus ) {
         final boolean listCellDisabled = comboBox.isItemDisabledAt( index );
         final Color background = listCellDisabled
-            ? list.getBackground()
-            : isSelected ? list.getSelectionBackground() : list.getBackground();
+                                 ? list.getBackground()
+                                 : isSelected
+                                   ? list.getSelectionBackground()
+                                   : list.getBackground();
         final Color foreground = listCellDisabled
-            ? disabledItemForeground
-            : isSelected ? list.getSelectionForeground() : list.getForeground();
+                                 ? disabledItemForeground
+                                 : isSelected
+                                   ? list.getSelectionForeground()
+                                   : list.getForeground();
 
         setBackground( background );
         setForeground( foreground );
@@ -132,10 +129,11 @@ public class DisabledItemsRenderer extends BasicComboBoxRenderer {
             setIcon( ( Icon ) value );
         }
         else {
-            setText( ( value == null ) ? "" : value.toString() );
+            setText( ( value == null )
+                     ? ""
+                     : value.toString() );
         }
 
         return this;
     }
-
 }

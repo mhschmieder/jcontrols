@@ -30,31 +30,33 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.table.DefaultTableModel;
 import java.util.List;
+
+import javax.swing.table.DefaultTableModel;
 
 /**
  * {@code PropertiesTableModel} is a specialization of {@link DefaultTableModel}
- * that allows for class-specific per-column properties handling within a table.
+ * that allows for class-specific per-column properties handling within a
+ * table.
  * <p>
  * This class may be expanded at some point, to pass in a vector of booleans to
  * indicate which columns are editable, and also use this to determine the
  * number of valid data columns. This would satisfy most sub-classing needs.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class PropertiesTableModel extends DefaultTableModel {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = 7714745412164574786L;
 
     /**
      * Flag for whether to log exceptions (if {@code true}) or not.
      */
-    private final boolean     logExceptions;
+    private final boolean logExceptions;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -67,17 +69,12 @@ public class PropertiesTableModel extends DefaultTableModel {
      * it in the specified format. But it is not advised, as clients of this
      * data model might as a result end of with null or empty data references.
      *
-     * @param columnNames
-     *            The names of the table columns
-     * @param rowCount
-     *            The number of rows the table holds
-     * @param shouldLogExceptions
-     *            {@code true} if exceptions should be logged; {@code false}
-     *            otherwise
+     * @param columnNames         The names of the table columns
+     * @param rowCount            The number of rows the table holds
+     * @param shouldLogExceptions {@code true} if exceptions should be logged;
+     *                            {@code false} otherwise
      * @see #setDataVector
      * @see #setValueAt
-     *
-     * @version 1.0
      */
     public PropertiesTableModel( final Object[] columnNames,
                                  final int rowCount,
@@ -103,16 +100,13 @@ public class PropertiesTableModel extends DefaultTableModel {
      * This class should be sub-classed and this method overridden if there is a
      * need to exclude any columns from keyboard focus.
      *
-     * @param row
-     *            The row whose value is to be queried
-     * @param column
-     *            The column whose value is to be queried
+     * @param row    The row whose value is to be queried
+     * @param column The column whose value is to be queried
      * @return {@code true} always
-     *
-     * @version 1.0
      */
     @Override
-    public boolean isCellEditable( final int row, final int column ) {
+    public boolean isCellEditable( final int row,
+                                   final int column ) {
         // All cells are editable if they are modifiable in any way. This is not
         // the same thing as saying that a combo box can have new items added to
         // the list. Unless a cell containing a combo box returns "true" from
@@ -132,17 +126,14 @@ public class PropertiesTableModel extends DefaultTableModel {
      * the end user, so generally should not punish the full calling context and
      * cause application state ambiguity.
      *
-     * @param value
-     *            The new value; this can be {@code null}
-     * @param row
-     *            The row whose value is to be changed
-     * @param column
-     *            The column whose value is to be changed
-     *
-     * @version 1.0
+     * @param value  The new value; this can be {@code null}
+     * @param row    The row whose value is to be changed
+     * @param column The column whose value is to be changed
      */
     @Override
-    public void setValueAt( final Object value, final int row, final int column ) {
+    public void setValueAt( final Object value,
+                            final int row,
+                            final int column ) {
         try {
             super.setValueAt( value, row, column );
         }
@@ -156,18 +147,16 @@ public class PropertiesTableModel extends DefaultTableModel {
     ////////////////// AbstractTableModel method overrides ///////////////////
 
     /**
-     * Returns <code>Object.class</code> regardless of <code>columnIndex</code>.
+     * Returns <code>Object.class</code> regardless of
+     * <code>columnIndex</code>.
      * <p>
      * {@code JTable} uses this method to determine the default renderer/editor
      * for each cell. If we didn't implement this method, all columns would
      * always contain text instead of check boxes, combo boxes, etc.
      *
-     * @param columnIndex
-     *            The column being queried
+     * @param columnIndex The column being queried
      * @return The class of the specified column, or String.class if an
      *         exception is thrown
-     *
-     * @version 1.0
      */
     @Override
     public Class< ? > getColumnClass( final int columnIndex ) {
@@ -184,5 +173,4 @@ public class PropertiesTableModel extends DefaultTableModel {
             return String.class;
         }
     }
-
 }

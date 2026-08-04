@@ -30,8 +30,9 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
 import java.awt.Component;
+
+import javax.swing.JTable;
 
 /**
  * {@code JxBlankingCellEditor} is a further specialization of
@@ -43,20 +44,20 @@ import java.awt.Component;
  * intuitive to the user than allowing a blank white cell that might be seen as
  * a run-time error or missing data.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxBlankingCellEditor extends JxTextFieldCellEditor {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = -2613702930890626349L;
 
     /**
      * The text to use to indicate that a table cell is legitimately blank.
      */
-    private final String      blankingText;
+    private final String blankingText;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -65,12 +66,10 @@ public class JxBlankingCellEditor extends JxTextFieldCellEditor {
      * some special way, such as with a special background color and a symbol
      * for data not applicable (often this is the minus sign).
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     *
-     * @version 1.0
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
      */
-    public JxBlankingCellEditor(final boolean isRowHeader ) {
+    public JxBlankingCellEditor( final boolean isRowHeader ) {
         this( isRowHeader, TableConstants.DEFAULT_BLANKING_TEXT );
     }
 
@@ -79,15 +78,13 @@ public class JxBlankingCellEditor extends JxTextFieldCellEditor {
      * some special way, such as with a special background color and a symbol
      * for data not applicable (often this is the minus sign).
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param blankingSymbol
-     *            The text to use to indicate that a table cell is legitimately
-     *            blank
-     *
-     * @version 1.0
+     * @param isRowHeader    {@code true} if this cell should be used as a row
+     *                       header
+     * @param blankingSymbol The text to use to indicate that a table cell is
+     *                       legitimately blank
      */
-    public JxBlankingCellEditor(final boolean isRowHeader, final String blankingSymbol ) {
+    public JxBlankingCellEditor( final boolean isRowHeader,
+                                 final String blankingSymbol ) {
         // Always call the superclass constructor first!
         super( isRowHeader, false, false );
 
@@ -109,8 +106,6 @@ public class JxBlankingCellEditor extends JxTextFieldCellEditor {
      *
      * @return The special blanking character in all cases, regardless of other
      *         factors
-     *
-     * @version 1.0
      */
     @Override
     public Object getCellEditorValue() {
@@ -128,24 +123,18 @@ public class JxBlankingCellEditor extends JxTextFieldCellEditor {
      * <p>
      * This method is called when a cell value is edited by the user.
      *
-     * @param table
-     *            The {@code JTable} that is asking the editor to edit; can be
-     *            {@code null}
-     * @param value
-     *            The value of the cell to be edited; it is up to the specific
-     *            editor to interpret and draw the value. For example, if value
-     *            is the string "true", it could be rendered as a string or it
-     *            could be rendered as a check box that is checked. {@code null}
-     *            is a valid value
-     * @param isSelected
-     *            {@code true }if the cell is to be rendered with highlighting
-     * @param row
-     *            The row of the cell being edited
-     * @param column
-     *            The column of the cell being edited
+     * @param table      The {@code JTable} that is asking the editor to edit;
+     *                   can be {@code null}
+     * @param value      The value of the cell to be edited; it is up to the
+     *                   specific editor to interpret and draw the value. For
+     *                   example, if value is the string "true", it could be
+     *                   rendered as a string or it could be rendered as a check
+     *                   box that is checked. {@code null} is a valid value
+     * @param isSelected {@code true }if the cell is to be rendered with
+     *                   highlighting
+     * @param row        The row of the cell being edited
+     * @param column     The column of the cell being edited
      * @return The component for editing
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellEditorComponent( final JTable table,
@@ -153,10 +142,12 @@ public class JxBlankingCellEditor extends JxTextFieldCellEditor {
                                                   final boolean isSelected,
                                                   final int row,
                                                   final int column ) {
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
-        final Object newValue = applyRowHeaderStyle ? value : blankingText;
+        final Object newValue = applyRowHeaderStyle
+                                ? value
+                                : blankingText;
 
         final Component component = super.getTableCellEditorComponent( table,
                                                                        newValue,
@@ -166,5 +157,4 @@ public class JxBlankingCellEditor extends JxTextFieldCellEditor {
 
         return component;
     }
-
 }

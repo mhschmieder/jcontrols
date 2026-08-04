@@ -30,10 +30,11 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Component;
+
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
 
 /**
  * {@code JxBlankingCellRenderer} is a further specialization of
@@ -45,25 +46,23 @@ import java.awt.Component;
  * intuitive to the user than allowing a blank white cell that might be seen as
  * a run-time error or missing data.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
-     */
-    private static final long serialVersionUID = 1813023586744172543L;
-
-    /**
      * The "no content" blanking symbol is always centered for clarity.
      */
-    public static final int   CELL_ALIGNMENT   = SwingConstants.CENTER;
-
+    public static final int CELL_ALIGNMENT = SwingConstants.CENTER;
+    /**
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
+     */
+    private static final long serialVersionUID = 1813023586744172543L;
     /**
      * The text to use to indicate that a table cell is legitimately blank.
      */
-    private final String      blankingText;
+    private final String blankingText;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -72,15 +71,13 @@ public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
      * indicated in some special way, such as with a special background color
      * and a symbol for data not applicable (often this is the minus sign).
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     *
-     * @version 1.0
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param fontSize    The preferred size of the fonts to be used by this
+     *                    table cell renderer
      */
-    public JxBlankingCellRenderer(final boolean isRowHeader, final float fontSize ) {
+    public JxBlankingCellRenderer( final boolean isRowHeader,
+                                   final float fontSize ) {
         this( isRowHeader,
               fontSize,
               TableConstants.DEFAULT_BLANKING_BACKGROUND_COLOR,
@@ -93,26 +90,22 @@ public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
      * indicated in some special way, such as with a special background color
      * and a symbol for data not applicable (often this is the minus sign).
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param cellBackgroundColor
-     *            The {@link Color} to use for regular cell background
-     * @param cellForegroundColor
-     *            The {@link Color} to use for regular cell foreground
-     * @param blankingSymbol
-     *            The text to use to indicate that a table cell is legitimately
-     *            blank
-     *
-     * @version 1.0
+     * @param isRowHeader         {@code true} if this cell should be used as a
+     *                            row header
+     * @param fontSize            The preferred size of the fonts to be used by
+     *                            this table cell renderer
+     * @param cellBackgroundColor The {@link Color} to use for regular cell
+     *                            background
+     * @param cellForegroundColor The {@link Color} to use for regular cell
+     *                            foreground
+     * @param blankingSymbol      The text to use to indicate that a table cell
+     *                            is legitimately blank
      */
-    public JxBlankingCellRenderer(final boolean isRowHeader,
-                                  final float fontSize,
-                                  final Color cellBackgroundColor,
-                                  final Color cellForegroundColor,
-                                  final String blankingSymbol ) {
+    public JxBlankingCellRenderer( final boolean isRowHeader,
+                                   final float fontSize,
+                                   final Color cellBackgroundColor,
+                                   final Color cellForegroundColor,
+                                   final String blankingSymbol ) {
         // Always call the superclass constructor first!
         super( isRowHeader,
                CELL_ALIGNMENT,
@@ -138,22 +131,15 @@ public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellRendererComponent( final JTable table,
@@ -162,10 +148,12 @@ public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
                                                     final boolean hasFocus,
                                                     final int row,
                                                     final int column ) {
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
-        final Object newValue = applyRowHeaderStyle ? value : blankingText;
+        final Object newValue = applyRowHeaderStyle
+                                ? value
+                                : blankingText;
 
         final Component component = super.getTableCellRendererComponent( table,
                                                                          newValue,
@@ -176,5 +164,4 @@ public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
 
         return component;
     }
-
 }

@@ -36,9 +36,8 @@ package com.mhschmieder.jcontrols.control;
  * Swing classes or even from custom classes in this library, when it would add
  * no data or extra functionality and simply parameterizes to a purpose.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class ControlFactory {
 
@@ -55,7 +54,8 @@ public final class ControlFactory {
     /**
      * The default constructor is disabled, as this is a static factory class.
      */
-    private ControlFactory() {}
+    private ControlFactory() {
+    }
 
     ////////////////////// Slider pseudo-constructors ////////////////////////
 
@@ -63,19 +63,16 @@ public final class ControlFactory {
      * Returns an {@code XSlider} paired to a {@link NumberEditor} and fully
      * initialized for default percentile bounds and tick spacing criteria.
      *
-     * @param pairedNumberEditor
-     *            The {@link NumberEditor} that will be paired with this slider
-     * @param sliderOrientation
-     *            The orientation of the slider; horizontal or vertical
-     * @param initialPercentile
-     *            The initial percentile to set this slider to
+     * @param pairedNumberEditor The {@link NumberEditor} that will be paired
+     *                           with this slider
+     * @param sliderOrientation  The orientation of the slider; horizontal or
+     *                           vertical
+     * @param initialPercentile  The initial percentile to set this slider to
      * @return An {@code XSlider} paired to a {@link NumberEditor}
-     *
-     * @version 1.0
      */
-    public static JxSlider makePercentSlider(final NumberEditor pairedNumberEditor,
-                                             final int sliderOrientation,
-                                             final int initialPercentile ) {
+    public static JxSlider makePercentSlider( final NumberEditor pairedNumberEditor,
+                                              final int sliderOrientation,
+                                              final int initialPercentile ) {
         return makePercentSlider( pairedNumberEditor,
                                   sliderOrientation,
                                   MINIMUM_PERCENTILE_DEFAULT,
@@ -87,29 +84,26 @@ public final class ControlFactory {
      * Returns an {@code XSlider} paired to a {@link NumberEditor} and fully
      * initialized for its percentile bounds and tick spacing criteria.
      *
-     * @param pairedNumberEditor
-     *            The {@link NumberEditor} that will be paired with this slider
-     * @param sliderOrientation
-     *            The orientation of the slider; horizontal or vertical
-     * @param minimumPercentile
-     *            The initial minimum percentile allowed for this slider
-     * @param maximumPercentile
-     *            The initial maximum percentile allowed for this slider
-     * @param initialPercentile
-     *            The initial percentile to set this slider to
+     * @param pairedNumberEditor The {@link NumberEditor} that will be paired
+     *                           with this slider
+     * @param sliderOrientation  The orientation of the slider; horizontal or
+     *                           vertical
+     * @param minimumPercentile  The initial minimum percentile allowed for this
+     *                           slider
+     * @param maximumPercentile  The initial maximum percentile allowed for this
+     *                           slider
+     * @param initialPercentile  The initial percentile to set this slider to
      * @return An {@code XSlider} paired to a {@link NumberEditor}
-     *
-     * @version 1.0
      */
-    public static JxSlider makePercentSlider(final NumberEditor pairedNumberEditor,
-                                             final int sliderOrientation,
-                                             final int minimumPercentile,
-                                             final int maximumPercentile,
-                                             final int initialPercentile ) {
+    public static JxSlider makePercentSlider( final NumberEditor pairedNumberEditor,
+                                              final int sliderOrientation,
+                                              final int minimumPercentile,
+                                              final int maximumPercentile,
+                                              final int initialPercentile ) {
         return new JxSlider( pairedNumberEditor,
-                            sliderOrientation,
-                            minimumPercentile,
-                            maximumPercentile,
-                            initialPercentile );
+                             sliderOrientation,
+                             minimumPercentile,
+                             maximumPercentile,
+                             initialPercentile );
     }
 }

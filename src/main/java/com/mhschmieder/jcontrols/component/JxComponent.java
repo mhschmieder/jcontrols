@@ -34,14 +34,15 @@ import com.mhschmieder.jcontrols.util.ForegroundManager;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 import com.mhschmieder.jgraphics.render.RenderingHintSource;
 
-import javax.swing.JComponent;
-import javax.swing.JRootPane;
-import javax.swing.border.Border;
-import javax.swing.border.TitledBorder;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+
+import javax.swing.JComponent;
+import javax.swing.JRootPane;
+import javax.swing.border.Border;
+import javax.swing.border.TitledBorder;
 
 /**
  * {@code XComponent} is an enhanced panel base class for Swing that adds
@@ -55,21 +56,21 @@ import java.awt.RenderingHints;
  * containers that include all the necessary scrollbars and other component
  * hosting aspects. With enough pushback, I can revisit this decision.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
-public class JxComponent extends JComponent implements RenderingHintSource,
-        ForegroundManager {
+public class JxComponent extends JComponent
+        implements RenderingHintSource, ForegroundManager {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = -2759507515205047131L;
 
     /**
      * Keep a cached copy of the Rendering Hints for this component.
      */
-    private RenderingHints    renderingHints;
+    private RenderingHints renderingHints;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -127,7 +128,8 @@ public class JxComponent extends JComponent implements RenderingHintSource,
      *
      * @since 1.0
      */
-    protected void loadResources() {}
+    protected void loadResources() {
+    }
 
     /**
      * Measures all of the class-level cached fonts used by this component.
@@ -139,7 +141,8 @@ public class JxComponent extends JComponent implements RenderingHintSource,
      *
      * @since 1.0
      */
-    protected void measureFonts() {}
+    protected void measureFonts() {
+    }
 
     /**
      * Initializes all class variables, to avoid null pointers at startup.
@@ -147,20 +150,20 @@ public class JxComponent extends JComponent implements RenderingHintSource,
      * Not all components have class variables to initialize, but when they do,
      * it should be done right after measuring fonts (which is an expensive
      * operation), so this method is declared and called at the highest level
-     * and overridden as necessary. Any overrides should call their super-class.
+     * and overridden as necessary. Any overrides should call their
+     * super-class.
      *
      * @since 1.0
      */
-    protected void initVariables() {}
+    protected void initVariables() {
+    }
 
     ////////////// RenderingHintSource implementation methods ////////////////
 
     /**
      * Returns the {@link RenderingHints} that are applied to this component.
      *
-     * @return
-     *         The {@link RenderingHints} that are applied to this component
-     *
+     * @return The {@link RenderingHints} that are applied to this component
      * @since 1.0
      */
     @Override
@@ -176,9 +179,8 @@ public class JxComponent extends JComponent implements RenderingHintSource,
      * layout hierarchy. Any overrides should call their super-class, and then
      * go about setting the {@link RenderingHints} for all layout components.
      *
-     * @param parentRenderingHints
-     *            The {@link RenderingHints} to apply to this component
-     *
+     * @param parentRenderingHints The {@link RenderingHints} to apply to this
+     *                             component
      * @since 1.0
      */
     @Override
@@ -200,15 +202,14 @@ public class JxComponent extends JComponent implements RenderingHintSource,
      * method override, before adding support for GUI elements unique to the
      * derived class hierarchy.
      *
-     * @param backColor
-     *            The current background color to apply to this component
-     *
+     * @param backColor The current background color to apply to this component
      * @since 1.0
      */
     @Override
     public void setForegroundFromBackground( final Color backColor ) {
         // Make sure the foreground color is never masked by the background.
-        final Color foreColor = ColorUtilities.getForegroundFromBackground( backColor );
+        final Color foreColor = ColorUtilities.getForegroundFromBackground(
+                backColor );
 
         // This takes care of the unused parts of the layout, to avoid gaps of
         // the wrong background color between layout regions for subcomponents.
@@ -235,35 +236,6 @@ public class JxComponent extends JComponent implements RenderingHintSource,
     ///////////////////// JComponent method overrides ////////////////////////
 
     /**
-     * Sets the enablement of this component, regarding user input response.
-     * <p>
-     * This method augments the normal component enablement behavior to
-     * account for an oversight by the Swing development team in not accounting
-     * for the presence of a {@link TitledBorder}. It proved to be very
-     * confusing for users to see the controls disabled inside the bordered
-     * layout manager, but for the border itself and its title to be enabled.
-     *
-     * @param enabled
-     *            Flag for whether this component should be enabled or not
-     *
-     * @since 1.0
-     */
-    @Override
-    public void setEnabled( final boolean enabled ) {
-        super.setEnabled( enabled );
-
-        // Workaround for Swing oversight in not accounting for the presence of
-        // a {@link TitledBorder} when applying the enabled flag to the current
-        // GUI layout hierarchy. We use mid-gray as the disablement cue.
-        final Color foreColor = enabled ? getForeground() : Color.GRAY;
-        final Border border = getBorder();
-        if ( border instanceof TitledBorder ) {
-            final TitledBorder titledBorder = ( TitledBorder ) border;
-            titledBorder.setTitleColor( foreColor );
-        }
-    }
-
-    /**
      * Paints this component using the current Graphics Context canvas.
      * <p>
      * This is the preferred repaint method to override and invoke in Swing.
@@ -273,10 +245,8 @@ public class JxComponent extends JComponent implements RenderingHintSource,
      * <p>
      * If this is done at initialization time, we have a null Graphics Context.
      *
-     * @param graphicsContext
-     *            The Graphics Context to use as the canvas for rendering this
-     *            component
-     *
+     * @param graphicsContext The Graphics Context to use as the canvas for
+     *                        rendering this component
      * @since 1.0
      */
     @Override
@@ -292,4 +262,32 @@ public class JxComponent extends JComponent implements RenderingHintSource,
         }
     }
 
+    /**
+     * Sets the enablement of this component, regarding user input response.
+     * <p>
+     * This method augments the normal component enablement behavior to account
+     * for an oversight by the Swing development team in not accounting for the
+     * presence of a {@link TitledBorder}. It proved to be very confusing for
+     * users to see the controls disabled inside the bordered layout manager,
+     * but for the border itself and its title to be enabled.
+     *
+     * @param enabled Flag for whether this component should be enabled or not
+     * @since 1.0
+     */
+    @Override
+    public void setEnabled( final boolean enabled ) {
+        super.setEnabled( enabled );
+
+        // Workaround for Swing oversight in not accounting for the presence of
+        // a {@link TitledBorder} when applying the enabled flag to the current
+        // GUI layout hierarchy. We use mid-gray as the disablement cue.
+        final Color foreColor = enabled
+                                ? getForeground()
+                                : Color.GRAY;
+        final Border border = getBorder();
+        if ( border instanceof TitledBorder ) {
+            final TitledBorder titledBorder = ( TitledBorder ) border;
+            titledBorder.setTitleColor( foreColor );
+        }
+    }
 }

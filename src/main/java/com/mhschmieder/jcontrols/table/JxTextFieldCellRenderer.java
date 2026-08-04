@@ -30,81 +30,79 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Component;
+
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
 
 /**
  * {@code JxTextFieldCellRenderer} customizes the special {@link JxCellRenderer}
  * further in order to focus on rendering aspects that are unique to text.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxTextFieldCellRenderer extends JxCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long serialVersionUID     = -2489364149488561756L;
+    private static final long serialVersionUID = -2489364149488561756L;
 
     /**
      * Regular text is generally left-justified so that similar values are
      * easier to detect than with centered or right-justified text.
      */
-    private static final int  ROW_HEADER_ALIGNMENT = SwingConstants.LEFT;
+    private static final int ROW_HEADER_ALIGNMENT = SwingConstants.LEFT;
 
     /**
      * The {@link Color} to use for row header cell background.
      */
-    private final Color       rowHeaderBackground;
+    private final Color rowHeaderBackground;
 
     /**
      * The {@link Color} to use for row header cell foreground.
      */
-    private final Color       rowHeaderForeground;
+    private final Color rowHeaderForeground;
 
     /**
      * The {@link Color} to use for regular cell background.
      */
-    private final Color       cellBackground;
+    private final Color cellBackground;
 
     /**
      * The {@link Color} to use for regular cell foreground.
      */
-    private final Color       cellForeground;
+    private final Color cellForeground;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs a Table Cell Renderer that is specialized for rendering text.
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param cellAlignment
-     *            The alignment to use if this cell is not a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param rowHeaderBackgroundColor
-     *            The {@link Color} to use for row header cell background
-     * @param rowHeaderForegroundColor
-     *            The {@link Color} to use for row header cell foreground
-     * @param cellBackgroundColor
-     *            The {@link Color} to use for regular cell background
-     * @param cellForegroundColor
-     *            The {@link Color} to use for regular cell foreground
-     *
-     * @version 1.0
+     * @param isRowHeader              {@code true} if this cell should be used
+     *                                 as a row header
+     * @param cellAlignment            The alignment to use if this cell is not
+     *                                 a row header
+     * @param fontSize                 The preferred size of the fonts to be
+     *                                 used by this table cell renderer
+     * @param rowHeaderBackgroundColor The {@link Color} to use for row header
+     *                                 cell background
+     * @param rowHeaderForegroundColor The {@link Color} to use for row header
+     *                                 cell foreground
+     * @param cellBackgroundColor      The {@link Color} to use for regular cell
+     *                                 background
+     * @param cellForegroundColor      The {@link Color} to use for regular cell
+     *                                 foreground
      */
-    public JxTextFieldCellRenderer(final boolean isRowHeader,
-                                   final int cellAlignment,
-                                   final float fontSize,
-                                   final Color rowHeaderBackgroundColor,
-                                   final Color rowHeaderForegroundColor,
-                                   final Color cellBackgroundColor,
-                                   final Color cellForegroundColor ) {
+    public JxTextFieldCellRenderer( final boolean isRowHeader,
+                                    final int cellAlignment,
+                                    final float fontSize,
+                                    final Color rowHeaderBackgroundColor,
+                                    final Color rowHeaderForegroundColor,
+                                    final Color cellBackgroundColor,
+                                    final Color cellForegroundColor ) {
         // Always call the superclass constructor first!
         super( isRowHeader, ROW_HEADER_ALIGNMENT, cellAlignment, fontSize );
 
@@ -127,24 +125,17 @@ public class JxTextFieldCellRenderer extends JxCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     @Override
     public Component getTableCellRendererComponent( final JTable table,
                                                     final Object value,
@@ -152,7 +143,9 @@ public class JxTextFieldCellRenderer extends JxCellRenderer {
                                                     final boolean hasFocus,
                                                     final int row,
                                                     final int column ) {
-        final String newValue = ( value instanceof String ) ? ( String ) value : "";
+        final String newValue = ( value instanceof String )
+                                ? ( String ) value
+                                : "";
 
         final Component component = super.getTableCellRendererComponent( table,
                                                                          newValue,
@@ -161,21 +154,24 @@ public class JxTextFieldCellRenderer extends JxCellRenderer {
                                                                          row,
                                                                          column );
 
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
         // Set the background and foreground colors based on whether the cell is
         // in the header column location and is to be treated as a row header.
         final Color background = applyRowHeaderStyle
-            ? rowHeaderBackground
-            : isSelected ? table.getSelectionBackground() : cellBackground;
+                                 ? rowHeaderBackground
+                                 : isSelected
+                                   ? table.getSelectionBackground()
+                                   : cellBackground;
         final Color foreground = applyRowHeaderStyle
-            ? rowHeaderForeground
-            : isSelected ? table.getSelectionForeground() : cellForeground;
+                                 ? rowHeaderForeground
+                                 : isSelected
+                                   ? table.getSelectionForeground()
+                                   : cellForeground;
         component.setBackground( background );
         component.setForeground( foreground );
 
         return component;
     }
-
 }

@@ -30,9 +30,5 @@
  */
 /**
  * This package contains the jcontrols Library's handling of icons.
- *
- * @version 1.0
- *
- * @author Mark Schmieder
  */
 package com.mhschmieder.jcontrols.icon;

@@ -39,57 +39,53 @@ import javax.swing.table.DefaultTableCellRenderer;
  * existing classes in the library when there is no new data or extra
  * functionality to add.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class CellRendererFactory {
 
     /**
      * The default constructor is disabled, as this is a static factory class.
      */
-    private CellRendererFactory() {}
+    private CellRendererFactory() {
+    }
 
     /**
      * Returns a {@link JxTextFieldCellRenderer} with appropriate settings for
      * read-only labels.
      *
-     * @param fontSize
-     *            The preferred size of the fonts to be used by the table cells
+     * @param fontSize The preferred size of the fonts to be used by the table
+     *                 cells
      * @return A {@link JxTextFieldCellRenderer} with appropriate settings for
      *         read-only labels
-     *
-     * @version 1.0
      */
-    public static JxTextFieldCellRenderer makeStaticLabelCellRenderer(final float fontSize ) {
+    public static JxTextFieldCellRenderer makeStaticLabelCellRenderer( final float fontSize ) {
         return new JxTextFieldCellRenderer( false,
-                                          SwingConstants.CENTER,
-                                          fontSize,
-                                          TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
-                                          TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR,
-                                          TableConstants.DEFAULT_CELL_BACKGROUND_COLOR,
-                                          TableConstants.DEFAULT_CELL_FOREGROUND_COLOR );
+                                            SwingConstants.CENTER,
+                                            fontSize,
+                                            TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
+                                            TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR,
+                                            TableConstants.DEFAULT_CELL_BACKGROUND_COLOR,
+                                            TableConstants.DEFAULT_CELL_FOREGROUND_COLOR );
     }
 
     /**
      * Returns a {@link JxTextFieldCellRenderer} with appropriate settings for
      * editable labels.
      *
-     * @param fontSize
-     *            The preferred size of the fonts to be used by the table cells
+     * @param fontSize The preferred size of the fonts to be used by the table
+     *                 cells
      * @return A {@link JxTextFieldCellRenderer} with appropriate settings for
      *         editable labels
-     *
-     * @version 1.0
      */
     public static DefaultTableCellRenderer makeDynamicLabelCellRenderer( final float fontSize ) {
         return new JxTextFieldCellRenderer( false,
-                                          SwingConstants.LEFT,
-                                          fontSize,
-                                          TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
-                                          TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR,
-                                          TableConstants.DEFAULT_CELL_BACKGROUND_COLOR,
-                                          TableConstants.DEFAULT_CELL_FOREGROUND_COLOR );
+                                            SwingConstants.LEFT,
+                                            fontSize,
+                                            TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
+                                            TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR,
+                                            TableConstants.DEFAULT_CELL_BACKGROUND_COLOR,
+                                            TableConstants.DEFAULT_CELL_FOREGROUND_COLOR );
     }
 
     /**
@@ -101,47 +97,43 @@ public final class CellRendererFactory {
      * now though, we at least have to specify it using UTF-8 vs. typing the
      * symbol into the code editor, to avoid problems with off-line editing.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by the table cells
+     * @param setAsRowHeader {@code true} if this cell should be used as a row
+     *                       header
+     * @param fontSize       The preferred size of the fonts to be used by the
+     *                       table cells
      * @return A {@link JxNumberCellRenderer} with appropriate settings for
      *         editable angles
-     *
-     * @version 1.0
      */
-    @SuppressWarnings("nls")
-    public static DefaultTableCellRenderer makeAngleCellRenderer(
-            final boolean setAsRowHeader,
-            final float fontSize ) {
+    @SuppressWarnings( "nls" )
+    public static DefaultTableCellRenderer makeAngleCellRenderer( final boolean setAsRowHeader,
+                                                                  final float fontSize ) {
         return new JxNumberCellRenderer( setAsRowHeader,
-                                       fontSize,
-                                       TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
-                                       TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR,
-                                       TableConstants.DEFAULT_CELL_BACKGROUND_COLOR,
-                                       TableConstants.DEFAULT_CELL_FOREGROUND_COLOR,
-                                       "\u00B0",
-                                       false );
+                                         fontSize,
+                                         TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
+                                         TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR,
+                                         TableConstants.DEFAULT_CELL_BACKGROUND_COLOR,
+                                         TableConstants.DEFAULT_CELL_FOREGROUND_COLOR,
+                                         "\u00B0",
+                                         false );
     }
 
     /**
      * Returns a {@link JxToggleButtonCellRenderer} stylized for Visible vs.
      * Hidden status, initially localized to the US English default labels.
      *
-     * @param fontSize
-     *            The preferred size of the fonts to be used by the table cells
+     * @param fontSize The preferred size of the fonts to be used by the table
+     *                 cells
      * @return A {@link JxToggleButtonCellRenderer} stylized for Visible vs.
      *         Hidden status
      */
-    public static DefaultTableCellRenderer makeDisplayCellRenderer(
-            final float fontSize ) {
+    public static DefaultTableCellRenderer makeDisplayCellRenderer( final float fontSize ) {
         return new JxToggleButtonCellRenderer( false,
-                                             fontSize,
-                                             TableConstants.DEFAULT_VISIBLE_TEXT,
-                                             TableConstants.DEFAULT_HIDDEN_TEXT,
-                                             TableConstants.DEFAULT_VISIBLE_BACKGROUND_COLOR,
-                                             TableConstants.DEFAULT_HIDDEN_BACKGROUND_COLOR,
-                                             TableConstants.DEFAULT_VISIBLE_FOREGROUND_COLOR,
-                                             TableConstants.DEFAULT_HIDDEN_FOREGROUND_COLOR );
+                                               fontSize,
+                                               TableConstants.DEFAULT_VISIBLE_TEXT,
+                                               TableConstants.DEFAULT_HIDDEN_TEXT,
+                                               TableConstants.DEFAULT_VISIBLE_BACKGROUND_COLOR,
+                                               TableConstants.DEFAULT_HIDDEN_BACKGROUND_COLOR,
+                                               TableConstants.DEFAULT_VISIBLE_FOREGROUND_COLOR,
+                                               TableConstants.DEFAULT_HIDDEN_FOREGROUND_COLOR );
     }
 }

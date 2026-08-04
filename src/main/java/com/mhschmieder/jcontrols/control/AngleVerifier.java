@@ -45,9 +45,8 @@ package com.mhschmieder.jcontrols.control;
  * As with its parent class, this verifier's utility within modern Java, even
  * when working with Swing components, is in question, due to the same caveats.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class AngleVerifier extends NumberVerifier {
 
@@ -63,14 +62,13 @@ public class AngleVerifier extends NumberVerifier {
     /**
      * Constructs an {@code AngleVerifier} set to the given valid range.
      *
-     * @param minimumAngle
-     *            The initial minimum angle (degrees) allowed for this verifier
-     * @param maximumAngle
-     *            The initial maximum angle (degrees) allowed for this verifier
-     *
-     * @version 1.0
+     * @param minimumAngle The initial minimum angle (degrees) allowed for this
+     *                     verifier
+     * @param maximumAngle The initial maximum angle (degrees) allowed for this
+     *                     verifier
      */
-    public AngleVerifier( final double minimumAngle, final double maximumAngle ) {
+    public AngleVerifier( final double minimumAngle,
+                          final double maximumAngle ) {
         // Always call the superclass constructor first!
         super( minimumAngle, maximumAngle );
 
@@ -82,11 +80,8 @@ public class AngleVerifier extends NumberVerifier {
     /**
      * Returns the normalized value for the given value within the valid range.
      *
-     * @param value
-     *            The original value to test and correct against valid range
+     * @param value The original value to test and correct against valid range
      * @return The normalized value for the given value within the valid range
-     *
-     * @version 1.0
      */
     @Override
     public final double getNormalizedValue( final double value ) {
@@ -106,10 +101,14 @@ public class AngleVerifier extends NumberVerifier {
         }
 
         final double normalizedValue = ( unwrappedValue < minimum )
-            ? ( angleRange >= 360d ) ? unwrappedValue + 360d : minimum
-            : ( unwrappedValue > maximum )
-                ? ( angleRange >= 360d ) ? unwrappedValue - 360d : maximum
-                : unwrappedValue;
+                                       ? ( angleRange >= 360d )
+                                         ? unwrappedValue + 360d
+                                         : minimum
+                                       : ( unwrappedValue > maximum )
+                                         ? ( angleRange >= 360d )
+                                           ? unwrappedValue - 360d
+                                           : maximum
+                                         : unwrappedValue;
 
         return normalizedValue;
     }

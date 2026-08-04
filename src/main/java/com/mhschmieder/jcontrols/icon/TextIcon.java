@@ -42,9 +42,8 @@ import java.awt.Insets;
  * {@code TextIcon} is a specialization of {@link ButtonIcon} that renders text
  * directly to an icon.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class TextIcon extends ButtonIcon {
 
@@ -60,14 +59,12 @@ public class TextIcon extends ButtonIcon {
      * pixels) that is established by the {@link IconContext}, and the supplied
      * text to serve as the main graphics.
      *
-     * @param iconContext
-     *            The icon context for determining the icon size in pixels
-     * @param iconText
-     *            The text to display as the main graphic on the icon
-     *
-     * @version 1.0
+     * @param iconContext The icon context for determining the icon size in
+     *                    pixels
+     * @param iconText    The text to display as the main graphic on the icon
      */
-    public TextIcon( final IconContext iconContext, final String iconText ) {
+    public TextIcon( final IconContext iconContext,
+                     final String iconText ) {
         // Always call the superclass constructor first!
         super( iconContext );
 
@@ -79,16 +76,15 @@ public class TextIcon extends ButtonIcon {
      * size and insets (in pixels), and the supplied text to serve as the main
      * graphics.
      *
-     * @param iconSize
-     *            The size to use for both the width and height of the icon
-     * @param iconInsetsValue
-     *            The preferred icon insets, in pixels
-     * @param iconText
-     *            The text to display as the main graphic on the icon
-     *
-     * @version 1.0
+     * @param iconSize        The size to use for both the width and height of
+     *                        the icon
+     * @param iconInsetsValue The preferred icon insets, in pixels
+     * @param iconText        The text to display as the main graphic on the
+     *                        icon
      */
-    public TextIcon( final int iconSize, final int iconInsetsValue, final String iconText ) {
+    public TextIcon( final int iconSize,
+                     final int iconInsetsValue,
+                     final String iconText ) {
         // Always call the superclass constructor first!
         super( iconSize, iconSize, iconInsetsValue );
 
@@ -99,16 +95,11 @@ public class TextIcon extends ButtonIcon {
      * Constructs a {@code ButtonIcon} with the preferred width and height, and
      * the supplied text to serve as the main graphics.
      *
-     * @param preferredIconWidth
-     *            The preferred width of the icon, in pixels
-     * @param preferredIconHeight
-     *            The preferred height of the icon, in pixels
-     * @param iconInsetsValue
-     *            The preferred icon insets, in pixels
-     * @param iconText
-     *            The text to display as the main graphic on the icon
-     *
-     * @version 1.0
+     * @param preferredIconWidth  The preferred width of the icon, in pixels
+     * @param preferredIconHeight The preferred height of the icon, in pixels
+     * @param iconInsetsValue     The preferred icon insets, in pixels
+     * @param iconText            The text to display as the main graphic on the
+     *                            icon
      */
     public TextIcon( final int preferredIconWidth,
                      final int preferredIconHeight,
@@ -127,20 +118,14 @@ public class TextIcon extends ButtonIcon {
      * {@code component} argument to get properties useful for painting, e.g.
      * the foreground or background color.
      *
-     * @param component
-     *            The component to use for getting properties related to
-     *            painting
-     * @param graphicsContext
-     *            The {@link Graphics} to use for getting a canvas to draw or
-     *            paint the icon on
-     * @param x
-     *            The x coordinate for the icon
-     * @param y
-     *            The y coordinate for the icon
-     *
-     * @version 1.0
+     * @param component       The component to use for getting properties
+     *                        related to painting
+     * @param graphicsContext The {@link Graphics} to use for getting a canvas
+     *                        to draw or paint the icon on
+     * @param x               The x coordinate for the icon
+     * @param y               The y coordinate for the icon
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     @Override
     public void paintIcon( final Component component,
                            final Graphics graphicsContext,
@@ -170,7 +155,10 @@ public class TextIcon extends ButtonIcon {
         graphicsContext.drawString( text, baselineX, baselineY );
 
         // Draw an insets outline that roughly encloses the icon boundaries.
-        graphicsContext.drawRect( x, y, getIconWidth() - 2, getIconHeight() - 2 );
+        graphicsContext.drawRect( x,
+                                  y,
+                                  getIconWidth() - 2,
+                                  getIconHeight() - 2 );
 
         // Invoke any generic decorations (do beforehand?).
         super.paintIcon( component, graphicsContext, x, y );
@@ -181,5 +169,4 @@ public class TextIcon extends ButtonIcon {
         // Restore the color that was current before the icon graphics.
         graphicsContext.setColor( currentColor );
     }
-
 }

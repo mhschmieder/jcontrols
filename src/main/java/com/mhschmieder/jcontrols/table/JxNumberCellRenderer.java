@@ -30,12 +30,13 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Component;
 import java.text.NumberFormat;
 import java.util.Locale;
+
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
 
 /**
  * {@code JxNumberCellRenderer} is a further specialization of
@@ -43,99 +44,53 @@ import java.util.Locale;
  * strings. This includes model/view syncing issues with the rendering of
  * positive numbers that may have been typed with the plus sign by the user.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
-     */
-    private static final long serialVersionUID = -8435290828619739802L;
-
-    /**
      * Numbers are generally right-justified so that the magnitude is obvious.
      */
-    public static final int   CELL_ALIGNMENT   = SwingConstants.RIGHT;
-
+    public static final int CELL_ALIGNMENT = SwingConstants.RIGHT;
     /**
-     * Returns a copy of the original numeric string, stripped of the positive
-     * sign if present.
-     * <p>
-     * This is often necessary when there is recursion during mode/view syncing,
-     * as renderers shouldn't display the superfluous "+" sign as numbers are
-     * positive by default (when the minus sign isn't present), and as most
-     * number parsers can't handle the character and will throw an exception.
-     * <p>
-     * This method is borrowed from a more general utility toolkit that has not
-     * yet been published, so is a temporary copy/paste placeholder and will be
-     * removed once the basic commons toolkits are published.
-     *
-     * @param numericString
-     *            The numeric string to search for the superfluous positive sign
-     * @return The numeric string stripped of the positive sign if present
-     *
-     * @version 1.0
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    public static final String stripPositiveSign( final String numericString ) {
-        // Effectively treat this as a no-op if we have a null or empty string.
-        if ( ( numericString == null ) || numericString.trim().isEmpty() ) {
-            return numericString;
-        }
-
-        final StringBuilder signStrippedNumericStringBuilder = new StringBuilder( numericString );
-        if ( numericString.charAt( 0 ) == '+' ) {
-            signStrippedNumericStringBuilder.deleteCharAt( 0 );
-        }
-
-        final String signStrippedNumericString = signStrippedNumericStringBuilder.toString();
-
-        return signStrippedNumericString;
-    }
-
-    /**
-     * The units label to attach to each numeric value.
-     */
-    private String         unitsLabel;
-
+    private static final long serialVersionUID = -8435290828619739802L;
     /**
      * Flag that determines whether to strip the positive sign if present.
      */
-    private final boolean  trimPlusSign;
-
+    private final boolean trimPlusSign;
     /**
      * Number format cache used for locale-specific number formatting.
      */
     protected NumberFormat numberFormat;
-
     /**
      * Number format cache used for locale-specific number parsing.
      */
     protected NumberFormat numberParse;
-
-    //////////////////////////// Constructors ////////////////////////////////
+    /**
+     * The units label to attach to each numeric value.
+     */
+    private String unitsLabel;
 
     /**
      * Constructs a Table Cell Renderer that is specialized for rendering
      * numeric text, using the default background and foreground colors.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param units
-     *            The units to use for the numeric values, in string format
-     * @param stripPositiveSign
-     *            If {@code true}, strip the positive sign from the current
-     *            displayed value if present
-     *
-     * @version 1.0
+     * @param setAsRowHeader    {@code true} if this cell should be used as a
+     *                          row header
+     * @param fontSize          The preferred size of the fonts to be used by
+     *                          this table cell renderer
+     * @param units             The units to use for the numeric values, in
+     *                          string format
+     * @param stripPositiveSign If {@code true}, strip the positive sign from
+     *                          the current displayed value if present
      */
-    public JxNumberCellRenderer(final boolean setAsRowHeader,
-                                final float fontSize,
-                                final String units,
-                                final boolean stripPositiveSign ) {
+    public JxNumberCellRenderer( final boolean setAsRowHeader,
+                                 final float fontSize,
+                                 final String units,
+                                 final boolean stripPositiveSign ) {
         // Always call the superclass constructor first!
         this( setAsRowHeader,
               fontSize,
@@ -147,39 +102,38 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
               stripPositiveSign );
     }
 
+    //////////////////////////// Constructors ////////////////////////////////
+
     /**
      * Constructs a Table Cell Renderer that is specialized for rendering
      * numeric text, using custom background and foreground colors.
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param rowHeaderBackgroundColor
-     *            The {@link Color} to use for row header cell background
-     * @param rowHeaderForegroundColor
-     *            The {@link Color} to use for row header cell foreground
-     * @param cellBackgroundColor
-     *            The {@link Color} to use for regular cell background
-     * @param cellForegroundColor
-     *            The {@link Color} to use for regular cell foreground
-     * @param units
-     *            The units to use for the numeric values, in string format
-     * @param stripPositiveSign
-     *            If {@code true}, strip the positive sign from the current
-     *            displayed value if present
-     *
-     * @version 1.0
+     * @param isRowHeader              {@code true} if this cell should be used
+     *                                 as a row header
+     * @param fontSize                 The preferred size of the fonts to be
+     *                                 used by this table cell renderer
+     * @param rowHeaderBackgroundColor The {@link Color} to use for row header
+     *                                 cell background
+     * @param rowHeaderForegroundColor The {@link Color} to use for row header
+     *                                 cell foreground
+     * @param cellBackgroundColor      The {@link Color} to use for regular cell
+     *                                 background
+     * @param cellForegroundColor      The {@link Color} to use for regular cell
+     *                                 foreground
+     * @param units                    The units to use for the numeric values,
+     *                                 in string format
+     * @param stripPositiveSign        If {@code true}, strip the positive sign
+     *                                 from the current displayed value if
+     *                                 present
      */
-    public JxNumberCellRenderer(final boolean isRowHeader,
-                                final float fontSize,
-                                final Color rowHeaderBackgroundColor,
-                                final Color rowHeaderForegroundColor,
-                                final Color cellBackgroundColor,
-                                final Color cellForegroundColor,
-                                final String units,
-                                final boolean stripPositiveSign ) {
+    public JxNumberCellRenderer( final boolean isRowHeader,
+                                 final float fontSize,
+                                 final Color rowHeaderBackgroundColor,
+                                 final Color rowHeaderForegroundColor,
+                                 final Color cellBackgroundColor,
+                                 final Color cellForegroundColor,
+                                 final String units,
+                                 final boolean stripPositiveSign ) {
         // Always call the superclass constructor first!
         super( isRowHeader,
                CELL_ALIGNMENT,
@@ -200,8 +154,6 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
         }
     }
 
-    /////////////////////// Initialization methods ///////////////////////////
-
     /**
      * Initializes this cell renderer in an encapsulated way that protects all
      * constructors from run-time exceptions that might prevent instantiation.
@@ -209,13 +161,13 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
      * The method is declared final, as any derived classes should avoid
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
-     *
-     * @version 1.0
      */
     private final void initCellRenderer() {
         // Initialize the Number Formatters, using the host's default Locale.
         initNumberFormatters( Locale.getDefault() );
     }
+
+    /////////////////////// Initialization methods ///////////////////////////
 
     /**
      * Initializes and caches the number formatters, as the system-level query
@@ -226,10 +178,7 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
      *
-     * @param locale
-     *            The locale to use for number formatting purposes
-     *
-     * @version 1.0
+     * @param locale The locale to use for number formatting purposes
      */
     private final void initNumberFormatters( final Locale locale ) {
         // Cache the number formats so that we don't have to get information
@@ -246,19 +195,14 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
         numberParse.setMaximumFractionDigits( 10 );
     }
 
-    ////////////////// Accessor methods for private data /////////////////////
-
     /**
-     * @param units
-     *            The units to use for the numeric values, in string format
-     *
-     * @version 1.0
+     * @param units The units to use for the numeric values, in string format
      */
     public final void setUnitsLabel( final String units ) {
         unitsLabel = units;
     }
 
-    /////////////// DefaultTableCellRenderer method overrides ////////////////
+    ////////////////// Accessor methods for private data /////////////////////
 
     /**
      * Returns the default table cell renderer for the specified row and column
@@ -271,24 +215,17 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     @Override
     public Component getTableCellRendererComponent( final JTable table,
                                                     final Object value,
@@ -296,18 +233,21 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
                                                     final boolean hasFocus,
                                                     final int row,
                                                     final int column ) {
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
         // Provide exception-proof handling of the cell's current value.
-        String newValue = ( value instanceof String ) ? ( ( String ) value ).trim() : "";
+        String newValue = ( value instanceof String )
+                          ? ( ( String ) value ).trim()
+                          : "";
         if ( !newValue.isEmpty() && ( !applyRowHeaderStyle ) ) {
             try {
                 if ( trimPlusSign ) {
                     newValue = stripPositiveSign( newValue );
                 }
-                newValue = numberFormat.format( numberParse.parse( newValue ).doubleValue() )
-                        + unitsLabel;
+                newValue = numberFormat.format( numberParse.parse( newValue )
+                                                           .doubleValue() )
+                           + unitsLabel;
             }
             catch ( final Exception e ) {
                 e.printStackTrace();
@@ -324,4 +264,40 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
         return component;
     }
 
+    /////////////// DefaultTableCellRenderer method overrides ////////////////
+
+    /**
+     * Returns a copy of the original numeric string, stripped of the positive
+     * sign if present.
+     * <p>
+     * This is often necessary when there is recursion during mode/view syncing,
+     * as renderers shouldn't display the superfluous "+" sign as numbers are
+     * positive by default (when the minus sign isn't present), and as most
+     * number parsers can't handle the character and will throw an exception.
+     * <p>
+     * This method is borrowed from a more general utility toolkit that has not
+     * yet been published, so is a temporary copy/paste placeholder and will be
+     * removed once the basic commons toolkits are published.
+     *
+     * @param numericString The numeric string to search for the superfluous
+     *                      positive sign
+     * @return The numeric string stripped of the positive sign if present
+     */
+    public static final String stripPositiveSign( final String numericString ) {
+        // Effectively treat this as a no-op if we have a null or empty string.
+        if ( ( numericString == null ) || numericString.trim().isEmpty() ) {
+            return numericString;
+        }
+
+        final StringBuilder signStrippedNumericStringBuilder
+                = new StringBuilder( numericString );
+        if ( numericString.charAt( 0 ) == '+' ) {
+            signStrippedNumericStringBuilder.deleteCharAt( 0 );
+        }
+
+        final String signStrippedNumericString
+                = signStrippedNumericStringBuilder.toString();
+
+        return signStrippedNumericString;
+    }
 }

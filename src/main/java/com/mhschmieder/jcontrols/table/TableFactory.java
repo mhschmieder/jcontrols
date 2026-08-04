@@ -32,27 +32,29 @@ package com.mhschmieder.jcontrols.table;
 
 import com.mhschmieder.jcontrols.control.JxTable;
 
+import java.awt.Color;
+
 import javax.swing.ListSelectionModel;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableModel;
-import java.awt.Color;
 
 /**
  * {@code TableFactory} is a factory class for making customized Swing based
- * tables, without having to unnecessarily derive subclasses from {@link JxTable}
- * that add no data or extra functionality but simply parameterize to a purpose.
- *
- * @version 1.0
+ * tables, without having to unnecessarily derive subclasses from
+ * {@link JxTable} that add no data or extra functionality but simply
+ * parameterize to a purpose.
  *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class TableFactory {
 
     /**
      * The default constructor is disabled, as this is a static factory class.
      */
-    private TableFactory() {}
+    private TableFactory() {
+    }
 
     //////////////// Column Header Table pseudo-constructors /////////////////
 
@@ -62,17 +64,17 @@ public final class TableFactory {
      * names. This allows for stacking of different tables as though they are
      * all part of an Excel spreadsheet that supports heterogeneous data.
      *
-     * @param columnNames
-     *            The names of the table columns
-     * @param headerRow
-     *            The header row, which is comprised of the column names
+     * @param columnNames The names of the table columns
+     * @param headerRow   The header row, which is comprised of the column
+     *                    names
      * @return An {@link JxTable} that acts as a single Header Row
-     *
      * @since 1.0
      */
-    public static JxTable makeColumnHeaderTable(final Object[] columnNames,
-                                                final Object[] headerRow ) {
-        final JxTable table = makeColumnHeaderTable( columnNames, headerRow, 12f );
+    public static JxTable makeColumnHeaderTable( final Object[] columnNames,
+                                                 final Object[] headerRow ) {
+        final JxTable table = makeColumnHeaderTable( columnNames,
+                                                     headerRow,
+                                                     12f );
         return table;
     }
 
@@ -82,25 +84,22 @@ public final class TableFactory {
      * names. This allows for stacking of different tables as though they are
      * all part of an Excel spreadsheet that supports heterogeneous data.
      *
-     * @param columnNames
-     *            The names of the table columns
-     * @param headerRow
-     *            The header row, which is comprised of the column names
-     * @param fontSize
-     *            The preferred size of the fonts to be used by the table cells
+     * @param columnNames The names of the table columns
+     * @param headerRow   The header row, which is comprised of the column
+     *                    names
+     * @param fontSize    The preferred size of the fonts to be used by the
+     *                    table cells
      * @return An {@link JxTable} that acts as a single Header Row
-     *
      * @since 1.0
      */
-    public static JxTable makeColumnHeaderTable(final Object[] columnNames,
-                                                final Object[] headerRow,
-                                                final float fontSize ) {
-        final JxTable table =
-                           makeColumnHeaderTable( columnNames,
-                                                  headerRow,
-                                                  fontSize,
-                                                  TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
-                                                  TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR );
+    public static JxTable makeColumnHeaderTable( final Object[] columnNames,
+                                                 final Object[] headerRow,
+                                                 final float fontSize ) {
+        final JxTable table = makeColumnHeaderTable( columnNames,
+                                                     headerRow,
+                                                     fontSize,
+                                                     TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
+                                                     TableConstants.DEFAULT_HEADER_FOREGROUND_COLOR );
         return table;
     }
 
@@ -110,46 +109,48 @@ public final class TableFactory {
      * names. This allows for stacking of different tables as though they are
      * all part of an Excel spreadsheet that supports heterogeneous data.
      *
-     * @param columnNames
-     *            The names of the table columns
-     * @param headerRow
-     *            The header row, which is comprised of the column names
-     * @param fontSize
-     *            The preferred size of the fonts to be used by the table cells
-     * @param cellBackgroundColor
-     *            The {@link Color} to use for header cell background
-     * @param cellForegroundColor
-     *            The {@link Color} to use for header cell foreground
+     * @param columnNames         The names of the table columns
+     * @param headerRow           The header row, which is comprised of the
+     *                            column names
+     * @param fontSize            The preferred size of the fonts to be used by
+     *                            the table cells
+     * @param cellBackgroundColor The {@link Color} to use for header cell
+     *                            background
+     * @param cellForegroundColor The {@link Color} to use for header cell
+     *                            foreground
      * @return An {@link JxTable} that acts as a single Header Row
-     *
      * @since 1.0
      */
-    public static JxTable makeColumnHeaderTable(final Object[] columnNames,
-                                                final Object[] headerRow,
-                                                final float fontSize,
-                                                final Color cellBackgroundColor,
-                                                final Color cellForegroundColor ) {
+    public static JxTable makeColumnHeaderTable( final Object[] columnNames,
+                                                 final Object[] headerRow,
+                                                 final float fontSize,
+                                                 final Color cellBackgroundColor,
+                                                 final Color cellForegroundColor ) {
         // Make a custom data model for non-editable header columns in the first
         // data row, and no traditional table column headers.
-        final TableModel tableModel = new ColumnHeaderTableModel( columnNames, headerRow );
+        final TableModel tableModel = new ColumnHeaderTableModel( columnNames,
+                                                                  headerRow );
 
         // Set up the Column Header Table to disallow cell editing as well as
         // row, column, and cell based selection.
         final JxTable table = new JxTable( tableModel,
-                                         null,
-                                         null,
-                                         ListSelectionModel.SINGLE_SELECTION,
-                                         false,
-                                         false,
-                                         false );
+                                           null,
+                                           null,
+                                           ListSelectionModel.SINGLE_SELECTION,
+                                           false,
+                                           false,
+                                           false );
 
         // Set a Text Field Cell Editor to display the header cells as labels.
-        final TableCellEditor cellEditor = new JxTextFieldCellEditor( false, false, true );
+        final TableCellEditor cellEditor = new JxTextFieldCellEditor( false,
+                                                                      false,
+                                                                      true );
         table.setCellEditor( cellEditor );
 
         // Set a custom Cell Renderer so we can have colored headers (the
         // default renderer for Table Columns is grey).
-        final TableCellRenderer cellRenderer = new TableHeaderRenderer( false, fontSize );
+        final TableCellRenderer cellRenderer = new TableHeaderRenderer( false,
+                                                                        fontSize );
         table.setDefaultRenderer( String.class, cellRenderer );
 
         return table;

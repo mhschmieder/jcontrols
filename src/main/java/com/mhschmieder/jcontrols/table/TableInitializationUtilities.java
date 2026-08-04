@@ -32,12 +32,13 @@ package com.mhschmieder.jcontrols.table;
 
 import org.apache.commons.math3.util.FastMath;
 
+import java.awt.Component;
+import java.awt.EventQueue;
+
 import javax.swing.JTable;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
-import java.awt.Component;
-import java.awt.EventQueue;
 
 /**
  * {@code TableInitializationUtilities} is a utility class for Swing based table
@@ -46,30 +47,29 @@ import java.awt.EventQueue;
  * These utilities help to avoid copy/paste code in parallel implementation
  * hierarchies for containers that include tables.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class TableInitializationUtilities {
 
     /**
-     * The default constructor is disabled, as this is a static utilities class.
+     * The default constructor is disabled, as this is a static utilities
+     * class.
      */
-    private TableInitializationUtilities() {}
+    private TableInitializationUtilities() {
+    }
 
     /////////////////////// Initialization methods ///////////////////////////
 
     /**
      * Initializes all of the table metrics, such as row height, column width.
      *
-     * @param table
-     *            The Table that hosts the data
-     * @param columnWidths
-     *            A list of the widths for each table column
-     *
+     * @param table        The Table that hosts the data
+     * @param columnWidths A list of the widths for each table column
      * @since 1.0
      */
-    public static void initTableMetrics( final JTable table, final int[] columnWidths ) {
+    public static void initTableMetrics( final JTable table,
+                                         final int[] columnWidths ) {
         // These actions MUST be done on the event-dispatching thread!
         EventQueue.invokeLater( () -> {
             // Customize the column widths for best fit and balance.
@@ -86,14 +86,12 @@ public class TableInitializationUtilities {
     /**
      * Customizes the column widths for best fit and balance.
      *
-     * @param table
-     *            The Table that hosts the data
-     * @param columnWidths
-     *            A list of the widths for each table column
-     *
+     * @param table        The Table that hosts the data
+     * @param columnWidths A list of the widths for each table column
      * @since 1.0
      */
-    public static void initColumnWidths( final JTable table, final int[] columnWidths ) {
+    public static void initColumnWidths( final JTable table,
+                                         final int[] columnWidths ) {
         final TableColumnModel tableColumnModel = table.getColumnModel();
         TableColumn column = null;
         for ( int i = 0; i < columnWidths.length; i++ ) {
@@ -108,9 +106,7 @@ public class TableInitializationUtilities {
     /**
      * Packs all rows for best height based on cell components.
      *
-     * @param table
-     *            The Table that hosts the data
-     *
+     * @param table The Table that hosts the data
      * @since 1.0
      */
     public static void packAllRows( final JTable table ) {
@@ -122,18 +118,16 @@ public class TableInitializationUtilities {
     /**
      * Packs the selected row range for best height based on cell components.
      *
-     * @param table
-     *            The Table that hosts the data
-     * @param firstRow
-     *            The lowest index for the range of rows to use for row height
-     *            metrics
-     * @param lastRow
-     *            The highest index for the range of rows to use for row height
-     *            metrics
-     *
+     * @param table    The Table that hosts the data
+     * @param firstRow The lowest index for the range of rows to use for row
+     *                 height metrics
+     * @param lastRow  The highest index for the range of rows to use for row
+     *                 height metrics
      * @since 1.0
      */
-    public static void packRows( final JTable table, final int firstRow, final int lastRow ) {
+    public static void packRows( final JTable table,
+                                 final int firstRow,
+                                 final int lastRow ) {
         // Find out what the intra-cell spacing is between table rows.
         final int margin = table.getRowMargin();
 
@@ -144,7 +138,10 @@ public class TableInitializationUtilities {
         for ( int row = firstRow; row <= lastRow; row++ ) {
             // Get the preferred height for the current row, and use it to
             // update overall preferred row height for the selected row range.
-            final int preferredRowHeight = getPreferredRowHeight( table, row, rowHeight, margin );
+            final int preferredRowHeight = getPreferredRowHeight( table,
+                                                                  row,
+                                                                  rowHeight,
+                                                                  margin );
             rowHeight = FastMath.max( rowHeight, preferredRowHeight );
         }
 
@@ -155,18 +152,16 @@ public class TableInitializationUtilities {
     }
 
     /**
-     * Returns the preferred row height for a given row based on cell renderers.
+     * Returns the preferred row height for a given row based on cell
+     * renderers.
      *
-     * @param table
-     *            The Table that hosts the data
-     * @param row
-     *            The index of the table row whose preferred height is needed
-     * @param rowHeight
-     *            The cumulatively accrued row height from previous rows
-     * @param margin
-     *            The intra-cell spacing that is applied between table rows
+     * @param table     The Table that hosts the data
+     * @param row       The index of the table row whose preferred height is
+     *                  needed
+     * @param rowHeight The cumulatively accrued row height from previous rows
+     * @param margin    The intra-cell spacing that is applied between table
+     *                  rows
      * @return The preferred row height for a given row based on cell renderers
-     *
      * @since 1.0
      */
     public static int getPreferredRowHeight( final JTable table,
@@ -181,13 +176,17 @@ public class TableInitializationUtilities {
         final int firstColumn = 0;
         final int lastColumn = table.getColumnCount() - 1;
         for ( int column = firstColumn; column <= lastColumn; column++ ) {
-            final TableCellRenderer renderer = table.getCellRenderer( row, column );
-            final Component component = table.prepareRenderer( renderer, row, column );
-            final int preferredCellHeight = component.getPreferredSize().height + ( margin * 2 );
-            preferredRowHeight = FastMath.max( preferredRowHeight, preferredCellHeight );
+            final TableCellRenderer renderer = table.getCellRenderer( row,
+                                                                      column );
+            final Component component = table.prepareRenderer( renderer,
+                                                               row,
+                                                               column );
+            final int preferredCellHeight = component.getPreferredSize().height
+                                            + ( margin * 2 );
+            preferredRowHeight = FastMath.max( preferredRowHeight,
+                                               preferredCellHeight );
         }
 
         return preferredRowHeight;
     }
-
 }

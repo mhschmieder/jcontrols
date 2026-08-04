@@ -30,15 +30,17 @@
  */
 package com.mhschmieder.jcontrols.component;
 
-import javax.swing.JComponent;
 import java.awt.Dimension;
+
+import javax.swing.JComponent;
 
 public final class ComponentUtilities {
 
     /**
      * The default constructor is disabled, as this is a static utilities class
      */
-    private ComponentUtilities() {}
+    private ComponentUtilities() {
+    }
 
     /*
      * setMaxWidthToPreferred

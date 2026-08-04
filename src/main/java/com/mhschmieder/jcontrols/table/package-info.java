@@ -31,9 +31,5 @@
 /**
  * This package contains the jcontrols Library's GUI classes and utilities that
  * extend or standardize the features found in the Swing table sub-package.
- *
- * @version 1.0
- *
- * @author Mark Schmieder
  */
 package com.mhschmieder.jcontrols.table;

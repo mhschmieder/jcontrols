@@ -32,50 +32,49 @@ package com.mhschmieder.jcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
 
-import javax.swing.JMenuBar;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
+import javax.swing.JMenuBar;
+
 public class JxMenuBar extends JMenuBar {
     /**
-    *
-    */
-   private static final long   serialVersionUID    = -6016060768634838520L;
+     *
+     */
+    private static final long serialVersionUID = -6016060768634838520L;
+    // Cache the Client Properties (System Type, Locale, etc.).
+    protected ClientProperties _clientProperties;
+    // Keep a cached copy of the global rendering hints.
+    private RenderingHints _renderingHints;
 
-   // Keep a cached copy of the global rendering hints.
-   private RenderingHints      _renderingHints;
+    // Default constructor
+    protected JxMenuBar( final ClientProperties clientProperties ) {
+        // Always call the superclass constructor first!
+        super();
 
-   // Cache the Client Properties (System Type, Locale, etc.).
-   protected ClientProperties    _clientProperties;
+        _clientProperties = clientProperties;
+    }
 
-   // Default constructor
-   protected JxMenuBar(final ClientProperties clientProperties ) {
-       // Always call the superclass constructor first!
-       super();
+    // Override the repaint callback function, so we can force rendering hints.
+    // :NOTE: If this is done at initialization time, we have a null graphics
+    // context.
+    @Override
+    public void paintComponent( final Graphics g ) {
+        // :NOTE: We have to call the "super" class first, to make sure we
+        // preserve the look-and-feel of the owner component.
+        super.paintComponent( g );
 
-       _clientProperties = clientProperties;
-   }
+        if ( _renderingHints != null ) {
+            // Cast the graphics object so we can set rendering hints etc.
+            final Graphics2D g2 = ( Graphics2D ) g;
 
-   // Override the repaint callback function, so we can force rendering hints.
-   // :NOTE: If this is done at initialization time, we have a null graphics
-   // context.
-   @Override
-   public void paintComponent( final Graphics g ) {
-       // :NOTE: We have to call the "super" class first, to make sure we
-       // preserve the look-and-feel of the owner component.
-       super.paintComponent( g );
+            // Set the default rendering hints for this component.
+            g2.addRenderingHints( _renderingHints );
+        }
+    }
 
-       if ( _renderingHints != null ) {
-           // Cast the graphics object so we can set rendering hints etc.
-           final Graphics2D g2 = ( Graphics2D ) g;
-
-           // Set the default rendering hints for this component.
-           g2.addRenderingHints( _renderingHints );
-       }
-   }
-
-   public final void setRenderingHints( final RenderingHints renderingHints ) {
-       _renderingHints = renderingHints;
-   }
+    public final void setRenderingHints( final RenderingHints renderingHints ) {
+        _renderingHints = renderingHints;
+    }
 }

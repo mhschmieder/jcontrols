@@ -30,67 +30,62 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Component;
+
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
 
 /**
  * {@code JxToggleButtonCellRenderer} is a further specialization of
  * {@link JxCellRenderer} to handle cells that host toggle buttons, which we
  * generally want to fill the entire cell and which replace true/false text.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxToggleButtonCellRenderer extends JxCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long serialVersionUID     = -1059104648832704767L;
+    private static final long serialVersionUID = -1059104648832704767L;
 
     /**
      * Toggle buttons are always centered in their row headers so that borders
      * are balanced on all four sides.
      */
-    private static final int  ROW_HEADER_ALIGNMENT = SwingConstants.CENTER;
+    private static final int ROW_HEADER_ALIGNMENT = SwingConstants.CENTER;
 
     /**
      * Toggle buttons are always centered in their cells so that borders are
      * balanced on all four sides.
      */
-    private static final int  CELL_ALIGNMENT       = SwingConstants.CENTER;
-
-    /**
-     * The label to use for the toggle button when it is on.
-     */
-    private String            onLabel;
-
-    /**
-     * The label to use for the toggle button when it is off.
-     */
-    private String            offLabel;
-
+    private static final int CELL_ALIGNMENT = SwingConstants.CENTER;
     /**
      * The {@link Color} to use for the toggle button background when on.
      */
-    private final Color       onBackground;
-
+    private final Color onBackground;
     /**
      * The {@link Color} to use for the toggle button background when off.
      */
-    private final Color       offBackground;
-
+    private final Color offBackground;
     /**
      * The {@link Color} to use for the toggle button foreground when on.
      */
-    private final Color       onForeground;
-
+    private final Color onForeground;
     /**
      * The {@link Color} to use for the toggle button foreground when off.
      */
-    private final Color       offForeground;
+    private final Color offForeground;
+    /**
+     * The label to use for the toggle button when it is on.
+     */
+    private String onLabel;
+    /**
+     * The label to use for the toggle button when it is off.
+     */
+    private String offLabel;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -98,34 +93,31 @@ public class JxToggleButtonCellRenderer extends JxCellRenderer {
      * Constructs a Table Cell Renderer that is specialized to host toggle
      * buttons as the renderer for true/false boolean values.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param onButtonLabel
-     *            The initial label to use for the toggle button when it is on
-     * @param offButtonLabel
-     *            The initial label to use for the toggle button when it is off
-     * @param onBackgroundColor
-     *            The {@link Color} to use for toggle button background when on
-     * @param offBackgroundColor
-     *            The {@link Color} to use for toggle button background when off
-     * @param onForegroundColor
-     *            The {@link Color} to use for toggle button foreground when on
-     * @param offForegroundColor
-     *            The {@link Color} to use for toggle button foreground when off
-     *
-     * @version 1.0
+     * @param setAsRowHeader     {@code true} if this cell should be used as a
+     *                           row header
+     * @param fontSize           The preferred size of the fonts to be used by
+     *                           this table cell renderer
+     * @param onButtonLabel      The initial label to use for the toggle button
+     *                           when it is on
+     * @param offButtonLabel     The initial label to use for the toggle button
+     *                           when it is off
+     * @param onBackgroundColor  The {@link Color} to use for toggle button
+     *                           background when on
+     * @param offBackgroundColor The {@link Color} to use for toggle button
+     *                           background when off
+     * @param onForegroundColor  The {@link Color} to use for toggle button
+     *                           foreground when on
+     * @param offForegroundColor The {@link Color} to use for toggle button
+     *                           foreground when off
      */
-    public JxToggleButtonCellRenderer(final boolean setAsRowHeader,
-                                      final float fontSize,
-                                      final String onButtonLabel,
-                                      final String offButtonLabel,
-                                      final Color onBackgroundColor,
-                                      final Color offBackgroundColor,
-                                      final Color onForegroundColor,
-                                      final Color offForegroundColor ) {
+    public JxToggleButtonCellRenderer( final boolean setAsRowHeader,
+                                       final float fontSize,
+                                       final String onButtonLabel,
+                                       final String offButtonLabel,
+                                       final Color onBackgroundColor,
+                                       final Color offBackgroundColor,
+                                       final Color onForegroundColor,
+                                       final Color offForegroundColor ) {
         // Always call the superclass constructor first!
         super( setAsRowHeader, ROW_HEADER_ALIGNMENT, CELL_ALIGNMENT, fontSize );
 
@@ -147,10 +139,8 @@ public class JxToggleButtonCellRenderer extends JxCellRenderer {
      * conditional upon other settings or workflow, so it is important to allow
      * for the label to be changed post-construction.
      *
-     * @param onButtonLabel
-     *            The new label to use for the toggle button when it is on
-     *
-     * @version 1.0
+     * @param onButtonLabel The new label to use for the toggle button when it
+     *                      is on
      */
     public final void setOnButtonLabel( final String onButtonLabel ) {
         onLabel = onButtonLabel;
@@ -164,10 +154,8 @@ public class JxToggleButtonCellRenderer extends JxCellRenderer {
      * conditional upon other settings or workflow, so it is important to allow
      * for the label to be changed post-construction.
      *
-     * @param offButtonLabel
-     *            The new label to use for the toggle button when it is off
-     *
-     * @version 1.0
+     * @param offButtonLabel The new label to use for the toggle button when it
+     *                       is off
      */
     public final void setOffButtonLabel( final String offButtonLabel ) {
         offLabel = offButtonLabel;
@@ -186,22 +174,15 @@ public class JxToggleButtonCellRenderer extends JxCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellRendererComponent( final JTable table,
@@ -212,21 +193,28 @@ public class JxToggleButtonCellRenderer extends JxCellRenderer {
                                                     final int column ) {
         if ( ( value instanceof Boolean ) || ( value instanceof String ) ) {
             final boolean on = ( value instanceof Boolean )
-                ? ( ( Boolean ) value ).booleanValue()
-                : isSelected;
-            final String newValue = on ? onLabel : offLabel;
+                               ? ( ( Boolean ) value ).booleanValue()
+                               : isSelected;
+            final String newValue = on
+                                    ? onLabel
+                                    : offLabel;
 
-            final Component component = super.getTableCellRendererComponent( table,
-                                                                             newValue,
-                                                                             isSelected,
-                                                                             hasFocus,
-                                                                             row,
-                                                                             column );
+            final Component component = super.getTableCellRendererComponent(
+                    table,
+                    newValue,
+                    isSelected,
+                    hasFocus,
+                    row,
+                    column );
 
             // Set the background and foreground colors based on whether the
             // toggle button is on or off.
-            final Color background = on ? onBackground : offBackground;
-            final Color foreground = on ? onForeground : offForeground;
+            final Color background = on
+                                     ? onBackground
+                                     : offBackground;
+            final Color foreground = on
+                                     ? onForeground
+                                     : offForeground;
             component.setBackground( background );
             component.setForeground( foreground );
 
@@ -249,5 +237,4 @@ public class JxToggleButtonCellRenderer extends JxCellRenderer {
 
         return component;
     }
-
 }

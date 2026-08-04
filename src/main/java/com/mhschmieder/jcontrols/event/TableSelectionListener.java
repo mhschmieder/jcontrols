@@ -43,11 +43,11 @@ import javax.swing.event.ListSelectionListener;
  * provided at your own risk; especially given the portions that were commented
  * out a while back. It has been brought up to date style-wise and for proper
  * Javadocs documentation. My recollection is that it fell out of use solely due
- * to my conversion to an almost pure JavaFX based application code base (2015).
- *
- * @version 1.0
+ * to my conversion to an almost pure JavaFX based application code base
+ * (2015).
  *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class TableSelectionListener implements ListSelectionListener {
 
@@ -62,8 +62,7 @@ public class TableSelectionListener implements ListSelectionListener {
      * Constructs a specialized version of a List Selection Listener as it
      * pertains to lists of rows and columns (or simply cells) in a table.
      *
-     * @param tableOwner
-     *            The table owner for the selection listener
+     * @param tableOwner The table owner for the selection listener
      */
     public TableSelectionListener( final JTable tableOwner ) {
         table = tableOwner;
@@ -76,11 +75,8 @@ public class TableSelectionListener implements ListSelectionListener {
      * refers to selected rows and/or columns or just selected cells, in the
      * table to which this listener is attached.
      *
-     * @param lse
-     *            The list selection event that characterizes the change of
+     * @param lse The list selection event that characterizes the change of
      *            selected rows and columns (or cells) within the table
-     *
-     * @version 1.0
      */
     @Override
     public void valueChanged( final ListSelectionEvent lse ) {
@@ -98,7 +94,9 @@ public class TableSelectionListener implements ListSelectionListener {
                 column++;
                 if ( column > ( table.getColumnCount() - 1 ) ) {
                     column = 0;
-                    row = ( row == ( table.getRowCount() - 1 ) ) ? 0 : row + 1;
+                    row = ( row == ( table.getRowCount() - 1 ) )
+                          ? 0
+                          : row + 1;
                 }
             }
             // Select the cell in the table.
@@ -115,5 +113,4 @@ public class TableSelectionListener implements ListSelectionListener {
             // }
         }
     }
-
 }

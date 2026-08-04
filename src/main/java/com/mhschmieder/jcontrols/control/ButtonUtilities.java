@@ -32,36 +32,57 @@ package com.mhschmieder.jcontrols.control;
 
 import com.mhschmieder.jcontrols.icon.IconFactory;
 
-import javax.swing.AbstractButton;
-import javax.swing.Icon;
-import javax.swing.KeyStroke;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import javax.swing.AbstractButton;
+import javax.swing.Icon;
+import javax.swing.KeyStroke;
+
 public class ButtonUtilities {
-    
+
     /**
      * The mnemonic marker in our action properties files was chosen many years
      * ago and was set to match Qt and other GUI toolkit traditions in hopes
      * that property files could be shared across languages. Rather than edit
-     * thousands of lines in properties files to match the enforced mnemonic 
-     * for JavaFX, this one has been retained for Swing menus.
+     * thousands of lines in properties files to match the enforced mnemonic for
+     * JavaFX, this one has been retained for Swing menus.
      */
     public static final char SWING_MNEMONIC_MARKER = '&';
-    
+
     /**
-     * JavaFX has an enforced mnemonic character, which is the underscore. As
-     * it would be a Herculean effort to change existing action property files,
-     * the older Swing mnemonic is retained, with a mapper method for JavaFX.
+     * JavaFX has an enforced mnemonic character, which is the underscore. As it
+     * would be a Herculean effort to change existing action property files, the
+     * older Swing mnemonic is retained, with a mapper method for JavaFX.
      */
     public static final char JAVAFX_MNEMONIC_MARKER = '_';
 
-    public static String getButtonDeselectedText(
-            final String groupName,
-            final String itemName,
-            final ResourceBundle resourceBundle ) {
+    // NOTE: The constructor is disabled, as this is a static class.
+    private ButtonUtilities() {
+    }
+
+    public static String getButtonDeselectedText( final String groupName,
+                                                  final String itemName,
+                                                  final ResourceBundle resourceBundle ) {
         //return getButtonText( groupName, itemName, false, resourceBundle );
         return getButtonText( groupName, itemName, resourceBundle );
+    }
+
+    // Get the button text from the resource bundle, if applicable.
+    public static String getButtonText( final String groupName,
+                                        final String itemName,
+                                        //final boolean selected,
+                                        final ResourceBundle resourceBundle ) {
+        // Get the button label from the resource bundle, if applicable.
+        final String buttonLabel = getButtonLabel( groupName, itemName,
+                //selected,
+                                                   resourceBundle );
+        if ( ( buttonLabel == null ) || buttonLabel.trim().isEmpty() ) {
+            return null;
+        }
+
+        // Strip the mnemonic marker from the button label.
+        return handleMnemonicMarker( buttonLabel, false );
     }
 
     // TODO: Review all calling hierarchies for how selected vs. deselected is
@@ -76,15 +97,15 @@ public class ButtonUtilities {
         }
 
         // Composite the button name from the group and item names.
-        final String buttonName = ( ( itemName == null )
-                || itemName.trim().isEmpty() )
-            ? groupName
-            : groupName + "." + itemName;
+        final String buttonName = ( ( itemName == null ) || itemName.trim()
+                                                                    .isEmpty() )
+                                  ? groupName
+                                  : groupName + "." + itemName;
 
         // Generate the resource lookup key for the button label.
         final String resourceKey = buttonName + ".label";
         //+ ( selected ? ".selected" : "deselected" )
-        
+
         try {
             return resourceBundle.getString( resourceKey );
         }
@@ -94,46 +115,84 @@ public class ButtonUtilities {
         }
     }
 
-    public static String getButtonSelectedText(
-            final String groupName,
-            final String itemName,
-            final ResourceBundle resourceBundle ) {
+    /**
+     * Returns the provided action label with its Swing mnemonic marker either
+     * stripped or replaced with the JavaFX mnemonic marker.
+     *
+     * @param actionLabel     The action label whose Swing mnemonic marker
+     *                        should either be stripped or replaced
+     * @param replaceMnemonic {@code true} if the Swing mnemonic marker should
+     *                        be replaced with the JavaFX mnemonic marker;
+     *                        {@code false} if it should simply be stripped
+     *                        without replacement
+     * @return the provided action label with its Swing mnemonic marker
+     *         stripped
+     */
+    public static String handleMnemonicMarker( final String actionLabel,
+                                               final boolean replaceMnemonic ) {
+        final int mnemonicMarkerIndex = getMnemonicMarkerIndex( actionLabel );
+
+        // NOTE: If no mnemonic marker is found, "-1" is returned, which is then
+        //  incremented to use the first character as the mnemonic (by default).
+        final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
+                                  ? mnemonicMarkerIndex + 1
+                                  : 0;
+
+        try {
+            final String labelPreMnemonic = actionLabel.substring( 0,
+                                                                   mnemonicMarkerIndex );
+            final String labelPostMnemonic = actionLabel.substring(
+                    mnemonicIndex );
+
+            // Conditionally strip the Swing mnemonic marker from the label, or
+            // replace the Swing mnemonic marker with the one for JavaFX.
+            final StringBuilder adjustedLabel = new StringBuilder();
+            adjustedLabel.append( labelPreMnemonic );
+            if ( replaceMnemonic ) {
+                adjustedLabel.append( JAVAFX_MNEMONIC_MARKER );
+            }
+            adjustedLabel.append( labelPostMnemonic );
+            return adjustedLabel.toString();
+        }
+        catch ( final IndexOutOfBoundsException ioobe ) {
+            ioobe.printStackTrace();
+            return actionLabel;
+        }
+    }
+
+    /**
+     * Return the index of the Swing mnemonic marker in the provided action
+     * label.
+     *
+     * @param actionLabel The action label that contains a Swing mnemonic
+     *                    marker
+     * @return the index of the Swing mnemonic marker in the provided action
+     *         label
+     */
+    public static int getMnemonicMarkerIndex( final String actionLabel ) {
+        return actionLabel.indexOf( SWING_MNEMONIC_MARKER );
+    }
+
+    public static String getButtonSelectedText( final String groupName,
+                                                final String itemName,
+                                                final ResourceBundle resourceBundle ) {
         //return getButtonText( groupName, itemName, true, resourceBundle );
         return getButtonText( groupName, itemName, resourceBundle );
     }
 
-    // Get the button text from the resource bundle, if applicable.
-    public static String getButtonText( final String groupName,
-                                        final String itemName,
-                                        //final boolean selected,
-                                        final ResourceBundle resourceBundle ) {
-        // Get the button label from the resource bundle, if applicable.
-        final String buttonLabel = getButtonLabel(  groupName,
-                                                    itemName,
-                                                    //selected,
-                                                    resourceBundle );
-        if ( ( buttonLabel == null ) || buttonLabel.trim().isEmpty() ) {
-            return null;
-        }
-
-        // Strip the mnemonic marker from the button label.
-        return handleMnemonicMarker( buttonLabel, false );
-    }
-
-    public static String getButtonToolTipText(
-            final String groupName,
-            final String itemName,
-            final ResourceBundle resourceBundle ) {
+    public static String getButtonToolTipText( final String groupName,
+                                               final String itemName,
+                                               final ResourceBundle resourceBundle ) {
         // There must always at least be a group name for each Button.
         if ( ( groupName == null ) || groupName.trim().isEmpty() ) {
             return null;
         }
 
         // Composite the button name from the group and item names.
-        final String buttonName = ( ( itemName == null )
-                || itemName.trim().isEmpty() )
-            ? groupName
-            : groupName + "." + itemName;
+        final String buttonName = ( ( itemName == null ) || itemName.trim()
+                                                                    .isEmpty() )
+                                  ? groupName
+                                  : groupName + "." + itemName;
 
         // Generate the resource lookup key for the Button Tool Tip.
         final String resourceKey = buttonName + ".toolTip";
@@ -156,19 +215,6 @@ public class ButtonUtilities {
         }
     }
 
-    // NOTE: This function should only be used for Latin alphanumeric
-    //  characters. See the Mnemonics.java example for a more complex and
-    //  foolproof methodology for finding the key code for a mnemonic.
-    public static char getMnemonicChar(final String key) {
-        final int mnemonicMarkerIndex = getMnemonicMarkerIndex( key );
-        final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
-            ? mnemonicMarkerIndex + 1
-            : 0;
-        //final char mnemonicLabel = key.toUpperCase( Locale.getDefault() )
-        return key.toUpperCase( new Locale( "en", "US" ) )
-                .charAt( mnemonicIndex );
-    }
-
     // NOTE: This always returns zero, due to a quirk in how programmatic key
     //  code retrieval is not directly supported and thus results in an
     //  undefined key code. The solution is found in Mnemonics.java from the
@@ -177,70 +223,36 @@ public class ButtonUtilities {
     public static int getMnemonicKeyCode( final String key ) {
         final int mnemonicMarkerIndex = getMnemonicMarkerIndex( key );
         final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
-            ? mnemonicMarkerIndex + 1
-            : 0;
+                                  ? mnemonicMarkerIndex + 1
+                                  : 0;
         //final char mnemonicLabel = key.toUpperCase( Locale.getDefault() )
-        final char mnemonicLabel = key.toUpperCase( new Locale(
-                "en", "US" ) ) .charAt( mnemonicIndex );
-        final KeyStroke mnemonicKeyStroke = KeyStroke
-                .getKeyStroke( mnemonicLabel );
+        final char mnemonicLabel = key.toUpperCase( new Locale( "en", "US" ) )
+                                      .charAt( mnemonicIndex );
+        final KeyStroke mnemonicKeyStroke = KeyStroke.getKeyStroke(
+                mnemonicLabel );
         //final AWTKeyStroke mnemonicAWTKeyStroke = KeyStroke
         //.getAWTKeyStroke( mnemonicLabel );
         //return mnemonicAWTKeyStroke.getKeyCode();
         return mnemonicKeyStroke.getKeyCode();
     }
 
-    /**
-     * Return the index of the Swing mnemonic marker in the provided action label.
-     * 
-     * @param actionLabel The action label that contains a Swing mnemonic marker
-     * @return the index of the Swing mnemonic marker in the provided action label
-     */
-    public static int getMnemonicMarkerIndex( final String actionLabel ) {
-        return actionLabel.indexOf( SWING_MNEMONIC_MARKER );
-    }
+    // Set all the resources for a button (e.g. icon, text, mnemonic).
+    public static boolean setButtonResources( final AbstractButton button,
+                                              final String groupName,
+                                              final String itemName,
+                                              final Icon icon,
+                                              final ResourceBundle resourceBundle,
+                                              final boolean useMnemonic ) {
+        // Set the button icons to the supplied enabled icon reference.
+        setButtonIcons( button, icon, icon );
 
-    /**
-     * Returns the provided action label with its Swing mnemonic marker either 
-     * stripped or replaced with the JavaFX mnemonic marker.
-     * 
-     * @param actionLabel The action label whose Swing mnemonic marker should either
-     *                    be stripped or replaced
-     * @param replaceMnemonic {@code true} if the Swing mnemonic marker should be
-     *                        replaced with the JavaFX mnemonic marker; {@code false}
-     *                        if it should simply be stripped without replacement
-     * @return the provided action label with its Swing mnemonic marker stripped
-     */
-    public static String handleMnemonicMarker( final String actionLabel,
-                                               final boolean replaceMnemonic ) {
-        final int mnemonicMarkerIndex = getMnemonicMarkerIndex( actionLabel );
- 
-        // NOTE: If no mnemonic marker is found, "-1" is returned, which is then
-        //  incremented to use the first character as the mnemonic (by default).
-        final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
-            ? mnemonicMarkerIndex + 1
-            : 0;
-        
-        try {
-            final String labelPreMnemonic = actionLabel
-                    .substring( 0, mnemonicMarkerIndex );
-            final String labelPostMnemonic = actionLabel.substring(
-                    mnemonicIndex );
-
-            // Conditionally strip the Swing mnemonic marker from the label, or
-            // replace the Swing mnemonic marker with the one for JavaFX.
-            final StringBuilder adjustedLabel = new StringBuilder();
-            adjustedLabel.append( labelPreMnemonic );
-            if ( replaceMnemonic ) {
-                adjustedLabel.append( JAVAFX_MNEMONIC_MARKER );
-            }
-            adjustedLabel.append( labelPostMnemonic );
-            return adjustedLabel.toString();
-        }
-        catch ( final IndexOutOfBoundsException ioobe ) {
-            ioobe.printStackTrace();
-            return actionLabel;
-        }
+        // Set the button text and mnemonic from a resource bundle, if
+        // applicable.
+        return setButtonText( button,
+                              groupName,
+                              itemName,
+                              resourceBundle,
+                              useMnemonic );
     }
 
     public static boolean setButtonIcons( final AbstractButton button,
@@ -265,93 +277,6 @@ public class ButtonUtilities {
         return enabledIcon != null;
     }
 
-    // Set button icons from a JAR-resident resource, if applicable.
-    public static boolean setButtonIcons( final AbstractButton button,
-                                          final String iconFilename ) {
-        // Get button icon from a JAR-resident resource, if applicable.
-        final Icon icon = IconFactory.makeImageIcon( iconFilename );
-
-        // Try to set the button icons, and report whether they are null.
-        return setButtonIcons( button, icon, icon );
-    }
-
-    // Set button icons from JAR-resident resources, if applicable.
-    public static boolean setButtonIcons( final AbstractButton button,
-                                          final String enabledIconFilename,
-                                          final String disabledIconFilename ) {
-        // Get button icons from JAR-resident resources, if applicable.
-        final Icon enabledIcon = IconFactory.makeImageIcon(
-                enabledIconFilename );
-        final Icon disabledIcon = IconFactory.makeImageIcon(
-                disabledIconFilename );
-
-        // Try to set the button icons, and report whether they are null.
-        return setButtonIcons( button, enabledIcon, disabledIcon );
-    }
-
-    // Set all the resources for a button (e.g. icon, text, mnemonic).
-    public static boolean setButtonResources(
-            final AbstractButton button,
-            final String groupName,
-            final String itemName,
-            final Icon icon,
-            final ResourceBundle resourceBundle,
-            final boolean useMnemonic ) {
-        // Set the button icons to the supplied enabled icon reference.
-        setButtonIcons( button, icon, icon );
-
-        // Set the button text and mnemonic from a resource bundle, if
-        // applicable.
-        return setButtonText(   button,
-                                groupName,
-                                itemName,
-                                resourceBundle,
-                                useMnemonic );
-    }
-
-    // Set all the resources for a button (e.g. icon, text, mnemonic).
-    public static boolean setButtonResources(
-            final AbstractButton button,
-            final String groupName,
-            final String itemName,
-            final String iconFilename,
-            final ResourceBundle resourceBundle,
-            final boolean useMnemonic ) {
-        // Set the button icon from a JAR-resident resource, if applicable.
-        setButtonIcons( button, iconFilename );
-
-        // Set the button text and mnemonic from a resource bundle, if
-        // applicable.
-        return setButtonText(
-                button,
-                groupName,
-                itemName,
-                resourceBundle,
-                useMnemonic );
-    }
-
-    // Set all the resources for a button (e.g. icon, text, mnemonic).
-    public static boolean setButtonResources(
-            final AbstractButton button,
-            final String groupName,
-            final String itemName,
-            final String enabledIconFilename,
-            final String disabledIconFilename,
-            final ResourceBundle resourceBundle,
-            final boolean useMnemonic ) {
-        // Set the button icons from JAR-resident resources, if applicable.
-        setButtonIcons( button, enabledIconFilename, disabledIconFilename );
-
-        // Set the button text and mnemonic from a resource bundle, if
-        // applicable.
-        return setButtonText(
-                button,
-                groupName,
-                itemName,
-                resourceBundle,
-                useMnemonic );
-    }
-
     // Set button text and mnemonic from a resource bundle, if applicable.
     public static boolean setButtonText( final AbstractButton button,
                                          final String groupName,
@@ -364,15 +289,15 @@ public class ButtonUtilities {
         }
 
         // Get the button label from the resource bundle, if applicable.
-        final String buttonLabel = getButtonLabel( 
-                groupName, itemName, resourceBundle );
+        final String buttonLabel = getButtonLabel( groupName,
+                                                   itemName,
+                                                   resourceBundle );
         if ( ( buttonLabel == null ) || buttonLabel.trim().isEmpty() ) {
             return false;
         }
 
         // Strip the mnemonic marker from the button label.
-        final String buttonText = handleMnemonicMarker(
-                buttonLabel, false );
+        final String buttonText = handleMnemonicMarker( buttonLabel, false );
         if ( ( buttonText == null ) || buttonText.trim().isEmpty() ) {
             return false;
         }
@@ -391,7 +316,8 @@ public class ButtonUtilities {
             // Try to set the button displayed mnemonic index.
             // NOTE: The mnemonic marker index on the original label
             //  corresponds to the mnemonic index on the stripped label.
-            final int mnemonicMarkerIndex = getMnemonicMarkerIndex( buttonLabel );
+            final int mnemonicMarkerIndex
+                    = getMnemonicMarkerIndex( buttonLabel );
             try {
                 button.setDisplayedMnemonicIndex( mnemonicMarkerIndex );
             }
@@ -404,7 +330,79 @@ public class ButtonUtilities {
         return true;
     }
 
-    // NOTE: The constructor is disabled, as this is a static class.
-    private ButtonUtilities() {
+    // NOTE: This function should only be used for Latin alphanumeric
+    //  characters. See the Mnemonics.java example for a more complex and
+    //  foolproof methodology for finding the key code for a mnemonic.
+    public static char getMnemonicChar( final String key ) {
+        final int mnemonicMarkerIndex = getMnemonicMarkerIndex( key );
+        final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
+                                  ? mnemonicMarkerIndex + 1
+                                  : 0;
+        //final char mnemonicLabel = key.toUpperCase( Locale.getDefault() )
+        return key.toUpperCase( new Locale( "en", "US" ) )
+                  .charAt( mnemonicIndex );
+    }
+
+    // Set all the resources for a button (e.g. icon, text, mnemonic).
+    public static boolean setButtonResources( final AbstractButton button,
+                                              final String groupName,
+                                              final String itemName,
+                                              final String iconFilename,
+                                              final ResourceBundle resourceBundle,
+                                              final boolean useMnemonic ) {
+        // Set the button icon from a JAR-resident resource, if applicable.
+        setButtonIcons( button, iconFilename );
+
+        // Set the button text and mnemonic from a resource bundle, if
+        // applicable.
+        return setButtonText( button,
+                              groupName,
+                              itemName,
+                              resourceBundle,
+                              useMnemonic );
+    }
+
+    // Set button icons from a JAR-resident resource, if applicable.
+    public static boolean setButtonIcons( final AbstractButton button,
+                                          final String iconFilename ) {
+        // Get button icon from a JAR-resident resource, if applicable.
+        final Icon icon = IconFactory.makeImageIcon( iconFilename );
+
+        // Try to set the button icons, and report whether they are null.
+        return setButtonIcons( button, icon, icon );
+    }
+
+    // Set all the resources for a button (e.g. icon, text, mnemonic).
+    public static boolean setButtonResources( final AbstractButton button,
+                                              final String groupName,
+                                              final String itemName,
+                                              final String enabledIconFilename,
+                                              final String disabledIconFilename,
+                                              final ResourceBundle resourceBundle,
+                                              final boolean useMnemonic ) {
+        // Set the button icons from JAR-resident resources, if applicable.
+        setButtonIcons( button, enabledIconFilename, disabledIconFilename );
+
+        // Set the button text and mnemonic from a resource bundle, if
+        // applicable.
+        return setButtonText( button,
+                              groupName,
+                              itemName,
+                              resourceBundle,
+                              useMnemonic );
+    }
+
+    // Set button icons from JAR-resident resources, if applicable.
+    public static boolean setButtonIcons( final AbstractButton button,
+                                          final String enabledIconFilename,
+                                          final String disabledIconFilename ) {
+        // Get button icons from JAR-resident resources, if applicable.
+        final Icon enabledIcon
+                = IconFactory.makeImageIcon( enabledIconFilename );
+        final Icon disabledIcon = IconFactory.makeImageIcon(
+                disabledIconFilename );
+
+        // Try to set the button icons, and report whether they are null.
+        return setButtonIcons( button, enabledIcon, disabledIcon );
     }
 }

@@ -41,53 +41,51 @@ import javax.swing.JTextField;
  * {@link DefaultCellEditor} for the behavior and look to be used for regular
  * cells vs. row headers (when present).
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public abstract class JxCellEditor extends DefaultCellEditor {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = 7560893014592073280L;
 
     /**
      * Flag for whether this cell (if {@code true}) is a row header or not.
      */
-    protected final boolean   cellIsRowHeader;
+    protected final boolean cellIsRowHeader;
 
     /**
      * Flag for whether this cell (if {@code true}) should be enabled by
      * default. This might change contextual, so is not marked as final.
      */
-    protected boolean         defaultEnabled;
+    protected boolean defaultEnabled;
 
     /**
      * Flag for whether this cell (if {@code true}) should be visible by
      * default. This might change contextual, so is not marked as final.
      */
-    protected boolean         defaultVisible;
+    protected boolean defaultVisible;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs a Cell Editor that customizes how Text Fields are handled.
      *
-     * @param textField
-     *            The Text Field (or derived class) to use as the cell editor
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default
-     *
-     * @version 1.0
+     * @param textField   The Text Field (or derived class) to use as the cell
+     *                    editor
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param isEnabled   {@code true} if this cell should be enabled by
+     *                    default
+     * @param isVisible   {@code true} if this cell should be visible by
+     *                    default
      */
-    public JxCellEditor(final JTextField textField,
-                        final boolean isRowHeader,
-                        final boolean isEnabled,
-                        final boolean isVisible ) {
+    public JxCellEditor( final JTextField textField,
+                         final boolean isRowHeader,
+                         final boolean isEnabled,
+                         final boolean isVisible ) {
         // Always call the superclass constructor first!
         super( textField );
 
@@ -99,21 +97,19 @@ public abstract class JxCellEditor extends DefaultCellEditor {
     /**
      * Constructs a Cell Editor that customizes how Check Boxes are handled.
      *
-     * @param checkBox
-     *            The Check Box (or derived class) to use as the cell editor
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default
-     *
-     * @version 1.0
+     * @param checkBox    The Check Box (or derived class) to use as the cell
+     *                    editor
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param isEnabled   {@code true} if this cell should be enabled by
+     *                    default
+     * @param isVisible   {@code true} if this cell should be visible by
+     *                    default
      */
-    public JxCellEditor(final JCheckBox checkBox,
-                        final boolean isRowHeader,
-                        final boolean isEnabled,
-                        final boolean isVisible ) {
+    public JxCellEditor( final JCheckBox checkBox,
+                         final boolean isRowHeader,
+                         final boolean isEnabled,
+                         final boolean isVisible ) {
         // Always call the superclass constructor first!
         super( checkBox );
 
@@ -125,21 +121,19 @@ public abstract class JxCellEditor extends DefaultCellEditor {
     /**
      * Constructs a Cell Editor that customizes how Combo Boxes are handled.
      *
-     * @param comboBox
-     *            The Combo Box (or derived class) to use as the cell editor
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default
-     *
-     * @version 1.0
+     * @param comboBox    The Combo Box (or derived class) to use as the cell
+     *                    editor
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param isEnabled   {@code true} if this cell should be enabled by
+     *                    default
+     * @param isVisible   {@code true} if this cell should be visible by
+     *                    default
      */
-    public JxCellEditor(final JComboBox< String > comboBox,
-                        final boolean isRowHeader,
-                        final boolean isEnabled,
-                        final boolean isVisible ) {
+    public JxCellEditor( final JComboBox< String > comboBox,
+                         final boolean isRowHeader,
+                         final boolean isEnabled,
+                         final boolean isVisible ) {
         // Always call the superclass constructor first!
         super( comboBox );
 
@@ -151,13 +145,11 @@ public abstract class JxCellEditor extends DefaultCellEditor {
     ////////////////// Accessor methods for private data /////////////////////
 
     /**
-     * Returns {@code true} if this cell is enabled by default;
-     * {@code false} otherwise.
+     * Returns {@code true} if this cell is enabled by default; {@code false}
+     * otherwise.
      *
      * @return {@code true} if this cell is enabled by default; {@code false}
      *         otherwise
-     *
-     * @version 1.0
      */
     public final boolean isDefaultEnabled() {
         return defaultEnabled;
@@ -167,11 +159,8 @@ public abstract class JxCellEditor extends DefaultCellEditor {
      * Sets the flag for whether this cell (if {@code true}) should be enabled
      * by default.
      *
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default;
-     *            {@code false} otherwise
-     *
-     * @version 1.0
+     * @param isEnabled {@code true} if this cell should be enabled by default;
+     *                  {@code false} otherwise
      */
     public final void setDefaultEnabled( final boolean isEnabled ) {
         defaultEnabled = isEnabled;
@@ -181,13 +170,11 @@ public abstract class JxCellEditor extends DefaultCellEditor {
     }
 
     /**
-     * Returns {@code true} if this cell is visible by default;
-     * {@code false} otherwise.
+     * Returns {@code true} if this cell is visible by default; {@code false}
+     * otherwise.
      *
      * @return {@code true} if this cell is visible by default; {@code false}
      *         otherwise
-     *
-     * @version 1.0
      */
     public final boolean isDefaultVisible() {
         return defaultVisible;
@@ -197,11 +184,8 @@ public abstract class JxCellEditor extends DefaultCellEditor {
      * Sets the flag for whether this cell (if {@code true}) should be visible
      * by default.
      *
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default;
-     *            {@code false} otherwise
-     *
-     * @version 1.0
+     * @param isVisible {@code true} if this cell should be visible by default;
+     *                  {@code false} otherwise
      */
     public void setDefaultVisible( final boolean isVisible ) {
         defaultVisible = isVisible;
@@ -211,11 +195,8 @@ public abstract class JxCellEditor extends DefaultCellEditor {
      * Sets the status of whether the editor component should be focusable.
      * {@code true} if focusable; {@code false} otherwise
      *
-     * @param focusable
-     *            {@code true} if the editor component should be focusable;
-     *            {@code false} otherwise
-     *
-     * @version 1.0
+     * @param focusable {@code true} if the editor component should be
+     *                  focusable; {@code false} otherwise
      */
     public final void setFocusable( final boolean focusable ) {
         // Override whether the editor component is focusable or not. This is
@@ -234,13 +215,10 @@ public abstract class JxCellEditor extends DefaultCellEditor {
     /**
      * Sets the {@link InputVerifier} to apply to the Text Field's value.
      *
-     * @param inputVerifier
-     *            The {@link InputVerifier} to apply to the Text Field's value
-     *
-     * @version 1.0
+     * @param inputVerifier The {@link InputVerifier} to apply to the Text
+     *                      Field's value
      */
     public void setInputVerifier( final InputVerifier inputVerifier ) {
         editorComponent.setInputVerifier( inputVerifier );
     }
-
 }

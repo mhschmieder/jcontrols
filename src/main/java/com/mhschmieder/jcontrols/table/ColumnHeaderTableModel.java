@@ -42,13 +42,13 @@ import javax.swing.table.DefaultTableModel;
  * tables that may switch data types at a certain row but which need to "look"
  * like one table. It was an early attempt to start modeling Excel in Swing.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class ColumnHeaderTableModel extends DefaultTableModel {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = -945161643060780325L;
 
@@ -60,14 +60,13 @@ public class ColumnHeaderTableModel extends DefaultTableModel {
      * is comprised of the column names but has to be set separately as this is
      * a one row pseudo-header table that doesn't have a regular Table Header.
      *
-     * @param columnNames
-     *            The names of the table columns
-     * @param headerRow
-     *            The header row, which is comprised of the column names
-     *
+     * @param columnNames The names of the table columns
+     * @param headerRow   The header row, which is comprised of the column
+     *                    names
      * @since 1.0
      */
-    public ColumnHeaderTableModel( final Object[] columnNames, final Object[] headerRow ) {
+    public ColumnHeaderTableModel( final Object[] columnNames,
+                                   final Object[] headerRow ) {
         // Always call the superclass constructor first!
         super();
 
@@ -91,23 +90,21 @@ public class ColumnHeaderTableModel extends DefaultTableModel {
      * code to determine when a specific cell is editable; only the JVM should
      * invoke this method.
      *
-     * @param row
-     *            The row whose value is to be queried
-     * @param column
-     *            The column whose value is to be queried
+     * @param row    The row whose value is to be queried
+     * @param column The column whose value is to be queried
      * @return {@code false} always
-     *
-     * @version 1.0
      */
     @Override
-    public boolean isCellEditable( final int row, final int column ) {
+    public boolean isCellEditable( final int row,
+                                   final int column ) {
         return false;
     }
 
     ////////////////// AbstractTableModel method overrides ///////////////////
 
     /**
-     * Returns <code>Object.class</code> regardless of <code>columnIndex</code>.
+     * Returns <code>Object.class</code> regardless of
+     * <code>columnIndex</code>.
      * <p>
      * {@code JTable} uses this method to determine the default renderer/editor
      * for each cell. If we didn't implement this method, all columns would
@@ -115,15 +112,11 @@ public class ColumnHeaderTableModel extends DefaultTableModel {
      * a moot point in this case as this is a one-row table of column names
      * only. Still, it is best to implement it vs. depending on the superclass.
      *
-     * @param columnIndex
-     *            The column being queried
+     * @param columnIndex The column being queried
      * @return The class of the specified column, which is always String.class
-     *
-     * @version 1.0
      */
     @Override
     public Class< ? > getColumnClass( final int columnIndex ) {
         return String.class;
     }
-
 }

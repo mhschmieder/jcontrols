@@ -30,31 +30,31 @@
  */
 package com.mhschmieder.jcontrols.icon;
 
-import javax.swing.Icon;
 import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.Insets;
+
+import javax.swing.Icon;
 
 /**
  * {@code ButtonIcon} is a specific implementation of the {@link Icon} interface
  * that takes into account the constraints of menu bar and tool bar use of icons
  * in button-derived classes.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class ButtonIcon implements Icon {
 
     /**
      * The width of the icon, in pixels.
      */
-    private final int    iconWidth;
+    private final int iconWidth;
 
     /**
      * The height of the icon, in pixels.
      */
-    private final int    iconHeight;
+    private final int iconHeight;
 
     /**
      * The insets to use on all four sides of the icon, in its host component.
@@ -67,10 +67,8 @@ public class ButtonIcon implements Icon {
      * Constructs a {@code ButtonIcon} as a perfect square using the size (in
      * pixels) that is established by the {@link IconContext}.
      *
-     * @param iconContext
-     *            The icon context for determining the icon size in pixels
-     *
-     * @version 1.0
+     * @param iconContext The icon context for determining the icon size in
+     *                    pixels
      */
     protected ButtonIcon( final IconContext iconContext ) {
         this( IconUtilities.getIconSize( iconContext ),
@@ -81,36 +79,31 @@ public class ButtonIcon implements Icon {
      * Constructs a {@code ButtonIcon} as a perfect square using the supplied
      * size and insets (in pixels).
      *
-     * @param iconSize
-     *            The size to use for both the width and height of the icon
-     * @param iconInsetsValue
-     *            The preferred icon insets, in pixels
-     *
-     * @version 1.0
+     * @param iconSize        The size to use for both the width and height of
+     *                        the icon
+     * @param iconInsetsValue The preferred icon insets, in pixels
      */
-    protected ButtonIcon( final int iconSize, final int iconInsetsValue ) {
+    protected ButtonIcon( final int iconSize,
+                          final int iconInsetsValue ) {
         this( iconSize, iconSize, iconInsetsValue );
     }
 
     /**
      * Constructs a {@code ButtonIcon} with the preferred width and height.
      *
-     * @param preferredIconWidth
-     *            The preferred width of the icon, in pixels
-     * @param preferredIconHeight
-     *            The preferred height of the icon, in pixels
-     * @param iconInsetsValue
-     *            The preferred icon insets, in pixels
-     *
-     * @version 1.0
+     * @param preferredIconWidth  The preferred width of the icon, in pixels
+     * @param preferredIconHeight The preferred height of the icon, in pixels
+     * @param iconInsetsValue     The preferred icon insets, in pixels
      */
     protected ButtonIcon( final int preferredIconWidth,
                           final int preferredIconHeight,
                           final int iconInsetsValue ) {
         iconWidth = preferredIconWidth;
         iconHeight = preferredIconHeight;
-        iconInsets =
-                   new Insets( iconInsetsValue, iconInsetsValue, iconInsetsValue, iconInsetsValue );
+        iconInsets = new Insets( iconInsetsValue,
+                                 iconInsetsValue,
+                                 iconInsetsValue,
+                                 iconInsetsValue );
     }
 
     ////////////////// Accessor methods for private data /////////////////////
@@ -119,9 +112,8 @@ public class ButtonIcon implements Icon {
      * Returns the current icon insets (a set of four values; one for each
      * side).
      *
-     * @return The current icon insets (a set of four values; one for each side)
-     *
-     * @version 1.0
+     * @return The current icon insets (a set of four values; one for each
+     *         side)
      */
     protected Insets getIconInsets() {
         return iconInsets;
@@ -134,18 +126,12 @@ public class ButtonIcon implements Icon {
      * {@code component} argument to get properties useful for painting, e.g.
      * the foreground or background color.
      *
-     * @param component
-     *            The component to use for getting properties related to
-     *            painting
-     * @param graphicsContext
-     *            The {@link Graphics} to use for getting a canvas to draw or
-     *            paint the icon on
-     * @param x
-     *            The x coordinate for the icon
-     * @param y
-     *            The y coordinate for the icon
-     *
-     * @version 1.0
+     * @param component       The component to use for getting properties
+     *                        related to painting
+     * @param graphicsContext The {@link Graphics} to use for getting a canvas
+     *                        to draw or paint the icon on
+     * @param x               The x coordinate for the icon
+     * @param y               The y coordinate for the icon
      */
     @Override
     public void paintIcon( final Component component,
@@ -161,8 +147,6 @@ public class ButtonIcon implements Icon {
      * Returns the width of the icon, in pixels.
      *
      * @return The width of the icon, in pixels
-     *
-     * @version 1.0
      */
     @Override
     public int getIconWidth() {
@@ -173,12 +157,9 @@ public class ButtonIcon implements Icon {
      * Returns the height of the icon, in pixels.
      *
      * @return The height of the icon, in pixels
-     *
-     * @version 1.0
      */
     @Override
     public int getIconHeight() {
         return iconHeight;
     }
-
 }

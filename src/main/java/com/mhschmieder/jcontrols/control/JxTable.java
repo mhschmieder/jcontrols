@@ -34,6 +34,14 @@ import com.mhschmieder.jcontrols.table.TableConstants;
 import com.mhschmieder.jcontrols.util.ForegroundManager;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 
+import java.awt.AWTEvent;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.EventQueue;
+import java.awt.Toolkit;
+import java.awt.event.KeyEvent;
+import java.util.EventObject;
+
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JRootPane;
@@ -46,13 +54,6 @@ import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
 import javax.swing.text.JTextComponent;
-import java.awt.AWTEvent;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.EventQueue;
-import java.awt.Toolkit;
-import java.awt.event.KeyEvent;
-import java.util.EventObject;
 
 /**
  * {@code XTable} is an enhanced table base class for Swing that adds
@@ -64,43 +65,41 @@ import java.util.EventObject;
  * were taken to solve some of the original problems with {@link JTable}. Once
  * evaluated more thoroughly, that code might simply get deleted as unneeded.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxTable extends JTable implements ForegroundManager {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = -6177284560161112128L;
 
     /**
      * Auto-edit settings for each individual column.
      */
-    private Boolean[]         columnAutoEditable;
+    private Boolean[] columnAutoEditable;
 
     /**
      * Auto-select settings for each individual column.
      */
-    private Boolean[]         columnAutoSelectable;
+    private Boolean[] columnAutoSelectable;
 
     /**
      * Keep track of whether a change selection event came from a TAB or ENTER.
      */
-    private boolean           tabEnterTraversalEventReceived;
+    private boolean tabEnterTraversalEventReceived;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs an {@code XTable} that only specifies the Table Model to use.
      *
-     * @param tableModel
-     *            The Table Model to use for mapping the data type of each
-     *            column in this table
-     *
+     * @param tableModel The Table Model to use for mapping the data type of
+     *                   each column in this table
      * @since 1.0
      */
-    public JxTable(final TableModel tableModel ) {
+    public JxTable( final TableModel tableModel ) {
         this( tableModel, true, true );
     }
 
@@ -109,21 +108,17 @@ public class JxTable extends JTable implements ForegroundManager {
      * and whether to show horizontal and/or vertical grid lines within the
      * table as visual dividers between individual cells.
      *
-     * @param tableModel
-     *            The Table Model to use for mapping the data type of each
-     *            column in this table
-     * @param showHorizontalGridLines
-     *            {@code true} if horizontal grid lines should be displayed
-     *            between table rows
-     * @param showVerticalGridLines
-     *            {@code true} if vertical grid lines should be displayed
-     *            between table columns
-     *
+     * @param tableModel              The Table Model to use for mapping the
+     *                                data type of each column in this table
+     * @param showHorizontalGridLines {@code true} if horizontal grid lines
+     *                                should be displayed between table rows
+     * @param showVerticalGridLines   {@code true} if vertical grid lines should
+     *                                be displayed between table columns
      * @since 1.0
      */
-    public JxTable(final TableModel tableModel,
-                   final boolean showHorizontalGridLines,
-                   final boolean showVerticalGridLines ) {
+    public JxTable( final TableModel tableModel,
+                    final boolean showHorizontalGridLines,
+                    final boolean showVerticalGridLines ) {
         this( tableModel,
               null,
               null,
@@ -137,115 +132,49 @@ public class JxTable extends JTable implements ForegroundManager {
     }
 
     /**
-     * Constructs an {@code XTable} that only specifies the Table Model to use,
-     * and the editable status of each column.
-     *
-     * @param tableModel
-     *            The Table Model to use for mapping the data type of each
-     *            column in this table
-     * @param columnAutoEdit
-     *            Auto-edit settings for each individual column
-     *
-     * @since 1.0
-     */
-    public JxTable(final TableModel tableModel, final Boolean[] columnAutoEdit ) {
-        this( tableModel,
-              columnAutoEdit,
-              null,
-              ListSelectionModel.SINGLE_SELECTION,
-              true,
-              false,
-              false );
-    }
-
-    /**
-     * Constructs an {@code XTable} that is partially specified with most of the
-     * available parameters that are supported by this custom class.
-     *
-     * @param tableModel
-     *            The Table Model to use for mapping the data type of each
-     *            column in this table
-     * @param columnAutoEdit
-     *            Auto-edit settings for each individual column
-     * @param columnAutoSelect
-     *            Auto-select settings for each individual column
-     * @param selectionMode
-     *            Not an enum, so must be a valid int matching single selection,
-     *            single interval selection, or multiple interval selection, as
-     *            defined in {@code ListSelectionModel}
-     * @param columnBasedSelectionAllowed
-     *            {@code true} if entire columns can be selected as a cell group
-     * @param rowBasedSelectionAllowed
-     *            {@code true} if entire rows can be selected as a cell group
-     * @param autoCreateRowSorter
-     *            {@code true} if an automatic row sorter should be set up that
-     *            is strictly UTF-8 alphabetical
-     *
-     * @since 1.0
-     */
-    public JxTable(final TableModel tableModel,
-                   final Boolean[] columnAutoEdit,
-                   final Boolean[] columnAutoSelect,
-                   final int selectionMode,
-                   final boolean columnBasedSelectionAllowed,
-                   final boolean rowBasedSelectionAllowed,
-                   final boolean autoCreateRowSorter ) {
-        this( tableModel,
-              columnAutoEdit,
-              columnAutoSelect,
-              JTable.AUTO_RESIZE_OFF,
-              selectionMode,
-              columnBasedSelectionAllowed,
-              rowBasedSelectionAllowed,
-              autoCreateRowSorter,
-              true,
-              true );
-    }
-
-    /**
      * Constructs an {@code XTable} that is fully specified with all of the
      * available parameters that are supported by this custom class.
      *
-     * @param tableModel
-     *            The Table Model to use for mapping the data type of each
-     *            column in this table
-     * @param columnAutoEdit
-     *            Auto-edit settings for each individual column
-     * @param columnAutoSelect
-     *            Auto-select settings for each individual column
-     * @param columnAutoResizeMode
-     *            Not an enum, so must match one of the five defined int values
-     *            in {@link JTable}
-     * @param selectionMode
-     *            Not an enum, so must be a valid int matching single selection,
-     *            single interval selection, or multiple interval selection, as
-     *            defined in {@code ListSelectionModel}
-     * @param columnBasedSelectionAllowed
-     *            {@code true} if entire columns can be selected as a cell group
-     * @param rowBasedSelectionAllowed
-     *            {@code true} if entire rows can be selected as a cell group
-     * @param autoCreateRowSorter
-     *            {@code true} if an automatic row sorter should be set up that
-     *            is strictly UTF-8 alphabetical
-     * @param showHorizontalGridLines
-     *            {@code true} if horizontal grid lines should be displayed
-     *            between table rows
-     * @param showVerticalGridLines
-     *            {@code true} if vertical grid lines should be displayed
-     *            between table columns
-     *
+     * @param tableModel                  The Table Model to use for mapping the
+     *                                    data type of each column in this
+     *                                    table
+     * @param columnAutoEdit              Auto-edit settings for each individual
+     *                                    column
+     * @param columnAutoSelect            Auto-select settings for each
+     *                                    individual column
+     * @param columnAutoResizeMode        Not an enum, so must match one of the
+     *                                    five defined int values in
+     *                                    {@link JTable}
+     * @param selectionMode               Not an enum, so must be a valid int
+     *                                    matching single selection, single
+     *                                    interval selection, or multiple
+     *                                    interval selection, as defined in
+     *                                    {@code ListSelectionModel}
+     * @param columnBasedSelectionAllowed {@code true} if entire columns can be
+     *                                    selected as a cell group
+     * @param rowBasedSelectionAllowed    {@code true} if entire rows can be
+     *                                    selected as a cell group
+     * @param autoCreateRowSorter         {@code true} if an automatic row
+     *                                    sorter should be set up that is
+     *                                    strictly UTF-8 alphabetical
+     * @param showHorizontalGridLines     {@code true} if horizontal grid lines
+     *                                    should be displayed between table
+     *                                    rows
+     * @param showVerticalGridLines       {@code true} if vertical grid lines
+     *                                    should be displayed between table
+     *                                    columns
      * @since 1.0
      */
-    public JxTable(final TableModel tableModel,
-                   final Boolean[] columnAutoEdit,
-                   final Boolean[] columnAutoSelect,
-                   final int columnAutoResizeMode,
-                   final int selectionMode,
-                   final boolean columnBasedSelectionAllowed,
-                   final boolean rowBasedSelectionAllowed,
-                   final boolean autoCreateRowSorter,
-                   final boolean showHorizontalGridLines,
-                   final boolean showVerticalGridLines ) {
+    public JxTable( final TableModel tableModel,
+                    final Boolean[] columnAutoEdit,
+                    final Boolean[] columnAutoSelect,
+                    final int columnAutoResizeMode,
+                    final int selectionMode,
+                    final boolean columnBasedSelectionAllowed,
+                    final boolean rowBasedSelectionAllowed,
+                    final boolean autoCreateRowSorter,
+                    final boolean showHorizontalGridLines,
+                    final boolean showVerticalGridLines ) {
         // Always call the superclass constructor first!
         super( tableModel );
 
@@ -270,8 +199,6 @@ public class JxTable extends JTable implements ForegroundManager {
         }
     }
 
-    /////////////////////// Initialization methods ///////////////////////////
-
     /**
      * Initializes this table in an encapsulated way that protects all
      * constructors from run-time exceptions that might prevent instantiation.
@@ -280,37 +207,37 @@ public class JxTable extends JTable implements ForegroundManager {
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
      *
-     * @param tableModel
-     *            The Table Model to use for mapping the data type of each
-     *            column in this table
-     * @param columnAutoEdit
-     *            Auto-edit settings for each individual column
-     * @param columnAutoSelect
-     *            Auto-select settings for each individual column
-     * @param columnAutoResizeMode
-     *            Not an enum, so must match one of the five defined int values
-     *            in {@link JTable}
-     * @param selectionMode
-     *            Not an enum, so must be a valid int matching single selection,
-     *            single interval selection, or multiple interval selection, as
-     *            defined in {@code ListSelectionModel}
-     * @param columnBasedSelectionAllowed
-     *            {@code true} if entire columns can be selected as a cell group
-     * @param rowBasedSelectionAllowed
-     *            {@code true} if entire rows can be selected as a cell group
-     * @param autoCreateRowSorter
-     *            {@code true} if an automatic row sorter should be set up that
-     *            is strictly UTF-8 alphabetical
-     * @param showHorizontalGridLines
-     *            {@code true} if horizontal grid lines should be displayed
-     *            between table rows
-     * @param showVerticalGridLines
-     *            {@code true} if vertical grid lines should be displayed
-     *            between table columns
-     *
+     * @param tableModel                  The Table Model to use for mapping the
+     *                                    data type of each column in this
+     *                                    table
+     * @param columnAutoEdit              Auto-edit settings for each individual
+     *                                    column
+     * @param columnAutoSelect            Auto-select settings for each
+     *                                    individual column
+     * @param columnAutoResizeMode        Not an enum, so must match one of the
+     *                                    five defined int values in
+     *                                    {@link JTable}
+     * @param selectionMode               Not an enum, so must be a valid int
+     *                                    matching single selection, single
+     *                                    interval selection, or multiple
+     *                                    interval selection, as defined in
+     *                                    {@code ListSelectionModel}
+     * @param columnBasedSelectionAllowed {@code true} if entire columns can be
+     *                                    selected as a cell group
+     * @param rowBasedSelectionAllowed    {@code true} if entire rows can be
+     *                                    selected as a cell group
+     * @param autoCreateRowSorter         {@code true} if an automatic row
+     *                                    sorter should be set up that is
+     *                                    strictly UTF-8 alphabetical
+     * @param showHorizontalGridLines     {@code true} if horizontal grid lines
+     *                                    should be displayed between table
+     *                                    rows
+     * @param showVerticalGridLines       {@code true} if vertical grid lines
+     *                                    should be displayed between table
+     *                                    columns
      * @since 1.0
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     private final void initTable( final TableModel tableModel,
                                   final Boolean[] columnAutoEdit,
                                   final Boolean[] columnAutoSelect,
@@ -326,11 +253,11 @@ public class JxTable extends JTable implements ForegroundManager {
         columnAutoSelectable = new Boolean[ numberOfColumns ];
         for ( int i = 0; i < numberOfColumns; i++ ) {
             columnAutoEditable[ i ] = ( columnAutoEdit != null )
-                ? columnAutoEdit[ i ]
-                : Boolean.FALSE;
+                                      ? columnAutoEdit[ i ]
+                                      : Boolean.FALSE;
             columnAutoSelectable[ i ] = ( columnAutoSelect != null )
-                ? columnAutoSelect[ i ]
-                : Boolean.TRUE;
+                                        ? columnAutoSelect[ i ]
+                                        : Boolean.TRUE;
         }
 
         // Attempt to limit the user's ability to cause weird side effects with
@@ -351,7 +278,8 @@ public class JxTable extends JTable implements ForegroundManager {
         tableHeader.setResizingAllowed( false );
         setAutoResizeMode( columnAutoResizeMode );
         setSelectionMode( selectionMode );
-        setCellSelectionEnabled( columnBasedSelectionAllowed && rowBasedSelectionAllowed );
+        setCellSelectionEnabled(
+                columnBasedSelectionAllowed && rowBasedSelectionAllowed );
         setColumnSelectionAllowed( columnBasedSelectionAllowed );
         setRowSelectionAllowed( rowBasedSelectionAllowed );
 
@@ -361,7 +289,8 @@ public class JxTable extends JTable implements ForegroundManager {
         //
         // Evaluate whether we prefer the auto row sorter.
         if ( autoCreateRowSorter ) {
-            final TableRowSorter< TableModel > sorter = new TableRowSorter<>( tableModel );
+            final TableRowSorter< TableModel > sorter = new TableRowSorter<>(
+                    tableModel );
             setRowSorter( sorter );
             // setAutoCreateRowSorter( true );
         }
@@ -395,14 +324,80 @@ public class JxTable extends JTable implements ForegroundManager {
         // .addListSelectionListener( new ExploreSelectionListener() );
     }
 
+    /**
+     * Constructs an {@code XTable} that only specifies the Table Model to use,
+     * and the editable status of each column.
+     *
+     * @param tableModel     The Table Model to use for mapping the data type of
+     *                       each column in this table
+     * @param columnAutoEdit Auto-edit settings for each individual column
+     * @since 1.0
+     */
+    public JxTable( final TableModel tableModel,
+                    final Boolean[] columnAutoEdit ) {
+        this( tableModel,
+              columnAutoEdit,
+              null,
+              ListSelectionModel.SINGLE_SELECTION,
+              true,
+              false,
+              false );
+    }
+
+    /////////////////////// Initialization methods ///////////////////////////
+
+    /**
+     * Constructs an {@code XTable} that is partially specified with most of the
+     * available parameters that are supported by this custom class.
+     *
+     * @param tableModel                  The Table Model to use for mapping the
+     *                                    data type of each column in this
+     *                                    table
+     * @param columnAutoEdit              Auto-edit settings for each individual
+     *                                    column
+     * @param columnAutoSelect            Auto-select settings for each
+     *                                    individual column
+     * @param selectionMode               Not an enum, so must be a valid int
+     *                                    matching single selection, single
+     *                                    interval selection, or multiple
+     *                                    interval selection, as defined in
+     *                                    {@code ListSelectionModel}
+     * @param columnBasedSelectionAllowed {@code true} if entire columns can be
+     *                                    selected as a cell group
+     * @param rowBasedSelectionAllowed    {@code true} if entire rows can be
+     *                                    selected as a cell group
+     * @param autoCreateRowSorter         {@code true} if an automatic row
+     *                                    sorter should be set up that is
+     *                                    strictly UTF-8 alphabetical
+     * @since 1.0
+     */
+    public JxTable( final TableModel tableModel,
+                    final Boolean[] columnAutoEdit,
+                    final Boolean[] columnAutoSelect,
+                    final int selectionMode,
+                    final boolean columnBasedSelectionAllowed,
+                    final boolean rowBasedSelectionAllowed,
+                    final boolean autoCreateRowSorter ) {
+        this( tableModel,
+              columnAutoEdit,
+              columnAutoSelect,
+              JTable.AUTO_RESIZE_OFF,
+              selectionMode,
+              columnBasedSelectionAllowed,
+              rowBasedSelectionAllowed,
+              autoCreateRowSorter,
+              true,
+              true );
+    }
+
     ////////////////// Accessor methods for private data /////////////////////
 
     /**
      * Returns {@code true} if the most recent change selection event came from
      * a TAB or ENTER key.
      *
-     * @return {@code true} if a change selection event came from a TAB or ENTER
-     *
+     * @return {@code true} if a change selection event came from a TAB or
+     *         ENTER
      * @since 1.0
      */
     public final boolean isTabEnterTraversalEventReceived() {
@@ -410,18 +405,15 @@ public class JxTable extends JTable implements ForegroundManager {
     }
 
     //
+
     /**
      * Adjusts the value at the specified cell, accompanied by a user alert.
      * <p>
      * This method is used to adjust an invalid value and alert the user.
      *
-     * @param adjustedValue
-     *            The pre-adjusted value to set the cell to
-     * @param row
-     *            The row for the cell whose value is to be set
-     * @param column
-     *            The column for the cell whose value is to be set
-     *
+     * @param adjustedValue The pre-adjusted value to set the cell to
+     * @param row           The row for the cell whose value is to be set
+     * @param column        The column for the cell whose value is to be set
      * @since 1.0
      */
     public void adjustInvalidValueAt( final Object adjustedValue,
@@ -450,15 +442,14 @@ public class JxTable extends JTable implements ForegroundManager {
      * method override, before adding support for GUI elements unique to the
      * derived class hierarchy.
      *
-     * @param backColor
-     *            The current background color to apply to this table
-     *
+     * @param backColor The current background color to apply to this table
      * @since 1.0
      */
     @Override
     public void setForegroundFromBackground( final Color backColor ) {
         // Make sure the foreground color is never masked by the background.
-        final Color foreColor = ColorUtilities.getForegroundFromBackground( backColor );
+        final Color foreColor = ColorUtilities.getForegroundFromBackground(
+                backColor );
 
         // Tables are more legible when using our preselected dark-against-light
         // color scheme (usually black text on a white background) than when
@@ -494,16 +485,12 @@ public class JxTable extends JTable implements ForegroundManager {
      * method provides, such as when manipulating the lead for a non-contiguous
      * selection, and may not call into this method for some selection changes.
      *
-     * @param rowIndex
-     *            Affects the selection at <code>row</code>
-     * @param columnIndex
-     *            Affects the selection at <code>column</code>
-     * @param toggle
-     *            See the description in
-     *            {@code JTable.changeSelection(int, int, boolean, boolean)}
-     * @param extend
-     *            If {@code true}, extend the current selection
-     *
+     * @param rowIndex    Affects the selection at <code>row</code>
+     * @param columnIndex Affects the selection at <code>column</code>
+     * @param toggle      See the description in
+     *                    {@code JTable.changeSelection(int, int, boolean,
+     *                    boolean)}
+     * @param extend      If {@code true}, extend the current selection
      * @since 1.0
      */
     @Override
@@ -525,10 +512,13 @@ public class JxTable extends JTable implements ForegroundManager {
                 // column that needs to avoid acting upon auto-selection events.
                 //
                 // Do we really need to get the Key Stroke vs. the Key Event?
-                final KeyStroke keyStroke = KeyStroke.getKeyStrokeForEvent( keyEvent );
-                if ( !columnAutoSelectable[ columnIndex ].booleanValue() && ( KeyStroke
-                        .getKeyStroke( KeyEvent.VK_TAB, 0 ).equals( keyStroke )
-                        || KeyStroke.getKeyStroke( KeyEvent.VK_ENTER, 0 ).equals( keyStroke ) ) ) {
+                final KeyStroke keyStroke = KeyStroke.getKeyStrokeForEvent(
+                        keyEvent );
+                if ( !columnAutoSelectable[ columnIndex ].booleanValue() && (
+                        KeyStroke.getKeyStroke( KeyEvent.VK_TAB, 0 )
+                                 .equals( keyStroke ) || KeyStroke.getKeyStroke(
+                                KeyEvent.VK_ENTER,
+                                0 ).equals( keyStroke ) ) ) {
                     tabEnterTraversalEventReceived = true;
                 }
             }
@@ -550,7 +540,8 @@ public class JxTable extends JTable implements ForegroundManager {
         // Although this didn't solve that problem, it is still better to exit
         // early if the cell contains a Check Box as its editor.
         final Component preEditor = getEditorComponent();
-        if ( ( preEditor instanceof JComboBox ) || ( preEditor instanceof JCheckBox ) ) {
+        if ( ( preEditor instanceof JComboBox )
+             || ( preEditor instanceof JCheckBox ) ) {
             return;
         }
 
@@ -578,19 +569,18 @@ public class JxTable extends JTable implements ForegroundManager {
      * those indices is editable. Note that this is a convenience method for
      * {@code JTable.editCellAt(int, int, EventObject)}.
      *
-     * @param row
-     *            The row to be edited
-     * @param column
-     *            The column to be edited
+     * @param row    The row to be edited
+     * @param column The column to be edited
      * @return {@code false} if for any reason the cell cannot be edited, or if
      *         the indices are invalid
-     *
      * @since 1.0
      */
     @Override
-    public boolean editCellAt( final int row, final int column ) {
-        if ( ( columnAutoEditable != null ) && ( columnAutoEditable.length > column )
-                && Boolean.FALSE.equals( columnAutoEditable[ column ] ) ) {
+    public boolean editCellAt( final int row,
+                               final int column ) {
+        if ( ( columnAutoEditable != null ) && ( columnAutoEditable.length
+                                                 > column )
+             && Boolean.FALSE.equals( columnAutoEditable[ column ] ) ) {
             return false;
         }
 
@@ -615,21 +605,20 @@ public class JxTable extends JTable implements ForegroundManager {
      * cell value, return {@code false} from
      * {@code TableModel.isCellEditable(int, int)}.
      *
-     * @param row
-     *            The row to be edited
-     * @param column
-     *            The column to be edited
-     * @param eventObject
-     *            The event to pass into {@code shouldSelectCell()}
+     * @param row         The row to be edited
+     * @param column      The column to be edited
+     * @param eventObject The event to pass into {@code shouldSelectCell()}
      * @return {@code false} if for any reason the cell cannot be edited, or if
      *         the indices are invalid
-     *
      * @since 1.0
      */
     @Override
-    public boolean editCellAt( final int row, final int column, final EventObject eventObject ) {
-        if ( ( columnAutoEditable != null ) && ( columnAutoEditable.length > column )
-                && Boolean.FALSE.equals( columnAutoEditable[ column ] ) ) {
+    public boolean editCellAt( final int row,
+                               final int column,
+                               final EventObject eventObject ) {
+        if ( ( columnAutoEditable != null ) && ( columnAutoEditable.length
+                                                 > column )
+             && Boolean.FALSE.equals( columnAutoEditable[ column ] ) ) {
             return false;
         }
 
@@ -674,5 +663,4 @@ public class JxTable extends JTable implements ForegroundManager {
 
         return component;
     }
-
 }

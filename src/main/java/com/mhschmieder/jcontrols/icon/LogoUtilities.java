@@ -32,8 +32,9 @@ package com.mhschmieder.jcontrols.icon;
 
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 
-import javax.swing.ImageIcon;
 import java.awt.Color;
+
+import javax.swing.ImageIcon;
 
 /**
  * {@code LogoUtilities} is a utility class for logo management in Swing.
@@ -41,17 +42,20 @@ import java.awt.Color;
 public final class LogoUtilities {
 
     /**
-     * The default constructor is disabled, as this is a static utilities class.
+     * The default constructor is disabled, as this is a static utilities
+     * class.
      */
-    private LogoUtilities() {}
+    private LogoUtilities() {
+    }
 
     // Switch black vs. white Logo based on Background Color hue analysis.
     public static ImageIcon getLogoImageIcon( final Color backColor,
                                               final String jarRelativeLightLogoUrl,
                                               final String jarRelativeDarkLogoUrl ) {
-        final String jarRelativeLogoFilename = ColorUtilities.isColorDark( backColor )
-                ? jarRelativeLightLogoUrl
-                : jarRelativeDarkLogoUrl;
+        final String jarRelativeLogoFilename = ColorUtilities.isColorDark(
+                backColor )
+                                               ? jarRelativeLightLogoUrl
+                                               : jarRelativeDarkLogoUrl;
 
         // Demand-load the image resource to be immediately available.
         return IconFactory.makeImageIcon( jarRelativeLogoFilename );

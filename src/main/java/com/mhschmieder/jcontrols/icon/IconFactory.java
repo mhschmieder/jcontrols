@@ -30,22 +30,23 @@
  */
 package com.mhschmieder.jcontrols.icon;
 
-import javax.swing.ImageIcon;
 import java.net.URL;
+
+import javax.swing.ImageIcon;
 
 /**
  * {@code IconFactory} is a factory class for making Swing based icons.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class IconFactory {
 
     /**
      * The default constructor is disabled, as this is a static factory class.
      */
-    private IconFactory() {}
+    private IconFactory() {
+    }
 
     /**
      * Returns an {@link ImageIcon} that contains the image specified by the
@@ -58,11 +59,10 @@ public final class IconFactory {
      * long-term availability of a web-hosted image might shorten the usefulness
      * of application code should the image resource move or get deleted.
      *
-     * @param imageResourceName
-     *            The name of the resource that contains the image
+     * @param imageResourceName The name of the resource that contains the
+     *                          image
      * @return An {@link ImageIcon} that contains the image specified by the
      *         resource name
-     *
      * @since 1.0
      */
     public static ImageIcon makeImageIcon( final String imageResourceName ) {
@@ -70,11 +70,14 @@ public final class IconFactory {
         if ( ( imageResourceName == null ) || imageResourceName.isEmpty() ) {
             return null;
         }
-        
+
         // Demand-load the image icon resource to be immediately available.
         try {
-            final URL imageUrl = IconFactory.class.getResource( imageResourceName );
-            return ( imageUrl != null ) ? new ImageIcon( imageUrl ) : null;
+            final URL imageUrl = IconFactory.class.getResource(
+                    imageResourceName );
+            return ( imageUrl != null )
+                   ? new ImageIcon( imageUrl )
+                   : null;
         }
         catch ( final Exception e ) {
             e.printStackTrace();

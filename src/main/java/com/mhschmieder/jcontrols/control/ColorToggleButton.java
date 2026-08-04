@@ -32,77 +32,78 @@ package com.mhschmieder.jcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
 
-import javax.swing.BorderFactory;
 import java.awt.Color;
 import java.awt.Font;
 
+import javax.swing.BorderFactory;
+
 public class ColorToggleButton extends JxToggleButton {
     /**
-     * 
+     *
      */
-    private static final long   serialVersionUID    = -8865610998422183221L;
+    private static final long serialVersionUID = -8865610998422183221L;
 
-    private static final int    FONT_SIZE_DEFAULT   = 14;
+    private static final int FONT_SIZE_DEFAULT = 14;
 
     // Cache all of the configurable colors, for callbacks.
-    private final Color         _selectedColor;
-    private final Color         _deselectedColor;
-    private final Color         _selectedTextColor;
-    private final Color         _deselectedTextColor;
+    private final Color _selectedColor;
+    private final Color _deselectedColor;
+    private final Color _selectedTextColor;
+    private final Color _deselectedTextColor;
 
-    public ColorToggleButton(   final ClientProperties clientProperties,
-                                final String selectedText,
-                                final String deselectedText,
-                                final String selectedToolTipText,
-                                final String deselectedToolTipText,
-                                final String iconFilename,
-                                final Color selectedColor,
-                                final Color deselectedColor,
-                                final Color selectedTextColor,
-                                final Color deselectedTextColor,
-                                final boolean enabled ) {
-        this(   clientProperties,
-                selectedText,
-                deselectedText,
-                selectedToolTipText,
-                deselectedToolTipText,
-                iconFilename,
-                selectedColor,
-                deselectedColor,
-                deselectedColor,
-                deselectedTextColor,
-                FONT_SIZE_DEFAULT,
-                WIDTH_FACTOR_DEFAULT,
-                HEIGHT_FACTOR_DEFAULT,
-                enabled );
+    public ColorToggleButton( final ClientProperties clientProperties,
+                              final String selectedText,
+                              final String deselectedText,
+                              final String selectedToolTipText,
+                              final String deselectedToolTipText,
+                              final String iconFilename,
+                              final Color selectedColor,
+                              final Color deselectedColor,
+                              final Color selectedTextColor,
+                              final Color deselectedTextColor,
+                              final boolean enabled ) {
+        this( clientProperties,
+              selectedText,
+              deselectedText,
+              selectedToolTipText,
+              deselectedToolTipText,
+              iconFilename,
+              selectedColor,
+              deselectedColor,
+              deselectedColor,
+              deselectedTextColor,
+              FONT_SIZE_DEFAULT,
+              WIDTH_FACTOR_DEFAULT,
+              HEIGHT_FACTOR_DEFAULT,
+              enabled );
     }
 
     // TODO: Review the apparently mothballed deselected tool tip text.
-    public ColorToggleButton(   final ClientProperties clientProperties,
-                                final String selectedText,
-                                final String deselectedText,
-                                final String selectedToolTipText,
-                                final String deselectedToolTipText,
-                                final String iconFilename,
-                                final Color selectedColor,
-                                final Color deselectedColor,
-                                final Color selectedTextColor,
-                                final Color deselectedTextColor,
-                                final int fontSize,
-                                final int widthFactor,
-                                final int heightFactor,
-                                final boolean selected ) {
+    public ColorToggleButton( final ClientProperties clientProperties,
+                              final String selectedText,
+                              final String deselectedText,
+                              final String selectedToolTipText,
+                              final String deselectedToolTipText,
+                              final String iconFilename,
+                              final Color selectedColor,
+                              final Color deselectedColor,
+                              final Color selectedTextColor,
+                              final Color deselectedTextColor,
+                              final int fontSize,
+                              final int widthFactor,
+                              final int heightFactor,
+                              final boolean selected ) {
         // Always call the superclass constructor first!
-        super(  clientProperties,
-                selectedText,
-                deselectedText,
-                selectedToolTipText,
+        super( clientProperties,
+               selectedText,
+               deselectedText,
+               selectedToolTipText,
                 //deselectedToolTipText,
-                iconFilename,
-                widthFactor,
-                heightFactor,
-                true,
-                selected );
+               iconFilename,
+               widthFactor,
+               heightFactor,
+               true,
+               selected );
 
         _selectedColor = selectedColor;
         _deselectedColor = deselectedColor;
@@ -135,11 +136,15 @@ public class ColorToggleButton extends JxToggleButton {
 
     @Override
     public Color getBackground() {
-        return isSelected() ? _selectedColor : _deselectedColor;
+        return isSelected()
+               ? _selectedColor
+               : _deselectedColor;
     }
 
     @Override
     public Color getForeground() {
-        return isSelected() ? _selectedTextColor : _deselectedTextColor;
+        return isSelected()
+               ? _selectedTextColor
+               : _deselectedTextColor;
     }
 }

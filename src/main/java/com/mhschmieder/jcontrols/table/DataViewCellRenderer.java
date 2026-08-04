@@ -30,10 +30,11 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.Component;
 import java.awt.Font;
+
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
 
 /**
  * {@code DataViewCellRenderer} is a customized extension of
@@ -44,9 +45,8 @@ import java.awt.Font;
  * emulating a row-oriented table by stacking single-row tables and applying row
  * header rendering to the first column of each.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class DataViewCellRenderer extends DefaultTableCellRenderer {
     /**
@@ -57,15 +57,13 @@ public class DataViewCellRenderer extends DefaultTableCellRenderer {
     /**
      * Flag for whether the first row is treated as a column header or not.
      */
-    private boolean           firstRowHeader;
+    private boolean firstRowHeader;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs a {@code DataViewCellRenderer} as a specialization of
      * {@link DefaultTableCellRenderer}.
-     *
-     * @version 1.0
      */
     public DataViewCellRenderer() {
         // Always call the superclass constructor first!
@@ -77,13 +75,12 @@ public class DataViewCellRenderer extends DefaultTableCellRenderer {
     ////////////////// Accessor methods for private data /////////////////////
 
     /**
-     * Sets the flag for whether the first row of the table is used as a header.
+     * Sets the flag for whether the first row of the table is used as a
+     * header.
      *
-     * @param isFirstRowHeader
-     *            {@code true} if the first row is to be treated as column
-     *            headers; {@code false} if it is just a regular data row
-     *
-     * @version 1.0
+     * @param isFirstRowHeader {@code true} if the first row is to be treated as
+     *                         column headers; {@code false} if it is just a
+     *                         regular data row
      */
     public void setFirstRowHeader( final boolean isFirstRowHeader ) {
         firstRowHeader = isFirstRowHeader;
@@ -102,22 +99,15 @@ public class DataViewCellRenderer extends DefaultTableCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellRendererComponent( final JTable table,
@@ -137,11 +127,10 @@ public class DataViewCellRenderer extends DefaultTableCellRenderer {
         // row to use a larger, bold, font, as column headers.
         final Font defaultFont = component.getFont();
         final Font tableCellFont = ( firstRowHeader && ( row == 0 ) )
-            ? defaultFont.deriveFont( Font.BOLD, 11 )
-            : defaultFont.deriveFont( Font.PLAIN, 10 );
+                                   ? defaultFont.deriveFont( Font.BOLD, 11 )
+                                   : defaultFont.deriveFont( Font.PLAIN, 10 );
         component.setFont( tableCellFont );
 
         return component;
     }
-
 }

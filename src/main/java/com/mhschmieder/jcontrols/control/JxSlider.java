@@ -34,39 +34,42 @@ import com.mhschmieder.jcontrols.util.ForegroundManager;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 import org.apache.commons.math3.util.FastMath;
 
-import javax.swing.BorderFactory;
-import javax.swing.JSlider;
-import javax.swing.SwingConstants;
-import javax.swing.border.Border;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Hashtable;
+
+import javax.swing.BorderFactory;
+import javax.swing.JSlider;
+import javax.swing.SwingConstants;
+import javax.swing.border.Border;
 
 /**
  * {@code XSlider} is an enhancement of the regular {@link JSlider} to formalize
  * much of the parameterization that would otherwise be needed as boilerplate
  * code anywhere a slider is in use. This way, we avoid copy/paste divergence.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxSlider extends JSlider implements ForegroundManager {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = 6962976993029100166L;
 
     /**
-     * The {@link NumberEditor} whose values must stay in sync with this slider.
+     * The {@link NumberEditor} whose values must stay in sync with this
+     * slider.
      */
-    protected NumberEditor    numberEditor;
+    protected NumberEditor numberEditor;
 
     /**
-     * The default value to set the slider to, when the mouse is double-clicked.
+     * The default value to set the slider to, when the mouse is
+     * double-clicked.
      */
-    protected double          defaultValue;
+    protected double defaultValue;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -74,24 +77,21 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * Constructs an {@code XSlider} paired to a {@link NumberEditor} and fully
      * initialized for its numeric bounds and tick spacing criteria.
      *
-     * @param pairedNumberEditor
-     *            The {@link NumberEditor} that will be paired with this slider
-     * @param sliderOrientation
-     *            The orientation of the slider; horizontal or vertical
-     * @param minimumValue
-     *            The initial minimum value allowed for this slider
-     * @param maximumValue
-     *            The initial maximum value allowed for this slider
-     * @param initialValue
-     *            The initial value to set this slider to
-     *
-     * @version 1.0
+     * @param pairedNumberEditor The {@link NumberEditor} that will be paired
+     *                           with this slider
+     * @param sliderOrientation  The orientation of the slider; horizontal or
+     *                           vertical
+     * @param minimumValue       The initial minimum value allowed for this
+     *                           slider
+     * @param maximumValue       The initial maximum value allowed for this
+     *                           slider
+     * @param initialValue       The initial value to set this slider to
      */
-    public JxSlider(final NumberEditor pairedNumberEditor,
-                    final int sliderOrientation,
-                    final int minimumValue,
-                    final int maximumValue,
-                    final int initialValue ) {
+    public JxSlider( final NumberEditor pairedNumberEditor,
+                     final int sliderOrientation,
+                     final int minimumValue,
+                     final int maximumValue,
+                     final int initialValue ) {
         // Always call the superclass constructor first!
         super( sliderOrientation, minimumValue, maximumValue, initialValue );
 
@@ -119,15 +119,12 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
      *
-     * @param minimumValue
-     *            The initial minimum value allowed for this slider
-     * @param maximumValue
-     *            The initial maximum value allowed for this slider
-     *
-     * @version 1.0
+     * @param minimumValue The initial minimum value allowed for this slider
+     * @param maximumValue The initial maximum value allowed for this slider
      */
-    @SuppressWarnings("nls")
-    private final void initSlider( final int minimumValue, final int maximumValue ) {
+    @SuppressWarnings( "nls" )
+    private final void initSlider( final int minimumValue,
+                                   final int maximumValue ) {
         // Layout the slider for proper labeling, tick marks, etc.
         //
         // The "filled" property only seems to work with Metal look-and-feel.
@@ -138,18 +135,19 @@ public class JxSlider extends JSlider implements ForegroundManager {
         Border border = null;
         final int sliderOrientation = getOrientation();
         switch ( sliderOrientation ) {
-        case SwingConstants.HORIZONTAL:
-            border = BorderFactory.createEmptyBorder( 0, 10, 0, 0 );
-            break;
-        case SwingConstants.VERTICAL:
-            border = BorderFactory.createEmptyBorder( 3, 6, 3, 6 );
-            break;
-        default:
-            // For something this minor, there is no sense in punishing
-            // incorrect client code. It is unfortunate that the Swing Constants
-            // were added before enumerations were available in Java.
-            border = BorderFactory.createEmptyBorder();
-            break;
+            case SwingConstants.HORIZONTAL:
+                border = BorderFactory.createEmptyBorder( 0, 10, 0, 0 );
+                break;
+            case SwingConstants.VERTICAL:
+                border = BorderFactory.createEmptyBorder( 3, 6, 3, 6 );
+                break;
+            default:
+                // For something this minor, there is no sense in punishing
+                // incorrect client code. It is unfortunate that the Swing
+                // Constants
+                // were added before enumerations were available in Java.
+                border = BorderFactory.createEmptyBorder();
+                break;
         }
         if ( border != null ) {
             setBorder( border );
@@ -173,69 +171,39 @@ public class JxSlider extends JSlider implements ForegroundManager {
     ////////////////// Accessor methods for private data /////////////////////
 
     /**
-     * Sets the new default value to use when double-clicking the slider.
-     *
-     * @param newDefaultValue
-     *            The new default value to use when double-clicking the slider
-     *
-     * @version 1.0
-     */
-    protected final void setDefaultValue( final double newDefaultValue ) {
-        defaultValue = newDefaultValue;
-    }
-
-    ////////////////////// Slider manipulation methods ///////////////////////
-
-    /**
-     * Sets new tick spacing values using double-precision floating-point
-     * numbers so that the integer conversion strategy consolidated and
-     * consistent across an application.
-     *
-     * @param minimumValue
-     *            The minimum value to use for determining tick spacing
-     * @param maximumValue
-     *            The maximum value to use for determining tick spacing
-     *
-     * @version 1.0
-     */
-    public final void setTickSpacing( final double minimumValue, final double maximumValue ) {
-        setTickSpacing( ( int ) FastMath.round( minimumValue ), ( int ) FastMath.round( maximumValue ) );
-    }
-
-    /**
      * Sets new tick spacing values using integer numbers, which are the only
      * supported resolution of the {@link JSlider} class.
      *
-     * @param minimumValue
-     *            The minimum value to use for determining tick spacing
-     * @param maximumValue
-     *            The maximum value to use for determining tick spacing
-     *
-     * @version 1.0
+     * @param minimumValue The minimum value to use for determining tick
+     *                     spacing
+     * @param maximumValue The maximum value to use for determining tick
+     *                     spacing
      */
-    public void setTickSpacing( final int minimumValue, final int maximumValue ) {
+    public void setTickSpacing( final int minimumValue,
+                                final int maximumValue ) {
         // We should eventually re-code this to re-enable custom tick spacing
         // based on the actual value range.
         // final int valueRange = maximumValue - minimumValue;
         // final int majorTickSpacingCandidate = valueRange / 5;
         final int majorTickSpacingCandidate = 10;
         final int minorTickSpacingCandidate = majorTickSpacingCandidate / 5;
-        setTickSpacing( majorTickSpacingCandidate, minorTickSpacingCandidate, true );
+        setTickSpacing( majorTickSpacingCandidate,
+                        minorTickSpacingCandidate,
+                        true );
     }
+
+    ////////////////////// Slider manipulation methods ///////////////////////
 
     /**
      * Sets new values for the major and minor tick spacing, and conditionally
      * regenerates the tick labels afterwards.
      *
-     * @param majorTickSpacingCandidate
-     *            The preferred major tick spacing to use for this slider
-     * @param minorTickSpacingCandidate
-     *            The preferred minor tick spacing to use for this slider
-     * @param regenerateTickLabels
-     *            If {@code true}, regenerate the tick labels after changing the
-     *            tick spacing
-     *
-     * @version 1.0
+     * @param majorTickSpacingCandidate The preferred major tick spacing to use
+     *                                  for this slider
+     * @param minorTickSpacingCandidate The preferred minor tick spacing to use
+     *                                  for this slider
+     * @param regenerateTickLabels      If {@code true}, regenerate the tick
+     *                                  labels after changing the tick spacing
      */
     public final void setTickSpacing( final int majorTickSpacingCandidate,
                                       final int minorTickSpacingCandidate,
@@ -250,13 +218,40 @@ public class JxSlider extends JSlider implements ForegroundManager {
         setMinorTickSpacing( minorTickSpacingCandidate );
 
         if ( regenerateTickLabels ) {
-            final Hashtable< ?, ? > labelTable = createStandardLabels( majorTickSpacingCandidate,
-                                                                       getMinimum() );
+            final Hashtable< ?, ? > labelTable = createStandardLabels(
+                    majorTickSpacingCandidate,
+                    getMinimum() );
             setLabelTable( labelTable );
         }
 
         setPaintTicks( true );
         setPaintLabels( true );
+    }
+
+    /**
+     * Sets the new default value to use when double-clicking the slider.
+     *
+     * @param newDefaultValue The new default value to use when double-clicking
+     *                        the slider
+     */
+    protected final void setDefaultValue( final double newDefaultValue ) {
+        defaultValue = newDefaultValue;
+    }
+
+    /**
+     * Sets new tick spacing values using double-precision floating-point
+     * numbers so that the integer conversion strategy consolidated and
+     * consistent across an application.
+     *
+     * @param minimumValue The minimum value to use for determining tick
+     *                     spacing
+     * @param maximumValue The maximum value to use for determining tick
+     *                     spacing
+     */
+    public final void setTickSpacing( final double minimumValue,
+                                      final double maximumValue ) {
+        setTickSpacing( ( int ) FastMath.round( minimumValue ),
+                        ( int ) FastMath.round( maximumValue ) );
     }
 
     /////////////// ForegroundManager implementation methods /////////////////
@@ -273,15 +268,14 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * method override, before adding support for GUI elements unique to the
      * derived class hierarchy.
      *
-     * @param backColor
-     *            The current background color to apply to this slider
-     *
+     * @param backColor The current background color to apply to this slider
      * @since 1.0
      */
     @Override
     public void setForegroundFromBackground( final Color backColor ) {
         // Make sure the foreground color is never masked by the background.
-        final Color foreColor = ColorUtilities.getForegroundFromBackground( backColor );
+        final Color foreColor = ColorUtilities.getForegroundFromBackground(
+                backColor );
 
         // This takes care of the unused parts of the layout, to avoid gaps of
         // the wrong background color between layout regions for subcomponents.
@@ -297,10 +291,7 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * have their integer conversion strategy consolidated and consistent across
      * an application.
      *
-     * @param minimumValue
-     *            The new minimum value allowed for this slider
-     *
-     * @version 1.0
+     * @param minimumValue The new minimum value allowed for this slider
      */
     public final void setMinimum( final double minimumValue ) {
         setMinimum( ( int ) FastMath.round( minimumValue ) );
@@ -312,13 +303,9 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * have their integer conversion strategy consolidated and consistent across
      * an application.
      *
-     * @param maximumValue
-     *            The new maximum value allowed for this slider
-     *
-     * @version 1.0
+     * @param maximumValue The new maximum value allowed for this slider
      */
     public final void setMaximum( final double maximumValue ) {
         setMaximum( ( int ) FastMath.round( maximumValue ) );
     }
-
 }

@@ -32,29 +32,30 @@ package com.mhschmieder.jcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
 
-import javax.swing.BorderFactory;
 import java.awt.Color;
 import java.awt.Font;
 
+import javax.swing.BorderFactory;
+
 public class ColorButton extends JxButton {
     /**
-     * 
+     *
      */
-    private static final long   serialVersionUID            = 5920993556602906029L;
-    
-    private static final Color  DISABLED_COLOR_DEFAULT      = Color.GRAY;
-    private static final Color  DISABLED_TEXT_COLOR_DEFAULT = Color.BLACK;
+    private static final long serialVersionUID = 5920993556602906029L;
 
-    private static final int    FONT_SIZE_DEFAULT           = 14;
+    private static final Color DISABLED_COLOR_DEFAULT = Color.GRAY;
+    private static final Color DISABLED_TEXT_COLOR_DEFAULT = Color.BLACK;
 
-    private static final int    WIDTH_FACTOR_DEFAULT        = 1;
-    private static final int    HEIGHT_FACTOR_DEFAULT       = 1;
+    private static final int FONT_SIZE_DEFAULT = 14;
+
+    private static final int WIDTH_FACTOR_DEFAULT = 1;
+    private static final int HEIGHT_FACTOR_DEFAULT = 1;
 
     // Cache all of the configurable colors, for callbacks.
-    private final Color         _enabledColor;
-    private final Color         _disabledColor;
-    private final Color         _enabledTextColor;
-    private final Color         _disabledTextColor;
+    private final Color _enabledColor;
+    private final Color _disabledColor;
+    private final Color _enabledTextColor;
+    private final Color _disabledTextColor;
 
     public ColorButton( final ClientProperties clientProperties,
                         final String text,
@@ -63,18 +64,18 @@ public class ColorButton extends JxButton {
                         final Color enabledColor,
                         final Color enabledTextColor,
                         final boolean enabled ) {
-        this(   clientProperties,
-                text,
-                toolTipText,
-                iconFilename,
-                enabledColor,
-                DISABLED_COLOR_DEFAULT,
-                enabledTextColor,
-                DISABLED_TEXT_COLOR_DEFAULT,
-                FONT_SIZE_DEFAULT,
-                WIDTH_FACTOR_DEFAULT,
-                HEIGHT_FACTOR_DEFAULT,
-                enabled );
+        this( clientProperties,
+              text,
+              toolTipText,
+              iconFilename,
+              enabledColor,
+              DISABLED_COLOR_DEFAULT,
+              enabledTextColor,
+              DISABLED_TEXT_COLOR_DEFAULT,
+              FONT_SIZE_DEFAULT,
+              WIDTH_FACTOR_DEFAULT,
+              HEIGHT_FACTOR_DEFAULT,
+              enabled );
     }
 
     public ColorButton( final ClientProperties clientProperties,
@@ -122,12 +123,16 @@ public class ColorButton extends JxButton {
     }
 
     @Override
-    public Color getBackground() {
-        return isEnabled() ? _enabledColor : _disabledColor;
+    public Color getForeground() {
+        return isEnabled()
+               ? _enabledTextColor
+               : _disabledTextColor;
     }
 
     @Override
-    public Color getForeground() {
-        return isEnabled() ? _enabledTextColor : _disabledTextColor;
+    public Color getBackground() {
+        return isEnabled()
+               ? _enabledColor
+               : _disabledColor;
     }
 }

@@ -30,10 +30,11 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import javax.swing.JTextField;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.util.Locale;
+
+import javax.swing.JTextField;
 
 /**
  * {@code NumberEditor} is a specialization of {@link JTextField} that takes
@@ -46,108 +47,45 @@ import java.util.Locale;
  * This is a very old custom class from Java 1.3 days, and I never got around to
  * comparing thoroughly to {@code JFormattedTextField} added in Java 1.4.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class NumberEditor extends JTextField {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long serialVersionUID          = -5109248965458722439L;
+    private static final long serialVersionUID = -5109248965458722439L;
 
     /**
      * The default number of columns to use for initial sizing constraints.
      */
-    private static final int  DEFAULT_NUMBER_OF_COLUMNS = 10;
-
-    /**
-     * Returns a copy of the original numeric string, switched to negative
-     * magnitude if the positive sign is not present.
-     * <p>
-     * This method takes a string that is known to represent a number, and
-     * defaults it to negative. This means checking for a qualified "+", without
-     * which the number is assumed negative. Numbers qualified with a "+" are
-     * pass-through; whereas other numbers insert a "-" sign (if not already
-     * present) to negate the number. Numbers already qualified with a "-" are
-     * also pass-through. This method does not deal with "negative-zero".
-     * <p>
-     * It might be best to re-implement this using Regular Expressions, which
-     * were added to the language long after this method was written.
-     * <p>
-     * This method is borrowed from a more general utility toolkit that has not
-     * yet been published, so is a temporary copy/paste placeholder and will be
-     * removed once the basic commons toolkits are published.
-     *
-     * @param numericString
-     *            The numeric string to search for a missing positive sign
-     * @return The numeric string switched to negative magnitude if the positive
-     *         sign is not present
-     */
-    public static final String defaultToNegativeNumber( final String numericString ) {
-        // Effectively treat this as a no-op if we have a null or empty string.
-        if ( ( numericString == null ) || numericString.trim().isEmpty() ) {
-            return numericString;
-        }
-
-        final StringBuilder defaultToNegativeNumberStringBuilder =
-                                                                 new StringBuilder( numericString );
-
-        // We should never get an exception here as we pre-check for null or
-        // empty strings, so the try-catch-throw block is a fail-safe for
-        // future-proof code.
-        try {
-            final char[] chars = new char[ 1 ];
-            defaultToNegativeNumberStringBuilder.getChars( 0, 1, chars, 0 );
-            if ( chars[ 0 ] == '+' ) {
-                defaultToNegativeNumberStringBuilder.deleteCharAt( 0 );
-            }
-            else if ( chars[ 0 ] != '-' ) {
-                defaultToNegativeNumberStringBuilder.insert( 0, '-' );
-            }
-        }
-        catch ( final Exception e ) {
-            e.printStackTrace();
-            return numericString;
-        }
-
-        final String defaultToNegativeNumberString =
-                                                   defaultToNegativeNumberStringBuilder.toString();
-
-        return defaultToNegativeNumberString;
-    }
-
+    private static final int DEFAULT_NUMBER_OF_COLUMNS = 10;
     /**
      * The default value to use when a double-click erases the current value.
      */
-    protected double       defaultValue;
-
+    protected double defaultValue;
     /**
      * Number format cache used for locale-specific number formatting.
      */
     protected NumberFormat numberFormat;
-
     /**
      * Number format cache used for locale-specific number parsing.
      */
     protected NumberFormat numberParse;
 
-    //////////////////////////// Constructors ////////////////////////////////
-
     /**
      * Constructs an initially blank Text Field set to the level of numeric
      * precision specified by the caller.
      *
-     * @param minimumFractionDigitsFormat
-     *            The minimum number of fraction digits to be shown
-     * @param maximumFractionDigitsFormat
-     *            The maximum number of fraction digits to be shown
-     * @param minimumFractionDigitsParse
-     *            The minimum number of fraction digits to parse
-     * @param maximumFractionDigitsParse
-     *            The maximum number of fraction digits to parse
-     *
-     * @version 1.0
+     * @param minimumFractionDigitsFormat The minimum number of fraction digits
+     *                                    to be shown
+     * @param maximumFractionDigitsFormat The maximum number of fraction digits
+     *                                    to be shown
+     * @param minimumFractionDigitsParse  The minimum number of fraction digits
+     *                                    to parse
+     * @param maximumFractionDigitsParse  The maximum number of fraction digits
+     *                                    to parse
      */
     public NumberEditor( final int minimumFractionDigitsFormat,
                          final int maximumFractionDigitsFormat,
@@ -167,7 +105,7 @@ public class NumberEditor extends JTextField {
         }
     }
 
-    /////////////////////// Initialization methods ///////////////////////////
+    //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Initializes this cell renderer in an encapsulated way that protects all
@@ -177,18 +115,16 @@ public class NumberEditor extends JTextField {
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
      *
-     * @param minimumFractionDigitsFormat
-     *            The minimum number of fraction digits to be shown
-     * @param maximumFractionDigitsFormat
-     *            The maximum number of fraction digits to be shown
-     * @param minimumFractionDigitsParse
-     *            The minimum number of fraction digits to parse
-     * @param maximumFractionDigitsParse
-     *            The maximum number of fraction digits to parse
-     *
-     * @version 1.0
+     * @param minimumFractionDigitsFormat The minimum number of fraction digits
+     *                                    to be shown
+     * @param maximumFractionDigitsFormat The maximum number of fraction digits
+     *                                    to be shown
+     * @param minimumFractionDigitsParse  The minimum number of fraction digits
+     *                                    to parse
+     * @param maximumFractionDigitsParse  The maximum number of fraction digits
+     *                                    to parse
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     private final void initTextField( final int minimumFractionDigitsFormat,
                                       final int maximumFractionDigitsFormat,
                                       final int minimumFractionDigitsParse,
@@ -212,6 +148,8 @@ public class NumberEditor extends JTextField {
         setText( "0.0" );
     }
 
+    /////////////////////// Initialization methods ///////////////////////////
+
     /**
      * Initializes and caches the number formatters, as the system-level query
      * for the host's default locale is expensive and can cause a freeze-up.
@@ -221,18 +159,16 @@ public class NumberEditor extends JTextField {
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
      *
-     * @param locale
-     *            The locale to use for number formatting purposes
-     * @param minimumFractionDigitsFormat
-     *            The minimum number of fraction digits to be shown
-     * @param maximumFractionDigitsFormat
-     *            The maximum number of fraction digits to be shown
-     * @param minimumFractionDigitsParse
-     *            The minimum number of fraction digits to parse
-     * @param maximumFractionDigitsParse
-     *            The maximum number of fraction digits to parse
-     *
-     * @version 1.0
+     * @param locale                      The locale to use for number
+     *                                    formatting purposes
+     * @param minimumFractionDigitsFormat The minimum number of fraction digits
+     *                                    to be shown
+     * @param maximumFractionDigitsFormat The maximum number of fraction digits
+     *                                    to be shown
+     * @param minimumFractionDigitsParse  The minimum number of fraction digits
+     *                                    to parse
+     * @param maximumFractionDigitsParse  The maximum number of fraction digits
+     *                                    to parse
      */
     private final void initNumberFormatters( final Locale locale,
                                              final int minimumFractionDigitsFormat,
@@ -253,39 +189,32 @@ public class NumberEditor extends JTextField {
         numberParse.setMaximumFractionDigits( maximumFractionDigitsParse );
     }
 
-    ////////////////// Accessor methods for private data /////////////////////
-
     /**
      * Sets the new default value to use when double-clicking erases a cell.
      *
-     * @param newDefaultValue
-     *            The new default value to use when double-clicking erases a
-     *            cell
-     *
-     * @version 1.0
+     * @param newDefaultValue The new default value to use when double-clicking
+     *                        erases a cell
      */
     public final void setDefaultValue( final double newDefaultValue ) {
         defaultValue = newDefaultValue;
     }
 
-    ///////////////// Specialized methods for private data ///////////////////
+    ////////////////// Accessor methods for private data /////////////////////
 
     /**
      * Sets the current value back to the default value.
-     *
-     * @version 1.0
      */
     public final void reset() {
         setValue( defaultValue );
     }
+
+    ///////////////// Specialized methods for private data ///////////////////
 
     /**
      * Returns the current text value, converted to a double-precision number.
      *
      * @return The current text value, converted to a double-precision number,
      *         or zero if invalid or otherwise unable to parse
-     *
-     * @version 1.0
      */
     public double getValue() {
         try {
@@ -301,10 +230,7 @@ public class NumberEditor extends JTextField {
     /**
      * Sets the current text value, converted from a double-precision number.
      *
-     * @param value
-     *            The double-precision number to convert to a text value
-     *
-     * @version 1.0
+     * @param value The double-precision number to convert to a text value
      */
     public void setValue( final double value ) {
         setText( numberFormat.format( value ) );
@@ -318,14 +244,12 @@ public class NumberEditor extends JTextField {
      * This is a specialized function that must be invoked directly by the
      * client strictly in contexts where this is the desired behavior.
      * <p>
-     * As with {@code NumberCellRenderer}, it might be better to set a
-     * flag for when to do this specialized parsing, and make that part of the
-     * regular {@link #getValue} method.
+     * As with {@code NumberCellRenderer}, it might be better to set a flag for
+     * when to do this specialized parsing, and make that part of the regular
+     * {@link #getValue} method.
      *
      * @return The current text value, converted to a double-precision number,
      *         or zero if invalid or otherwise unable to parse
-     *
-     * @version 1.0
      */
     public double getPositiveQualifiedValue() {
         try {
@@ -340,33 +264,85 @@ public class NumberEditor extends JTextField {
     }
 
     /**
+     * Returns a copy of the original numeric string, switched to negative
+     * magnitude if the positive sign is not present.
+     * <p>
+     * This method takes a string that is known to represent a number, and
+     * defaults it to negative. This means checking for a qualified "+", without
+     * which the number is assumed negative. Numbers qualified with a "+" are
+     * pass-through; whereas other numbers insert a "-" sign (if not already
+     * present) to negate the number. Numbers already qualified with a "-" are
+     * also pass-through. This method does not deal with "negative-zero".
+     * <p>
+     * It might be best to re-implement this using Regular Expressions, which
+     * were added to the language long after this method was written.
+     * <p>
+     * This method is borrowed from a more general utility toolkit that has not
+     * yet been published, so is a temporary copy/paste placeholder and will be
+     * removed once the basic commons toolkits are published.
+     *
+     * @param numericString The numeric string to search for a missing positive
+     *                      sign
+     * @return The numeric string switched to negative magnitude if the positive
+     *         sign is not present
+     */
+    public static final String defaultToNegativeNumber( final String numericString ) {
+        // Effectively treat this as a no-op if we have a null or empty string.
+        if ( ( numericString == null ) || numericString.trim().isEmpty() ) {
+            return numericString;
+        }
+
+        final StringBuilder defaultToNegativeNumberStringBuilder
+                = new StringBuilder( numericString );
+
+        // We should never get an exception here as we pre-check for null or
+        // empty strings, so the try-catch-throw block is a fail-safe for
+        // future-proof code.
+        try {
+            final char[] chars = new char[ 1 ];
+            defaultToNegativeNumberStringBuilder.getChars( 0, 1, chars, 0 );
+            if ( chars[ 0 ] == '+' ) {
+                defaultToNegativeNumberStringBuilder.deleteCharAt( 0 );
+            }
+            else if ( chars[ 0 ] != '-' ) {
+                defaultToNegativeNumberStringBuilder.insert( 0, '-' );
+            }
+        }
+        catch ( final Exception e ) {
+            e.printStackTrace();
+            return numericString;
+        }
+
+        final String defaultToNegativeNumberString
+                = defaultToNegativeNumberStringBuilder.toString();
+
+        return defaultToNegativeNumberString;
+    }
+
+    /**
      * Sets the current text value, converted from a double-precision number,
      * but prepended with the positive sign if the number is zero or positive.
      * <p>
      * This is a specialized function that must be invoked directly by the
      * client strictly in contexts where this is the desired behavior.
      * <p>
-     * As with {@code NumberCellRenderer}, it might be better to set a
-     * flag for when to do this specialized parsing, and make that part of the
-     * regular {@link #getValue} method.
+     * As with {@code NumberCellRenderer}, it might be better to set a flag for
+     * when to do this specialized parsing, and make that part of the regular
+     * {@link #getValue} method.
      *
-     * @param value
-     *            The double-precision number to convert to a text value
-     *
-     * @version 1.0
+     * @param value The double-precision number to convert to a text value
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     public void setPositiveQualifiedValue( final double value ) {
         if ( value > 0.0d ) {
-            final StringBuffer positiveQualifiedNumber = numberFormat
-                    .format( value,
-                             new StringBuffer( "+" ),
-                             new FieldPosition( NumberFormat.INTEGER_FIELD ) );
+            final StringBuffer positiveQualifiedNumber = numberFormat.format(
+                    value,
+                    new StringBuffer( "+" ),
+                    new FieldPosition( NumberFormat.INTEGER_FIELD ) );
             setText( positiveQualifiedNumber.toString() );
         }
         else {
             setValue( value );
         }
     }
-
 }

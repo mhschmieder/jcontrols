@@ -32,10 +32,11 @@ package com.mhschmieder.jcontrols.control;
 
 import org.apache.commons.math3.util.FastMath;
 
-import javax.swing.InputVerifier;
-import javax.swing.JComponent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import javax.swing.InputVerifier;
+import javax.swing.JComponent;
 
 /**
  * {@code NumberVerifier} is a simple {@link InputVerifier} implementation that
@@ -47,19 +48,20 @@ import java.awt.event.ActionListener;
  * was mostly converted to JavaFX from Swing), and it uses ugly class casting so
  * there are a lot of unenforced usage context assumptions and restrictions.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class NumberVerifier extends InputVerifier implements ActionListener {
 
     /**
-     * The minimum double-precision floating-point value allowed for this range.
+     * The minimum double-precision floating-point value allowed for this
+     * range.
      */
     protected double minimum;
 
     /**
-     * The maximum double-precision floating-point value allowed for this range.
+     * The maximum double-precision floating-point value allowed for this
+     * range.
      */
     protected double maximum;
 
@@ -68,12 +70,8 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
     /**
      * Constructs a {@code NumberVerifier} set to the given valid range.
      *
-     * @param minimumValue
-     *            The initial minimum value allowed for this verifier
-     * @param maximumValue
-     *            The initial maximum value allowed for this verifier
-     *
-     * @version 1.0
+     * @param minimumValue The initial minimum value allowed for this verifier
+     * @param maximumValue The initial maximum value allowed for this verifier
      */
     public NumberVerifier( final double minimumValue,
                            final double maximumValue ) {
@@ -88,12 +86,8 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
     /**
      * Sets the valid double-precision floating-point range for this verifier.
      *
-     * @param minimumValue
-     *            The new minimum value allowed for this verifier
-     * @param maximumValue
-     *            The new maximum value allowed for this verifier
-     *
-     * @version 1.0
+     * @param minimumValue The new minimum value allowed for this verifier
+     * @param maximumValue The new maximum value allowed for this verifier
      */
     public void setNumberRange( final double minimumValue,
                                 final double maximumValue ) {
@@ -104,10 +98,7 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
     /**
      * Sets the minimum double-precision floating-point value allowed.
      *
-     * @param minimumValue
-     *            The new minimum value allowed for this verifier
-     *
-     * @version 1.0
+     * @param minimumValue The new minimum value allowed for this verifier
      */
     public void setMinimum( final double minimumValue ) {
         minimum = minimumValue;
@@ -116,10 +107,7 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
     /**
      * Sets the maximum double-precision floating-point value allowed.
      *
-     * @param maximumValue
-     *            The new maximum value allowed for this verifier
-     *
-     * @version 1.0
+     * @param maximumValue The new maximum value allowed for this verifier
      */
     public void setMaximum( final double maximumValue ) {
         maximum = maximumValue;
@@ -128,33 +116,15 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
     ///////////////// Specialized methods for private data ///////////////////
 
     /**
-     * Returns the normalized value for the given value within the valid range.
-     *
-     * @param value
-     *            The original value to test and correct against valid range
-     * @return The normalized value for the given value within the valid range
-     *
-     * @version 1.0
-     */
-    public double getNormalizedValue( final double value ) {
-        return ( value < minimum )
-                ? minimum
-                : FastMath.min( value, maximum );
-    }
-
-    /**
      * Checks whether the component's input is valid. This method has the side
      * effect of correcting the component's input to sit within the valid number
      * range. It returns a boolean indicating the status of the argument's
      * input.
      *
-     * @param source
-     *            The {@link JComponent} to verify
+     * @param source The {@link JComponent} to verify
      * @return {@code true} if valid; {@code false} if invalid
      * @see JComponent#setInputVerifier
      * @see JComponent#getInputVerifier
-     *
-     * @version 1.0
      */
     public boolean verifyAndNormalize( final JComponent source ) {
         final boolean validInput = verify( source );
@@ -174,46 +144,54 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
         return false;
     }
 
-    ///////////////// ActionListener implementation methods //////////////////
-
     /**
-     * Invoked when an action occurs.
+     * Returns the normalized value for the given value within the valid range.
      *
-     * @param actionEvent
-     *            The action event with details about the action that occurred
-     *
-     * @version 1.0
+     * @param value The original value to test and correct against valid range
+     * @return The normalized value for the given value within the valid range
      */
-    @Override
-    public final void actionPerformed( final ActionEvent actionEvent ) {
-        final NumberEditor numberEditor = ( NumberEditor ) actionEvent.getSource();
-
-        // Ignore the return value of the focus change to the event source.
-        shouldYieldFocus( numberEditor );
+    public double getNormalizedValue( final double value ) {
+        return ( value < minimum )
+               ? minimum
+               : FastMath.min( value, maximum );
     }
 
-    /////////////////// InputVerifier method overloads ///////////////////////
+    ///////////////// ActionListener implementation methods //////////////////
 
     /**
      * Checks whether the component's input is valid. This method should have no
      * side effects. It returns a boolean indicating the status of the
      * argument's input.
      *
-     * @param source
-     *            The {@link JComponent} to verify
+     * @param source The {@link JComponent} to verify
      * @return {@code true} if valid; {@code false} if invalid
      * @see JComponent#setInputVerifier
      * @see JComponent#getInputVerifier
-     *
-     * @version 1.0
      */
     @Override
     public boolean verify( final JComponent source ) {
         final NumberEditor numberEditor = ( NumberEditor ) source;
         final double value = numberEditor.getValue();
-        final boolean validInput = ( ( value >= minimum ) && ( value <= maximum ) );
+        final boolean validInput = ( ( value >= minimum ) && ( value
+                                                               <= maximum ) );
 
         return validInput;
     }
 
+    /////////////////// InputVerifier method overloads ///////////////////////
+
+    /**
+     * Invoked when an action occurs.
+     *
+     * @param actionEvent The action event with details about the action that
+     *                    occurred
+     */
+    @Override
+    public final void actionPerformed( final ActionEvent actionEvent ) {
+        final NumberEditor numberEditor
+                = ( NumberEditor ) actionEvent.getSource();
+
+        // Ignore the return value of the focus change to the event source.
+        shouldYieldFocus( numberEditor );
+    }
 }

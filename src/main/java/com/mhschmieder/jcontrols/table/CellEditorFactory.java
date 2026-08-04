@@ -35,21 +35,21 @@ import com.mhschmieder.jcontrols.control.NumberEditor;
 import javax.swing.DefaultCellEditor;
 
 /**
- * {@code CellEditorFactory} is a factory class for making customized Table
- * Cell Editors, without having to unnecessarily derive subclasses from
- * existing classes in the library when there is no new data or extra
- * functionality to add.
- *
- * @version 1.0
+ * {@code CellEditorFactory} is a factory class for making customized Table Cell
+ * Editors, without having to unnecessarily derive subclasses from existing
+ * classes in the library when there is no new data or extra functionality to
+ * add.
  *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class CellEditorFactory {
 
     /**
      * The default constructor is disabled, as this is a static factory class.
      */
-    private CellEditorFactory() {}
+    private CellEditorFactory() {
+    }
 
     /**
      * Returns a {@link JxBlankingCellEditor} that is stylized for blanking.
@@ -65,14 +65,16 @@ public final class CellEditorFactory {
      * read-only labels or for editable labels (if {@code defaultEnabled} is
      * {@code true}).
      *
-     * @param defaultEnabled
-     *            If {@code true}, make an editable {@link JxTextFieldCellEditor};
-     *            otherwise make a read-only {@link JxTextFieldCellEditor}
+     * @param defaultEnabled If {@code true}, make an editable
+     *                       {@link JxTextFieldCellEditor}; otherwise make a
+     *                       read-only {@link JxTextFieldCellEditor}
      * @return A {@link JxTextFieldCellEditor} that is stylized either for
      *         read-only labels or for editable labels
      */
     public static DefaultCellEditor makeLabelCellEditor( final boolean defaultEnabled ) {
-        return defaultEnabled ? makeDynamicLabelCellEditor() : makeStaticLabelCellEditor();
+        return defaultEnabled
+               ? makeDynamicLabelCellEditor()
+               : makeStaticLabelCellEditor();
     }
 
     /**
@@ -84,9 +86,8 @@ public final class CellEditorFactory {
      */
     public static DefaultCellEditor makeStaticLabelCellEditor() {
         return new JxTextFieldCellEditor( false, // row headers not in use
-                                        false, // disabled for editing
-                                        true ); // visible by default
-
+                                          false, // disabled for editing
+                                          true ); // visible by default
     }
 
     /**
@@ -98,43 +99,47 @@ public final class CellEditorFactory {
      */
     public static DefaultCellEditor makeDynamicLabelCellEditor() {
         return new JxTextFieldCellEditor( false, // row header not in use
-                                        true, // enabled for editing
-                                        true ); // visible by default
+                                          true, // enabled for editing
+                                          true ); // visible by default
     }
 
     /**
      * Returns a {@link JxTextFieldCellEditor} that uses a {@link NumberEditor}
      * for the cell editing and is visible by default.
      *
-     * @param minimumFractionDigitsFormat
-     *            The minimum number of fraction digits to be shown
-     * @param maximumFractionDigitsFormat
-     *            The maximum number of fraction digits to be shown
-     * @param minimumFractionDigitsParse
-     *            The minimum number of fraction digits to parse
-     * @param maximumFractionDigitsParse
-     *            The maximum number of fraction digits to parse
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @return A {@link JxTextFieldCellEditor} that uses a
-     *         {@link NumberEditor} for the cell editing
+     * @param minimumFractionDigitsFormat The minimum number of fraction digits
+     *                                    to be shown
+     * @param maximumFractionDigitsFormat The maximum number of fraction digits
+     *                                    to be shown
+     * @param minimumFractionDigitsParse  The minimum number of fraction digits
+     *                                    to parse
+     * @param maximumFractionDigitsParse  The maximum number of fraction digits
+     *                                    to parse
+     * @param isRowHeader                 {@code true} if this cell should be
+     *                                    used as a row header
+     * @param isEnabled                   {@code true} if this cell should be
+     *                                    enabled by default
+     * @return A {@link JxTextFieldCellEditor} that uses a {@link NumberEditor}
+     *         for the cell editing
      */
-    public static JxTextFieldCellEditor makeNumberCellEditor(final int minimumFractionDigitsFormat,
-                                                             final int maximumFractionDigitsFormat,
-                                                             final int minimumFractionDigitsParse,
-                                                             final int maximumFractionDigitsParse,
-                                                             final boolean isRowHeader,
-                                                             final boolean isEnabled ) {
-        final NumberEditor textField = new NumberEditor( minimumFractionDigitsFormat,
-                                                         maximumFractionDigitsFormat,
-                                                         minimumFractionDigitsParse,
-                                                         maximumFractionDigitsParse );
+    public static JxTextFieldCellEditor makeNumberCellEditor( final int minimumFractionDigitsFormat,
+                                                              final int maximumFractionDigitsFormat,
+                                                              final int minimumFractionDigitsParse,
+                                                              final int maximumFractionDigitsParse,
+                                                              final boolean isRowHeader,
+                                                              final boolean isEnabled ) {
+        final NumberEditor textField = new NumberEditor(
+                minimumFractionDigitsFormat,
+                maximumFractionDigitsFormat,
+                minimumFractionDigitsParse,
+                maximumFractionDigitsParse );
 
         // Return a Text Field Cell Editor instance that uses a Number Editor
         // for the cell editing and is visible by default.
-        return new JxTextFieldCellEditor( textField, isRowHeader, isEnabled, true );
+        return new JxTextFieldCellEditor( textField,
+                                          isRowHeader,
+                                          isEnabled,
+                                          true );
     }
 
     /**
@@ -146,20 +151,20 @@ public final class CellEditorFactory {
      */
     public static JxCheckBoxCellEditor makeActionButtonCellEditor() {
         return new JxCheckBoxCellEditor( false, // row header not in use
-                                       true, // enabled for editing
-                                       true ); // visible by default
-
+                                         true, // enabled for editing
+                                         true ); // visible by default
     }
 
     /**
-     * Returns a {@link JxCheckBoxCellEditor} that behaves like a Toggle Button.
+     * Returns a {@link JxCheckBoxCellEditor} that behaves like a Toggle
+     * Button.
      *
      * @return A {@link JxCheckBoxCellEditor} that behaves like a Toggle Button
      */
     public static JxCheckBoxCellEditor makeToggleButtonCellEditor() {
         return new JxCheckBoxCellEditor( false, // row header not in use
-                                       true, // enabled for editing
-                                       true ); // visible by default
+                                         true, // enabled for editing
+                                         true ); // visible by default
     }
 
     /**
@@ -167,41 +172,45 @@ public final class CellEditorFactory {
      * read-only lists or for editable lists (if {@code defaultEnabled} is
      * {@code true}).
      *
-     * @param defaultEnabled
-     *            If {@code true}, make an editable {@link JxComboBoxCellEditor};
-     *            otherwise make a read-only {@link JxComboBoxCellEditor}
+     * @param defaultEnabled If {@code true}, make an editable
+     *                       {@link JxComboBoxCellEditor}; otherwise make a
+     *                       read-only {@link JxComboBoxCellEditor}
      * @return A {@link JxComboBoxCellEditor} that is stylized either for
      *         read-only lists or for editable lists
      */
     public static DefaultCellEditor makeListCellEditor( final boolean defaultEnabled ) {
-        return defaultEnabled ? makeDynamicListCellEditor() : makeStaticListCellEditor();
+        return defaultEnabled
+               ? makeDynamicListCellEditor()
+               : makeStaticListCellEditor();
     }
 
     /**
      * Returns a {@link JxComboBoxCellEditor} that is stylized either read-only
      * lists.
      *
-     * @return A {@link JxComboBoxCellEditor} that is stylized for read-only lists
+     * @return A {@link JxComboBoxCellEditor} that is stylized for read-only
+     *         lists
      */
     public static JxComboBoxCellEditor makeStaticListCellEditor() {
         return new JxComboBoxCellEditor( false, // row header not in use
-                                       true, // enabled for editing
-                                       true, // visible by default
-                                       false, // not editable by default
-                                       20 );
+                                         true, // enabled for editing
+                                         true, // visible by default
+                                         false, // not editable by default
+                                         20 );
     }
 
     /**
-     * Returns a {@link JxComboBoxCellEditor} that is stylized for editable lists.
+     * Returns a {@link JxComboBoxCellEditor} that is stylized for editable
+     * lists.
      *
-     * @return A {@link JxComboBoxCellEditor} that is stylized for editable lists
+     * @return A {@link JxComboBoxCellEditor} that is stylized for editable
+     *         lists
      */
     public static JxComboBoxCellEditor makeDynamicListCellEditor() {
         return new JxComboBoxCellEditor( false, // row header not in use
-                                       true, // enabled for editing
-                                       true, // visible by default
-                                       true, // editable by default
-                                       10 );
+                                         true, // enabled for editing
+                                         true, // visible by default
+                                         true, // editable by default
+                                         10 );
     }
-
 }

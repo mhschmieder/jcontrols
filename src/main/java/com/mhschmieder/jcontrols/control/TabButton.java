@@ -30,11 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import javax.swing.AbstractButton;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JTabbedPane;
-import javax.swing.plaf.basic.BasicButtonUI;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
@@ -47,17 +42,26 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
+import javax.swing.AbstractButton;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JTabbedPane;
+import javax.swing.plaf.basic.BasicButtonUI;
+
 public class TabButton extends JButton implements ActionListener {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      * <p>
-     * TODO: Regenerate this once the Eclipse bug is fixed that treats unique and
+     * TODO: Regenerate this once the Eclipse bug is fixed that treats unique
+     * and
      *  default Serial Version ID's exactly the same (not the case previously!).
      */
     private static final long serialVersionUID = 1L;
-    
-    private static final MouseListener buttonMouseListener = new MouseAdapter() {
-        @Override 
+
+    private static final MouseListener buttonMouseListener
+            = new MouseAdapter() {
+        @Override
         public void mouseEntered( final MouseEvent e ) {
             Component component = e.getComponent();
             if ( component instanceof AbstractButton ) {
@@ -66,7 +70,7 @@ public class TabButton extends JButton implements ActionListener {
             }
         }
 
-        @Override 
+        @Override
         public void mouseExited( final MouseEvent e ) {
             Component component = e.getComponent();
             if ( component instanceof AbstractButton ) {
@@ -76,87 +80,92 @@ public class TabButton extends JButton implements ActionListener {
         }
     };
 
-    
     // The TabbedPane that owns this custom TabButton.
     private final JTabbedPane tabbedPane;
-    
+
     // The Component that owns this custom TabButton.
     private final Component parent;
 
     /**
      * Create a TabButton instance, using the supplied arguments.
-     * 
+     *
      * @param pTabbedPane The Tabbed Pane that owns this custom Tab Button
-     * @param pParent The Button Tab Component that owns this Tab Button
+     * @param pParent     The Button Tab Component that owns this Tab Button
      */
     public TabButton( final JTabbedPane pTabbedPane,
                       final Component pParent ) {
         // Always call the superclass constructor first!
         super();
-        
+
         tabbedPane = pTabbedPane;
         parent = pParent;
-        
+
         int size = 17;
         setPreferredSize( new Dimension( size, size ) );
-        
+
         setToolTipText( "Close This Tab" );
-        
+
         // Make the button looks the same for all LAF's.
         setUI( new BasicButtonUI() );
-        
+
         // Make it transparent.
         setContentAreaFilled( false );
-        
+
         // No need to be focusable.
         setFocusable( false );
         setBorder( BorderFactory.createEtchedBorder() );
         setBorderPainted( false );
-        
+
         // Make a roll-over effect (we use the same listener for all buttons).
-        addMouseListener(buttonMouseListener);
+        addMouseListener( buttonMouseListener );
         setRolloverEnabled( true );
-        
+
         // Close the proper tab by clicking the "x" button.
         addActionListener( this );
     }
 
-    @Override 
+    @Override
     public void actionPerformed( final ActionEvent e ) {
         int tabIndex = tabbedPane.indexOfTabComponent( parent );
         if ( tabIndex != -1 ) {
-            tabbedPane.remove( tabIndex);
+            tabbedPane.remove( tabIndex );
         }
     }
 
     //we don't want to update UI for this button
-    @Override 
+    @Override
     public void updateUI() {
     }
 
     //paint the cross
-    @Override 
+    @Override
     protected void paintComponent( final Graphics g ) {
         super.paintComponent( g );
-        
+
         final Graphics2D g2 = ( Graphics2D ) g.create();
-        
+
         // Shift the image for pressed buttons.
         if ( getModel().isPressed() ) {
             g2.translate( 1, 1 );
         }
-        
+
         g2.setStroke( new BasicStroke( 2 ) );
-        
-        final Color color = getModel().isRollover() 
-                ? Color.MAGENTA 
-                : Color.BLACK;
+
+        final Color color = getModel().isRollover()
+                            ? Color.MAGENTA
+                            : Color.BLACK;
         g2.setColor( color );
-        
+
         // Draw the "x" in the upper right corner of the tab.
         int delta = 6;
-        g2.drawLine( delta, delta, getWidth() - delta - 1, getHeight() - delta - 1 );
-        g2.drawLine( getWidth() - delta - 1, delta, delta, getHeight() - delta - 1 );
+        g2.drawLine( delta,
+                     delta,
+                     getWidth() - delta - 1,
+                     getHeight() - delta - 1 );
+        g2.drawLine( getWidth() - delta - 1,
+                     delta,
+                     delta,
+                     getHeight() - delta - 1 );
 
         g2.dispose();
     }

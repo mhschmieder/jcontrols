@@ -30,32 +30,36 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import javax.swing.AbstractButton;
-import javax.swing.JComponent;
-import javax.swing.plaf.basic.BasicToggleButtonUI;
 import java.awt.Color;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Rectangle;
+
+import javax.swing.AbstractButton;
+import javax.swing.JComponent;
+import javax.swing.plaf.basic.BasicToggleButtonUI;
 
 /**
  * A possibly superseded c lass that was used until 2008 for dealing with some
  * look-and-feel based approaches to setting colors in custom toggle buttons.
  */
 public class ColorToggleButtonUI extends BasicToggleButtonUI {
-    public static final int HSSIZE  = 4;
-    public static final int VSSIZE  = 4;
+    public static final int HSSIZE = 4;
+    public static final int VSSIZE = 4;
 
-    public ColorToggleButtonUI() {}
+    public ColorToggleButtonUI() {
+    }
 
     @Override
-    public void paint( final Graphics g, final JComponent c ) {
+    public void paint( final Graphics g,
+                       final JComponent c ) {
         final AbstractButton b = ( AbstractButton ) ( c );
         paintButtonPressed( g, b );
     }
 
     @Override
-    protected void paintButtonPressed( final Graphics g, final AbstractButton b ) {
+    protected void paintButtonPressed( final Graphics g,
+                                       final AbstractButton b ) {
         // Save the original colour to prevent side effects.
         final Color color = g.getColor();
 
@@ -64,20 +68,23 @@ public class ColorToggleButtonUI extends BasicToggleButtonUI {
         // text if painting black on black (or dark grey) or white on
         // white (or light grey).
         final Color backgroundColor = b.getBackground();
-        final Color insetColor = ( Color.BLACK.equals( backgroundColor ) || Color.DARK_GRAY
-                .equals( backgroundColor ) )
-            ? Color.LIGHT_GRAY
-            : Color.DARK_GRAY;
-        final Color textColor = ( Color.BLACK.equals( backgroundColor ) || Color.DARK_GRAY
-                .equals( backgroundColor ) ) ? Color.WHITE : Color.BLACK;
+        final Color insetColor = ( Color.BLACK.equals( backgroundColor )
+                                   || Color.DARK_GRAY.equals( backgroundColor ) )
+                                 ? Color.LIGHT_GRAY
+                                 : Color.DARK_GRAY;
+        final Color textColor = ( Color.BLACK.equals( backgroundColor )
+                                  || Color.DARK_GRAY.equals( backgroundColor ) )
+                                ? Color.WHITE
+                                : Color.BLACK;
 
         // Fill the insets, followed by the main button background.
         g.setColor( insetColor );
         g.fillRect( 0, 0, b.getSize().width, b.getSize().height );
         g.setColor( backgroundColor );
-        g.fillRect( HSSIZE, VSSIZE, b.getSize().width - ( HSSIZE * 2 ), b
-                .getSize().height
-                - ( VSSIZE * 2 ) );
+        g.fillRect( HSSIZE,
+                    VSSIZE,
+                    b.getSize().width - ( HSSIZE * 2 ),
+                    b.getSize().height - ( VSSIZE * 2 ) );
 
         // Paint the text, centered based on current vs. default text.
         final FontMetrics fontMetrics = b.getFontMetrics( b.getFont() );
@@ -86,10 +93,10 @@ public class ColorToggleButtonUI extends BasicToggleButtonUI {
         final int trxstart = ( b.getWidth() - slen ) / 2;
         final int trystart = ( b.getHeight() - sht ) / 2;
         g.setColor( textColor );
-        super.paintText(    g,
-                            b,
-                            new Rectangle( trxstart, trystart, slen, sht ),
-                            b.getText() );
+        super.paintText( g,
+                         b,
+                         new Rectangle( trxstart, trystart, slen, sht ),
+                         b.getText() );
 
         // Restore the original colour to prevent side effects.
         g.setColor( color );

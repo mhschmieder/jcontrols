@@ -30,21 +30,22 @@
  */
 package com.mhschmieder.jcontrols.table;
 
+import java.awt.Component;
+
 import javax.swing.JCheckBox;
 import javax.swing.JTable;
-import java.awt.Component;
 
 /**
  * {@code JxCheckBoxCellEditor} is a specialization of {@link JxCellEditor} to
  * customize how Check Boxes are handled in the context of table cells.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxCheckBoxCellEditor extends JxCellEditor {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = 776166157143981981L;
 
@@ -55,18 +56,16 @@ public class JxCheckBoxCellEditor extends JxCellEditor {
      * <p>
      * This is the preferred constructor in most cases, for regular text.
      *
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default
-     *
-     * @version 1.0
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param isEnabled   {@code true} if this cell should be enabled by
+     *                    default
+     * @param isVisible   {@code true} if this cell should be visible by
+     *                    default
      */
-    public JxCheckBoxCellEditor(final boolean isRowHeader,
-                                final boolean isEnabled,
-                                final boolean isVisible ) {
+    public JxCheckBoxCellEditor( final boolean isRowHeader,
+                                 final boolean isEnabled,
+                                 final boolean isVisible ) {
         this( new JCheckBox(), isRowHeader, isEnabled, isVisible );
     }
 
@@ -77,21 +76,19 @@ public class JxCheckBoxCellEditor extends JxCellEditor {
      * {@link JCheckBox} may be needed; mostly because those classes have unique
      * constructors.
      *
-     * @param checkBox
-     *            The Check Box (or derived class) to use as the cell editor
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default
-     *
-     * @version 1.0
+     * @param checkBox    The Check Box (or derived class) to use as the cell
+     *                    editor
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param isEnabled   {@code true} if this cell should be enabled by
+     *                    default
+     * @param isVisible   {@code true} if this cell should be visible by
+     *                    default
      */
-    public JxCheckBoxCellEditor(final JCheckBox checkBox,
-                                final boolean isRowHeader,
-                                final boolean isEnabled,
-                                final boolean isVisible ) {
+    public JxCheckBoxCellEditor( final JCheckBox checkBox,
+                                 final boolean isRowHeader,
+                                 final boolean isEnabled,
+                                 final boolean isVisible ) {
         // Always call the superclass constructor first!
         super( checkBox, isRowHeader, isEnabled, isVisible );
 
@@ -111,14 +108,12 @@ public class JxCheckBoxCellEditor extends JxCellEditor {
      * confuse users; it is generally better to blank out the cell.
      *
      * @return The current Check Box value if enabled; otherwise {@code null}
-     *
-     * @version 1.0
      */
     @Override
     public Object getCellEditorValue() {
         return editorComponent.isEnabled()
-            ? new Boolean( ( ( JCheckBox ) editorComponent ).isSelected() )
-            : null;
+               ? new Boolean( ( ( JCheckBox ) editorComponent ).isSelected() )
+               : null;
     }
 
     /**
@@ -132,24 +127,18 @@ public class JxCheckBoxCellEditor extends JxCellEditor {
      * <p>
      * This method is called when a cell value is edited by the user.
      *
-     * @param table
-     *            The {@code JTable} that is asking the editor to edit; can be
-     *            {@code null}
-     * @param value
-     *            The value of the cell to be edited; it is up to the specific
-     *            editor to interpret and draw the value. For example, if value
-     *            is the string "true", it could be rendered as a string or it
-     *            could be rendered as a check box that is checked. {@code null}
-     *            is a valid value
-     * @param isSelected
-     *            {@code true }if the cell is to be rendered with highlighting
-     * @param row
-     *            The row of the cell being edited
-     * @param column
-     *            The column of the cell being edited
+     * @param table      The {@code JTable} that is asking the editor to edit;
+     *                   can be {@code null}
+     * @param value      The value of the cell to be edited; it is up to the
+     *                   specific editor to interpret and draw the value. For
+     *                   example, if value is the string "true", it could be
+     *                   rendered as a string or it could be rendered as a check
+     *                   box that is checked. {@code null} is a valid value
+     * @param isSelected {@code true }if the cell is to be rendered with
+     *                   highlighting
+     * @param row        The row of the cell being edited
+     * @param column     The column of the cell being edited
      * @return The component for editing
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellEditorComponent( final JTable table,
@@ -157,8 +146,8 @@ public class JxCheckBoxCellEditor extends JxCellEditor {
                                                   final boolean isSelected,
                                                   final int row,
                                                   final int column ) {
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
         if ( applyRowHeaderStyle ) {
             // Disable the Check Box but make it visible.
@@ -193,5 +182,4 @@ public class JxCheckBoxCellEditor extends JxCellEditor {
 
         return component;
     }
-
 }

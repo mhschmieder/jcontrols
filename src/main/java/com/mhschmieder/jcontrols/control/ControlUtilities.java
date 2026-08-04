@@ -44,16 +44,16 @@ public final class ControlUtilities {
     /**
      * The default constructor is disabled, as this is a static utilities class
      */
-    private ControlUtilities() {}
+    private ControlUtilities() {
+    }
 
-    public static JComboBox< String > initDelimiterSelector(
-            final boolean setMaxWidth,
-            final JPanel delimitersRow,
-            final String delimiterType,
-            final String delimiter ) {
+    public static JComboBox< String > initDelimiterSelector( final boolean setMaxWidth,
+                                                             final JPanel delimitersRow,
+                                                             final String delimiterType,
+                                                             final String delimiter ) {
         // Make the selector for the Delimiter Type.
-        final JComboBox< String > delimiterSelector
-                = makeDelimiterSelector( setMaxWidth );
+        final JComboBox< String > delimiterSelector = makeDelimiterSelector(
+                setMaxWidth );
 
         // Set our selector to match the provided default index.
         delimiterSelector.setSelectedItem( delimiter );
@@ -61,8 +61,8 @@ public final class ControlUtilities {
         // Pair the selector with a unique identifier label.
         final String delimiterSublabel = "Delimiter: ";
         final String delimiterTypeAdjusted = !delimiterType.isEmpty()
-                ? delimiterType + " "
-                : "";
+                                             ? delimiterType + " "
+                                             : "";
         final String delimiterLabel = delimiterTypeAdjusted + delimiterSublabel;
         delimitersRow.add( new JLabel( delimiterLabel ) );
         delimitersRow.add( delimiterSelector );
@@ -70,8 +70,7 @@ public final class ControlUtilities {
         return delimiterSelector;
     }
 
-    public static JComboBox makeDelimiterSelector(
-            final boolean setMaxWidth ) {
+    public static JComboBox makeDelimiterSelector( final boolean setMaxWidth ) {
         final JComboBox< String > delimiterSelector = new JComboBox<>();
 
         // We want this selector to stay small, so we set its max size to the

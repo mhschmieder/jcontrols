@@ -36,110 +36,92 @@ import java.awt.Color;
 
 /**
  * {@code TableConstants} is a container for constants related to tables,
- * whether mandated as invariant or simply provided as useful or common
- * default values in the table context.
- *
- * @version 1.0
+ * whether mandated as invariant or simply provided as useful or common default
+ * values in the table context.
  *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class TableConstants {
 
     /**
-     * The default constructor is disabled, as this is a static constants class.
-     */
-    private TableConstants() {}
-
-    /**
      * Swing starts column numbering at index 0.
      */
-    public static final int                             COLUMN_ROW_HEADER                 = 0;
-
+    public static final int COLUMN_ROW_HEADER = 0;
     /**
      * The default text to use to indicate that a table cell is legitimately
      * blank.
      */
-    @SuppressWarnings("nls") public static final String DEFAULT_BLANKING_TEXT             = "-";
-
+    @SuppressWarnings( "nls" )
+    public static final String DEFAULT_BLANKING_TEXT = "-";
     /**
      * The default US English text to use to indicate the Visible status for a
      * Toggle Button that represents Visible vs. Hidden status.
      */
-    @SuppressWarnings("nls") public static final String DEFAULT_VISIBLE_TEXT              =
-                                                                             "Visible";
-
+    @SuppressWarnings( "nls" )
+    public static final String DEFAULT_VISIBLE_TEXT = "Visible";
     /**
      * The default US English text to use to indicate the Hidden status for a
      * Toggle Button that represents Visible vs. Hidden status.
      */
-    @SuppressWarnings("nls") public static final String DEFAULT_HIDDEN_TEXT               =
-                                                                            "Hidden";
-
+    @SuppressWarnings( "nls" )
+    public static final String DEFAULT_HIDDEN_TEXT = "Hidden";
     /**
      * The default {@link Color} to use for row header cell background.
      * <p>
      * This is a nice dark royal blue that used to be common for table headers
      * in many applications and reports. The Swing default is otherwise gray.
      */
-    public static final Color                           DEFAULT_HEADER_BACKGROUND_COLOR   =
-                                                                                        ColorConstants.DARKROYALBLUE;
-
+    public static final Color DEFAULT_HEADER_BACKGROUND_COLOR
+            = ColorConstants.DARKROYALBLUE;
     /**
      * The default {@link Color} to use for row header cell foreground.
      */
-    public static final Color                           DEFAULT_HEADER_FOREGROUND_COLOR   =
-                                                                                        Color.WHITE;
-
+    public static final Color DEFAULT_HEADER_FOREGROUND_COLOR = Color.WHITE;
     /**
      * The default {@link Color} to use for regular cell background.
      */
-    public static final Color                           DEFAULT_CELL_BACKGROUND_COLOR     =
-                                                                                      Color.WHITE;
-
+    public static final Color DEFAULT_CELL_BACKGROUND_COLOR = Color.WHITE;
     /**
      * The default {@link Color} to use for regular cell foreground.
      */
-    public static final Color                           DEFAULT_CELL_FOREGROUND_COLOR     =
-                                                                                      Color.BLACK;
-
+    public static final Color DEFAULT_CELL_FOREGROUND_COLOR = Color.BLACK;
     /**
      * The default {@link Color} to use for blanking cell background.
      */
-    public static final Color                           DEFAULT_BLANKING_BACKGROUND_COLOR =
-                                                                                          ColorConstants.LEMON;
-
+    public static final Color DEFAULT_BLANKING_BACKGROUND_COLOR
+            = ColorConstants.LEMON;
     /**
      * The default {@link Color} to use for blanking cell foreground.
      */
-    public static final Color                           DEFAULT_BLANKING_FOREGROUND_COLOR =
-                                                                                          Color.BLACK;
-
+    public static final Color DEFAULT_BLANKING_FOREGROUND_COLOR = Color.BLACK;
     /**
      * The default {@link Color} to use for the background of a Toggle Button
      * that represents Visible vs. Hidden status, when its status is Visible.
      */
-    public static final Color                           DEFAULT_VISIBLE_BACKGROUND_COLOR  =
-                                                                                         ColorConstants.BRIGHTYELLOW;
-
+    public static final Color DEFAULT_VISIBLE_BACKGROUND_COLOR
+            = ColorConstants.BRIGHTYELLOW;
     /**
      * The default {@link Color} to use for the foreground of a Toggle Button
      * that represents Visible vs. Hidden status, when its status is Visible.
      */
-    public static final Color                           DEFAULT_VISIBLE_FOREGROUND_COLOR  =
-                                                                                         Color.BLUE;
-
+    public static final Color DEFAULT_VISIBLE_FOREGROUND_COLOR = Color.BLUE;
     /**
      * The default {@link Color} to use for the background of a Toggle Button
      * that represents Visible vs. Hidden status, when its status is Hidden.
      */
-    public static final Color                           DEFAULT_HIDDEN_BACKGROUND_COLOR   =
-                                                                                        Color.BLUE;
-
+    public static final Color DEFAULT_HIDDEN_BACKGROUND_COLOR = Color.BLUE;
     /**
      * The default {@link Color} to use for the foreground of a Toggle Button
      * that represents Visible vs. Hidden status, when its status is Hidden.
      */
-    public static final Color                           DEFAULT_HIDDEN_FOREGROUND_COLOR   =
-                                                                                        ColorConstants.BRIGHTYELLOW;
+    public static final Color DEFAULT_HIDDEN_FOREGROUND_COLOR
+            = ColorConstants.BRIGHTYELLOW;
 
+    /**
+     * The default constructor is disabled, as this is a static constants
+     * class.
+     */
+    private TableConstants() {
+    }
 }

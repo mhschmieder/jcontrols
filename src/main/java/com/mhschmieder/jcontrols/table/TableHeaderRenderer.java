@@ -32,47 +32,44 @@ package com.mhschmieder.jcontrols.table;
 
 import org.apache.commons.math3.util.FastMath;
 
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableCellRenderer;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Font;
 
 /**
  * {@code TableHeaderRenderer} customizes the {@link DefaultTableCellRenderer}
  * for the behavior and look to be used for header columns.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class TableHeaderRenderer extends DefaultTableCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long serialVersionUID     = 5253201210489004788L;
-
-    /**
-     * Flag for whether to apply stateless cell borders for the header cells.
-     */
-    private boolean           statelessCellBorders = false;
-
+    private static final long serialVersionUID = 5253201210489004788L;
     /**
      * The preferred font size to use for table cell rendering, if available.
      */
-    private final float       preferredFontSize;
-
+    private final float preferredFontSize;
     /**
      * The {@link Color} to use for header cell background
      */
-    private final Color       cellBackground;
-
+    private final Color cellBackground;
     /**
      * The {@link Color} to use for header cell foreground
      */
-    private final Color       cellForeground;
+    private final Color cellForeground;
+    /**
+     * Flag for whether to apply stateless cell borders for the header cells.
+     */
+    private boolean statelessCellBorders = false;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -82,16 +79,14 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
      * header columns, and sets default background and foreground colors to use
      * in place of the default gray.
      *
-     * @param setStatelessCellBorders
-     *            {@code true} if cell borders should be set the same regardless
-     *            of focus and selection status; {@code false} otherwise
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     *
-     * @version 1.0
+     * @param setStatelessCellBorders {@code true} if cell borders should be set
+     *                                the same regardless of focus and selection
+     *                                status; {@code false} otherwise
+     * @param fontSize                The preferred size of the fonts to be used
+     *                                by this table cell renderer
      */
-    public TableHeaderRenderer( final boolean setStatelessCellBorders, final float fontSize ) {
+    public TableHeaderRenderer( final boolean setStatelessCellBorders,
+                                final float fontSize ) {
         this( setStatelessCellBorders,
               fontSize,
               TableConstants.DEFAULT_HEADER_BACKGROUND_COLOR,
@@ -104,18 +99,15 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
      * header columns, and the preferred custom background and foreground colors
      * to use in place of the default gray.
      *
-     * @param setStatelessCellBorders
-     *            {@code true} if cell borders should be set the same regardless
-     *            of focus and selection status; {@code false} otherwise
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param cellBackgroundColor
-     *            The {@link Color} to use for header cell background
-     * @param cellForegroundColor
-     *            The {@link Color} to use for header cell foreground
-     *
-     * @version 1.0
+     * @param setStatelessCellBorders {@code true} if cell borders should be set
+     *                                the same regardless of focus and selection
+     *                                status; {@code false} otherwise
+     * @param fontSize                The preferred size of the fonts to be used
+     *                                by this table cell renderer
+     * @param cellBackgroundColor     The {@link Color} to use for header cell
+     *                                background
+     * @param cellForegroundColor     The {@link Color} to use for header cell
+     *                                foreground
      */
     public TableHeaderRenderer( final boolean setStatelessCellBorders,
                                 final float fontSize,
@@ -146,24 +138,17 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     @Override
     public Component getTableCellRendererComponent( final JTable table,
                                                     final Object value,
@@ -171,7 +156,9 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
                                                     final boolean hasFocus,
                                                     final int row,
                                                     final int column ) {
-        final String newValue = ( value instanceof String ) ? ( String ) value : "";
+        final String newValue = ( value instanceof String )
+                                ? ( String ) value
+                                : "";
 
         final Component component = super.getTableCellRendererComponent( table,
                                                                          newValue,
@@ -188,7 +175,8 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
         // cases. This may currently be a Windows-specific issue.
         final Font defaultFont = component.getFont();
         final float boldFontSize = FastMath.max( 11.0f, preferredFontSize );
-        final Font tableCellFont = defaultFont.deriveFont( Font.BOLD | Font.ITALIC, boldFontSize );
+        final Font tableCellFont = defaultFont.deriveFont(
+                Font.BOLD | Font.ITALIC, boldFontSize );
         component.setFont( tableCellFont );
 
         // Set the background and foreground colors for the table header cells.
@@ -205,5 +193,4 @@ public class TableHeaderRenderer extends DefaultTableCellRenderer {
 
         return component;
     }
-
 }

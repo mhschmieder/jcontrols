@@ -31,9 +31,5 @@
 /**
  * This package contains the jcontrols Library's basic utility classes that
  * aren't focused on deep AWT and/or Swing component hierarchy details.
- *
- * @version 1.0
- *
- * @author Mark Schmieder
  */
 package com.mhschmieder.jcontrols;

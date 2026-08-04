@@ -33,14 +33,15 @@ package com.mhschmieder.jcontrols.component;
 import com.mhschmieder.jcontrols.util.ForegroundManager;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 
-import javax.swing.JComponent;
-import javax.swing.JFileChooser;
-import javax.swing.filechooser.FileSystemView;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.HeadlessException;
 import java.io.File;
+
+import javax.swing.JComponent;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileSystemView;
 
 /**
  * {@code XFileChooser} is an enhancement of the basic {@link JFileChooser}
@@ -51,13 +52,13 @@ import java.io.File;
  * 8 anyway. It was in fact a primary motivator behind switching to JavaFX for
  * application development
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxFileChooser extends JFileChooser implements ForegroundManager {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = -2671355581124127118L;
 
@@ -68,15 +69,13 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * choosers don't behave very well on most platforms, especially regarding
      * retention of user preferences from the previous launch.
      */
-    private Dimension         preferredSize;
+    private Dimension preferredSize;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs an {@code XFileChooser} pointing to the user's default
      * directory. This default depends on the operating system.
-     *
-     * @version 1.0
      */
     public JxFileChooser() {
         // Always call the superclass constructor first!
@@ -91,12 +90,10 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * {@code null} string causes the file chooser to point to the user's
      * default directory. This default depends on the operating system.
      *
-     * @param currentDirectoryPath
-     *            A {@link String} giving the path to a file or directory
-     *
-     * @version 1.0
+     * @param currentDirectoryPath A {@link String} giving the path to a file or
+     *                             directory
      */
-    public JxFileChooser(final String currentDirectoryPath ) {
+    public JxFileChooser( final String currentDirectoryPath ) {
         // Always call the superclass constructor first!
         super( currentDirectoryPath );
 
@@ -109,13 +106,10 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * in a {@code null} file causes the file chooser to point to the user's
      * default directory. This default depends on the operating system.
      *
-     * @param currentDirectory
-     *            A {@link File} object specifying the path to a file or
-     *            directory
-     *
-     * @version 1.0
+     * @param currentDirectory A {@link File} object specifying the path to a
+     *                         file or directory
      */
-    public JxFileChooser(final File currentDirectory ) {
+    public JxFileChooser( final File currentDirectory ) {
         // Always call the superclass constructor first!
         super( currentDirectory );
 
@@ -128,13 +122,10 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * {@link FileSystemView}, and setting the file chooser to point to the
      * user's default directory. This default depends on the operating system..
      *
-     * @param fileSystemView
-     *            The OS-specific file system view, usually pointing to the
-     *            user's default directory
-     *
-     * @version 1.0
+     * @param fileSystemView The OS-specific file system view, usually pointing
+     *                       to the user's default directory
      */
-    public JxFileChooser(final FileSystemView fileSystemView ) {
+    public JxFileChooser( final FileSystemView fileSystemView ) {
         // Always call the superclass constructor first!
         super( fileSystemView );
 
@@ -147,15 +138,13 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * {@code null} string causes the file chooser to point to the user's
      * default directory. This default depends on the operating system.
      *
-     * @param currentDirectoryPath
-     *            A {@link String} giving the path to a file or directory
-     * @param fileSystemView
-     *            The OS-specific file system view, usually pointing to the
-     *            specified directory
-     *
-     * @version 1.0
+     * @param currentDirectoryPath A {@link String} giving the path to a file or
+     *                             directory
+     * @param fileSystemView       The OS-specific file system view, usually
+     *                             pointing to the specified directory
      */
-    public JxFileChooser(final String currentDirectoryPath, final FileSystemView fileSystemView ) {
+    public JxFileChooser( final String currentDirectoryPath,
+                          final FileSystemView fileSystemView ) {
         // Always call the superclass constructor first!
         super( currentDirectoryPath, fileSystemView );
 
@@ -168,16 +157,13 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * in a {@code null} file causes the file chooser to point to the user's
      * default directory. This default depends on the operating system.
      *
-     * @param currentDirectory
-     *            A {@link File} object specifying the path to a file or
-     *            directory
-     * @param fileSystemView
-     *            The OS-specific file system view, usually pointing to the
-     *            specified directory
-     *
-     * @version 1.0
+     * @param currentDirectory A {@link File} object specifying the path to a
+     *                         file or directory
+     * @param fileSystemView   The OS-specific file system view, usually
+     *                         pointing to the specified directory
      */
-    public JxFileChooser(final File currentDirectory, final FileSystemView fileSystemView ) {
+    public JxFileChooser( final File currentDirectory,
+                          final FileSystemView fileSystemView ) {
         // Always call the superclass constructor first!
         super( currentDirectory, fileSystemView );
 
@@ -199,15 +185,15 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * method override, before adding support for GUI elements unique to the
      * derived class hierarchy.
      *
-     * @param backColor
-     *            The current background color to apply to this file chooser
-     *
+     * @param backColor The current background color to apply to this file
+     *                  chooser
      * @since 1.0
      */
     @Override
     public void setForegroundFromBackground( final Color backColor ) {
         // Make sure the foreground color is never masked by the background.
-        final Color foreColor = ColorUtilities.getForegroundFromBackground( backColor );
+        final Color foreColor = ColorUtilities.getForegroundFromBackground(
+                backColor );
 
         setBackground( backColor );
         setForeground( foreColor );
@@ -220,17 +206,14 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * available in any of the available constructors, so it is convenient to
      * combine them into one utility function here.
      *
-     * @param defaultDirectory
-     *            The default directory for initial selection in the file
-     *            chooser
-     * @param defaultFile
-     *            The default file to pre-select in the file chooser (can be
-     *            {@code null} for no selection
-     * @param multiSelectionIsEnabled
-     *            {@code true} if multi selection is enabled; {@code false} if
-     *            only single selection is enabled
-     *
-     * @version 1.0
+     * @param defaultDirectory        The default directory for initial
+     *                                selection in the file chooser
+     * @param defaultFile             The default file to pre-select in the file
+     *                                chooser (can be {@code null} for no
+     *                                selection
+     * @param multiSelectionIsEnabled {@code true} if multi selection is
+     *                                enabled; {@code false} if only single
+     *                                selection is enabled
      */
     public final void setProperties( final File defaultDirectory,
                                      final File defaultFile,
@@ -270,9 +253,8 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * The reason that this method is overridden, is that the file chooser by
      * default does not cache the current size to use on re-launch.
      *
-     * @param parent
-     *            The parent component of the dialog, can be {@code null}; see
-     *            {@code showDialog} for details
+     * @param parent The parent component of the dialog, can be {@code null};
+     *               see {@code showDialog} for details
      * @return The return state of the file chooser on pop-down:
      *         <ul>
      *         <li>JFileChooser.CANCEL_OPTION
@@ -280,13 +262,10 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      *         <li>JFileChooser.ERROR_OPTION if an error occurs or the dialog is
      *         dismissed
      *         </ul>
-     * @exception HeadlessException
-     *                If {@code GraphicsEnvironment.isHeadless()} returns
-     *                {@code true}
+     * @throws HeadlessException If {@code GraphicsEnvironment.isHeadless()}
+     *                           returns {@code true}
      * @see java.awt.GraphicsEnvironment#isHeadless
      * @see #showDialog
-     *
-     * @version 1.0
      */
     @Override
     public int showOpenDialog( final Component parent ) {
@@ -316,9 +295,8 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * The reason that this method is overridden, is that the file chooser by
      * default does not cache the current size to use on re-launch.
      *
-     * @param parent
-     *            The parent component of the dialog, can be {@code null}; see
-     *            {@code showDialog} for details
+     * @param parent The parent component of the dialog, can be {@code null};
+     *               see {@code showDialog} for details
      * @return The return state of the file chooser on pop-down:
      *         <ul>
      *         <li>JFileChooser.CANCEL_OPTION
@@ -326,13 +304,10 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      *         <li>JFileChooser.ERROR_OPTION if an error occurs or the dialog is
      *         dismissed
      *         </ul>
-     * @exception HeadlessException
-     *                If {@code GraphicsEnvironment.isHeadless()} returns
-     *                {@code true}
+     * @throws HeadlessException If {@code GraphicsEnvironment.isHeadless()}
+     *                           returns {@code true}
      * @see java.awt.GraphicsEnvironment#isHeadless
      * @see #showDialog
-     *
-     * @version 1.0
      */
     @Override
     public int showSaveDialog( final Component parent ) {
@@ -363,9 +338,8 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * The reason that this method is overridden, is that the file chooser by
      * default does not cache the current size to use on re-launch.
      *
-     * @param parent
-     *            The parent component of the dialog, can be {@code null}; see
-     *            {@code showDialog} for details
+     * @param parent The parent component of the dialog, can be {@code null};
+     *               see {@code showDialog} for details
      * @return The return state of the file chooser on pop-down:
      *         <ul>
      *         <li>JFileChooser.CANCEL_OPTION
@@ -373,16 +347,14 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      *         <li>JFileChooser.ERROR_OPTION if an error occurs or the dialog is
      *         dismissed
      *         </ul>
-     * @exception HeadlessException
-     *                If {@code GraphicsEnvironment.isHeadless()} returns
-     *                {@code true}
+     * @throws HeadlessException If {@code GraphicsEnvironment.isHeadless()}
+     *                           returns {@code true}
      * @see java.awt.GraphicsEnvironment#isHeadless
      * @see #showDialog
-     *
-     * @version 1.0
      */
     @Override
-    public int showDialog( final Component parent, final String approveButtonText ) {
+    public int showDialog( final Component parent,
+                           final String approveButtonText ) {
         // Restore the cached file chooser size from previous launch.
         setPreferredSize( preferredSize );
 
@@ -413,10 +385,8 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
      * The reason that this method is overridden, is that the file chooser by
      * default does not resize to fit the accessory component.
      *
-     * @param newAccessory
-     *            The new accessory component to set on the file chooser.
-     *
-     * @version 1.0
+     * @param newAccessory The new accessory component to set on the file
+     *                     chooser.
      */
     @Override
     public void setAccessory( final JComponent newAccessory ) {
@@ -428,5 +398,4 @@ public class JxFileChooser extends JFileChooser implements ForegroundManager {
         // Cache the initial size after re-validating the new accessory.
         preferredSize = getPreferredSize();
     }
-
 }

@@ -30,14 +30,15 @@
  */
 package com.mhschmieder.jcontrols.table;
 
+import java.awt.Component;
+import java.awt.event.MouseEvent;
+import java.util.EventObject;
+
 import javax.swing.AbstractCellEditor;
 import javax.swing.AbstractSpinnerModel;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
-import java.awt.Component;
-import java.awt.event.MouseEvent;
-import java.util.EventObject;
 
 /**
  * {@code SpinnerCellEditor} extends the {@link AbstractCellEditor} base class
@@ -52,55 +53,52 @@ import java.util.EventObject;
  * to consolidate the class hierarchy a bit and thus reduce redundant copy/paste
  * code that is always at risk of getting out of sync during enhancement work.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class SpinnerCellEditor extends AbstractCellEditor
         implements TableCellEditor {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = 6113762886619942075L;
 
     /**
      * The {@link JSpinner} to use as the editor component for the table cell.
      */
-    protected final JSpinner  editorComponent;
+    protected final JSpinner editorComponent;
 
     /**
      * Flag for whether this cell (if {@code true}) is a row header or not.
      */
-    protected final boolean   cellIsRowHeader;
+    protected final boolean cellIsRowHeader;
 
     /**
      * Flag for whether this cell (if {@code true}) should be enabled by
      * default. This might change contextual, so is not marked as final.
      */
-    protected boolean         defaultEnabled;
+    protected boolean defaultEnabled;
 
     /**
      * Flag for whether this cell (if {@code true}) should be visible by
      * default. This might change contextual, so is not marked as final.
      */
-    protected boolean         defaultVisible;
+    protected boolean defaultVisible;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs a Cell Editor that customizes how Spinners are handled.
      *
-     * @param spinner
-     *            The {@link JSpinner} to use as the editor component for the
-     *            table cell.
-     * @param isRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default
-     *
-     * @version 1.0
+     * @param spinner     The {@link JSpinner} to use as the editor component
+     *                    for the table cell.
+     * @param isRowHeader {@code true} if this cell should be used as a row
+     *                    header
+     * @param isEnabled   {@code true} if this cell should be enabled by
+     *                    default
+     * @param isVisible   {@code true} if this cell should be visible by
+     *                    default
      */
     public SpinnerCellEditor( final JSpinner spinner,
                               final boolean isRowHeader,
@@ -122,10 +120,7 @@ public class SpinnerCellEditor extends AbstractCellEditor
     /**
      * Sets the Spinner Model for the allowed values.
      *
-     * @param spinnerModel
-     *            The Spinner Model for the allowed values
-     *
-     * @version 1.0
+     * @param spinnerModel The Spinner Model for the allowed values
      */
     public void setSpinnerModel( final AbstractSpinnerModel spinnerModel ) {
         // Cache the currently selected value to persist.
@@ -145,13 +140,11 @@ public class SpinnerCellEditor extends AbstractCellEditor
     }
 
     /**
-     * Returns {@code true} if this cell is enabled by default;
-     * {@code false} otherwise.
+     * Returns {@code true} if this cell is enabled by default; {@code false}
+     * otherwise.
      *
      * @return {@code true} if this cell is enabled by default; {@code false}
      *         otherwise
-     *
-     * @version 1.0
      */
     public final boolean isDefaultEnabled() {
         return defaultEnabled;
@@ -161,11 +154,8 @@ public class SpinnerCellEditor extends AbstractCellEditor
      * Sets the flag for whether this cell (if {@code true}) should be enabled
      * by default.
      *
-     * @param isEnabled
-     *            {@code true} if this cell should be enabled by default;
-     *            {@code false} otherwise
-     *
-     * @version 1.0
+     * @param isEnabled {@code true} if this cell should be enabled by default;
+     *                  {@code false} otherwise
      */
     public final void setDefaultEnabled( final boolean isEnabled ) {
         defaultEnabled = isEnabled;
@@ -175,13 +165,11 @@ public class SpinnerCellEditor extends AbstractCellEditor
     }
 
     /**
-     * Returns {@code true} if this cell is visible by default;
-     * {@code false} otherwise.
+     * Returns {@code true} if this cell is visible by default; {@code false}
+     * otherwise.
      *
      * @return {@code true} if this cell is visible by default; {@code false}
      *         otherwise
-     *
-     * @version 1.0
      */
     public final boolean isDefaultVisible() {
         return defaultVisible;
@@ -191,11 +179,8 @@ public class SpinnerCellEditor extends AbstractCellEditor
      * Sets the flag for whether this cell (if {@code true}) should be visible
      * by default.
      *
-     * @param isVisible
-     *            {@code true} if this cell should be visible by default;
-     *            {@code false} otherwise
-     *
-     * @version 1.0
+     * @param isVisible {@code true} if this cell should be visible by default;
+     *                  {@code false} otherwise
      */
     public void setDefaultVisible( final boolean isVisible ) {
         defaultVisible = isVisible;
@@ -205,11 +190,8 @@ public class SpinnerCellEditor extends AbstractCellEditor
      * Sets the status of whether the editor component should be focusable.
      * {@code true} if focusable; {@code false} otherwise
      *
-     * @param focusable
-     *            {@code true} if the editor component should be focusable;
-     *            {@code false} otherwise
-     *
-     * @version 1.0
+     * @param focusable {@code true} if the editor component should be
+     *                  focusable; {@code false} otherwise
      */
     public final void setFocusable( final boolean focusable ) {
         // Override whether the editor component is focusable or not. This is
@@ -237,8 +219,6 @@ public class SpinnerCellEditor extends AbstractCellEditor
      * the mouse is double-clicked.
      *
      * @return {@code true} if the cell is editable; {@code false} otherwise
-     *
-     * @version 1.0
      */
     @Override
     public boolean isCellEditable( final EventObject evt ) {
@@ -254,8 +234,6 @@ public class SpinnerCellEditor extends AbstractCellEditor
      * Returns the current cell editor value stored in the {@link JSpinner}.
      *
      * @return The current cell editor value stored in the {@link JSpinner}
-     *
-     * @version 1.0
      */
     @Override
     public Object getCellEditorValue() {
@@ -273,24 +251,18 @@ public class SpinnerCellEditor extends AbstractCellEditor
      * <p>
      * This method is called when a cell value is edited by the user.
      *
-     * @param table
-     *            The {@code JTable} that is asking the editor to edit; can be
-     *            {@code null}
-     * @param value
-     *            The value of the cell to be edited; it is up to the specific
-     *            editor to interpret and draw the value. For example, if value
-     *            is the string "true", it could be rendered as a string or it
-     *            could be rendered as a check box that is checked. {@code null}
-     *            is a valid value
-     * @param isSelected
-     *            {@code true }if the cell is to be rendered with highlighting
-     * @param row
-     *            The row of the cell being edited
-     * @param column
-     *            The column of the cell being edited
+     * @param table      The {@code JTable} that is asking the editor to edit;
+     *                   can be {@code null}
+     * @param value      The value of the cell to be edited; it is up to the
+     *                   specific editor to interpret and draw the value. For
+     *                   example, if value is the string "true", it could be
+     *                   rendered as a string or it could be rendered as a check
+     *                   box that is checked. {@code null} is a valid value
+     * @param isSelected {@code true }if the cell is to be rendered with
+     *                   highlighting
+     * @param row        The row of the cell being edited
+     * @param column     The column of the cell being edited
      * @return The component for editing
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellEditorComponent( final JTable table,
@@ -298,8 +270,8 @@ public class SpinnerCellEditor extends AbstractCellEditor
                                                   final boolean isSelected,
                                                   final int row,
                                                   final int column ) {
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
         if ( applyRowHeaderStyle ) {
             // Disable the Spinner but make it visible.
@@ -321,5 +293,4 @@ public class SpinnerCellEditor extends AbstractCellEditor
 
         return editorComponent;
     }
-
 }

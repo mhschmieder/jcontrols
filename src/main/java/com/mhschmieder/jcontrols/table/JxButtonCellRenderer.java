@@ -30,42 +30,43 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Component;
 
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
+
 /**
  * {@code JxButtonCellRenderer} is a further specialization of
- * {@link JxCellRenderer} to handle cells that host regular action buttons, which
- * we generally want to fill the entire cell.
- *
- * @version 1.0
+ * {@link JxCellRenderer} to handle cells that host regular action buttons,
+ * which we generally want to fill the entire cell.
  *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxButtonCellRenderer extends JxCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long serialVersionUID     = -4220421688128009405L;
+    private static final long serialVersionUID = -4220421688128009405L;
 
     /**
      * Action buttons are always centered in their row headers so that borders
      * are balanced on all four sides.
      */
-    private static final int  ROW_HEADER_ALIGNMENT = SwingConstants.CENTER;
+    private static final int ROW_HEADER_ALIGNMENT = SwingConstants.CENTER;
 
     /**
      * Action buttons are always centered in their cells so that borders are
      * balanced on all four sides.
      */
-    private static final int  CELL_ALIGNMENT       = SwingConstants.CENTER;
+    private static final int CELL_ALIGNMENT = SwingConstants.CENTER;
 
     /**
      * The default label to use for the action button; global to all rows.
      */
-    private final String      defaultButtonLabel;
+    private final String defaultButtonLabel;
 
     /**
      * The available alternate button labels (optional; can be empty).
@@ -76,27 +77,27 @@ public class JxButtonCellRenderer extends JxCellRenderer {
      * that resize the array via resetting the reference using a new constructor
      * call followed by a re-initialization of the array.
      */
-    private final String[]    alternateButtonLabels;
+    private final String[] alternateButtonLabels;
 
     /**
      * The default {@link Color} to use for the action button background.
      */
-    private final Color       defaultBackgroundColor;
+    private final Color defaultBackgroundColor;
 
     /**
      * The default {@link Color} to use for the action button foreground.
      */
-    private final Color       defaultForegroundColor;
+    private final Color defaultForegroundColor;
 
     /**
      * The alternate {@link Color} to use for the action button background.
      */
-    private final Color       alternateBackgroundColor;
+    private final Color alternateBackgroundColor;
 
     /**
      * The alternate {@link Color} to use for the action button foreground.
      */
-    private final Color       alternateForegroundColor;
+    private final Color alternateForegroundColor;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -106,27 +107,21 @@ public class JxButtonCellRenderer extends JxCellRenderer {
      * <p>
      * This is the default constructor, when no alternate rendering required.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param initialButtonLabel
-     *            The initial label to use for the action button
-     * @param backgroundColor
-     *            The default {@link Color} to use for the action button
-     *            background
-     * @param foregroundColor
-     *            The default {@link Color} to use for the action button
-     *            foreground
-     *
-     * @version 1.0
+     * @param setAsRowHeader     {@code true} if this cell should be used as a
+     *                           row header
+     * @param fontSize           The preferred size of the fonts to be used by
+     *                           this table cell renderer
+     * @param initialButtonLabel The initial label to use for the action button
+     * @param backgroundColor    The default {@link Color} to use for the action
+     *                           button background
+     * @param foregroundColor    The default {@link Color} to use for the action
+     *                           button foreground
      */
-    public JxButtonCellRenderer(final boolean setAsRowHeader,
-                                final float fontSize,
-                                final String initialButtonLabel,
-                                final Color backgroundColor,
-                                final Color foregroundColor ) {
+    public JxButtonCellRenderer( final boolean setAsRowHeader,
+                                 final float fontSize,
+                                 final String initialButtonLabel,
+                                 final Color backgroundColor,
+                                 final Color foregroundColor ) {
         this( setAsRowHeader,
               fontSize,
               initialButtonLabel,
@@ -144,39 +139,31 @@ public class JxButtonCellRenderer extends JxCellRenderer {
      * This is the fully qualified constructor, when alternate rendering is
      * required for the labels (per-row) and the buttons.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param initialButtonLabel
-     *            The initial label to use for the action button
-     * @param backgroundColor
-     *            The default {@link Color} to use for the action button
-     *            background
-     * @param foregroundColor
-     *            The default {@link Color} to use for the action button
-     *            foreground
-     * @param numberOfRows
-     *            The number of consecutive rows that need unique alternate
-     *            button labels
-     * @param backgroundColorAlternate
-     *            The alternate {@link Color} to use for the action button
-     *            background
-     * @param foregroundColorAlternate
-     *            The alternate {@link Color} to use for the action button
-     *            foreground
-     *
-     * @version 1.0
+     * @param setAsRowHeader           {@code true} if this cell should be used
+     *                                 as a row header
+     * @param fontSize                 The preferred size of the fonts to be
+     *                                 used by this table cell renderer
+     * @param initialButtonLabel       The initial label to use for the action
+     *                                 button
+     * @param backgroundColor          The default {@link Color} to use for the
+     *                                 action button background
+     * @param foregroundColor          The default {@link Color} to use for the
+     *                                 action button foreground
+     * @param numberOfRows             The number of consecutive rows that need
+     *                                 unique alternate button labels
+     * @param backgroundColorAlternate The alternate {@link Color} to use for
+     *                                 the action button background
+     * @param foregroundColorAlternate The alternate {@link Color} to use for
+     *                                 the action button foreground
      */
-    public JxButtonCellRenderer(final boolean setAsRowHeader,
-                                final float fontSize,
-                                final String initialButtonLabel,
-                                final Color backgroundColor,
-                                final Color foregroundColor,
-                                final int numberOfRows,
-                                final Color backgroundColorAlternate,
-                                final Color foregroundColorAlternate ) {
+    public JxButtonCellRenderer( final boolean setAsRowHeader,
+                                 final float fontSize,
+                                 final String initialButtonLabel,
+                                 final Color backgroundColor,
+                                 final Color foregroundColor,
+                                 final int numberOfRows,
+                                 final Color backgroundColorAlternate,
+                                 final Color foregroundColorAlternate ) {
         // Always call the superclass constructor first!
         super( setAsRowHeader, ROW_HEADER_ALIGNMENT, CELL_ALIGNMENT, fontSize );
 
@@ -200,8 +187,6 @@ public class JxButtonCellRenderer extends JxCellRenderer {
      * Returns the default label for the action button; global to all rows.
      *
      * @return The default label for the action button
-     *
-     * @version 1.0
      */
     public String getDefaultButtonLabel() {
         return defaultButtonLabel;
@@ -212,18 +197,16 @@ public class JxButtonCellRenderer extends JxCellRenderer {
      * index. This method does not change the size of the array of alternate
      * labels, which is static.
      *
-     * @param row
-     *            The row index of the cell whose alternate button label should
-     *            be updated
-     * @param alternateButtonLabel
-     *            The new alternate label for the action button at the indicated
-     *            row index
-     *
-     * @version 1.0
+     * @param row                  The row index of the cell whose alternate
+     *                             button label should be updated
+     * @param alternateButtonLabel The new alternate label for the action button
+     *                             at the indicated row index
      */
-    public final void setAlternateButtonLabel( final int row, final String alternateButtonLabel ) {
-        if ( ( row < alternateButtonLabels.length ) && ( alternateButtonLabel != null )
-                && ( !alternateButtonLabel.isEmpty() ) ) {
+    public final void setAlternateButtonLabel( final int row,
+                                               final String alternateButtonLabel ) {
+        if ( ( row < alternateButtonLabels.length ) && ( alternateButtonLabel
+                                                         != null )
+             && ( !alternateButtonLabel.isEmpty() ) ) {
             alternateButtonLabels[ row ] = alternateButtonLabel;
         }
     }
@@ -241,22 +224,15 @@ public class JxButtonCellRenderer extends JxCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellRendererComponent( final JTable table,
@@ -267,28 +243,32 @@ public class JxButtonCellRenderer extends JxCellRenderer {
                                                     final int column ) {
         if ( value instanceof Boolean ) {
             final boolean useAlternates = ( ( alternateButtonLabels != null )
-                    && ( alternateButtonLabels.length > row )
-                    && ( alternateButtonLabels[ row ] != null )
-                    && !alternateButtonLabels[ row ].trim().isEmpty() );
+                                            && ( alternateButtonLabels.length
+                                                 > row ) && (
+                                                    alternateButtonLabels[ row ]
+                                                    != null )
+                                            && !alternateButtonLabels[ row ].trim()
+                                                                            .isEmpty() );
             final String buttonLabelCurrent = useAlternates
-                ? alternateButtonLabels[ row ]
-                : defaultButtonLabel;
+                                              ? alternateButtonLabels[ row ]
+                                              : defaultButtonLabel;
 
-            final Component component = super.getTableCellRendererComponent( table,
-                                                                             buttonLabelCurrent,
-                                                                             isSelected,
-                                                                             hasFocus,
-                                                                             row,
-                                                                             column );
+            final Component component = super.getTableCellRendererComponent(
+                    table,
+                    buttonLabelCurrent,
+                    isSelected,
+                    hasFocus,
+                    row,
+                    column );
 
             // Set the background and foreground colors for the action button,
             // either to the default color or to the alternate colors.
             final Color backgroundColorCurrent = useAlternates
-                ? alternateBackgroundColor
-                : defaultBackgroundColor;
+                                                 ? alternateBackgroundColor
+                                                 : defaultBackgroundColor;
             final Color foreroundColorCurrent = useAlternates
-                ? alternateForegroundColor
-                : defaultForegroundColor;
+                                                ? alternateForegroundColor
+                                                : defaultForegroundColor;
             component.setBackground( backgroundColorCurrent );
             component.setForeground( foreroundColorCurrent );
 
@@ -311,5 +291,4 @@ public class JxButtonCellRenderer extends JxCellRenderer {
 
         return component;
     }
-
 }

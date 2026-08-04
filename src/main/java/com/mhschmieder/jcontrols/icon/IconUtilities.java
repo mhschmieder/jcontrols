@@ -33,46 +33,45 @@ package com.mhschmieder.jcontrols.icon;
 /**
  * {@code IconUtilities} is a utility class for Swing based icon methods.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public final class IconUtilities {
 
     /**
-     * The default constructor is disabled, as this is a static utilities class.
+     * The default constructor is disabled, as this is a static utilities
+     * class.
      */
-    private IconUtilities() {}
+    private IconUtilities() {
+    }
 
     /**
      * Returns the number of pixels to use as the icon size in both dimensions.
      *
-     * @param iconContext
-     *            The icon context for determining the icon size in pixels
+     * @param iconContext The icon context for determining the icon size in
+     *                    pixels
      * @return The number of pixels to use as the icon size in both dimensions
-     *
-     * @version 1.0
      */
     public static int getIconSize( final IconContext iconContext ) {
         int iconSize = 0;
-        
+
         switch ( iconContext ) {
-        case FRAME_TITLE:
-            iconSize = IconConstants.FRAME_TITLE_ICON_SIZE;
-            break;
-        case MENU:
-            iconSize = IconConstants.MENU_ICON_SIZE;
-            break;
-        case TOOLBAR:
-            iconSize = IconConstants.TOOLBAR_ICON_SIZE;
-            break;
-        case CONTROL_PANEL:
-            iconSize = IconConstants.CONTROL_PANEL_ICON_SIZE;
-            break;
-        default:
-            break;
+            case FRAME_TITLE:
+                iconSize = IconConstants.FRAME_TITLE_ICON_SIZE;
+                break;
+            case MENU:
+                iconSize = IconConstants.MENU_ICON_SIZE;
+                break;
+            case TOOLBAR:
+                iconSize = IconConstants.TOOLBAR_ICON_SIZE;
+                break;
+            case CONTROL_PANEL:
+                iconSize = IconConstants.CONTROL_PANEL_ICON_SIZE;
+                break;
+            default:
+                break;
         }
-        
+
         return iconSize;
     }
 
@@ -80,34 +79,31 @@ public final class IconUtilities {
      * Returns the number of pixels to use as the offset for the icon within its
      * host.
      *
-     * @param iconContext
-     *            The icon context for determining the icon insets value
+     * @param iconContext The icon context for determining the icon insets
+     *                    value
      * @return The number of pixels to use as the offset for the icon within its
      *         host
-     *
-     * @version 1.0
      */
     public static int getIconInsetsValue( final IconContext iconContext ) {
         int iconInset = 0;
-        
+
         switch ( iconContext ) {
-        case FRAME_TITLE:
-            iconInset = IconConstants.FRAME_TITLE_ICON_INSET;
-            break;
-        case MENU:
-            iconInset = IconConstants.MENU_ICON_INSET;
-            break;
-        case TOOLBAR:
-            iconInset = IconConstants.TOOLBAR_ICON_INSET;
-            break;
-        case CONTROL_PANEL:
-            iconInset = IconConstants.CONTROL_PANEL_ICON_INSET;
-            break;
-        default:
-            break;
+            case FRAME_TITLE:
+                iconInset = IconConstants.FRAME_TITLE_ICON_INSET;
+                break;
+            case MENU:
+                iconInset = IconConstants.MENU_ICON_INSET;
+                break;
+            case TOOLBAR:
+                iconInset = IconConstants.TOOLBAR_ICON_INSET;
+                break;
+            case CONTROL_PANEL:
+                iconInset = IconConstants.CONTROL_PANEL_ICON_INSET;
+                break;
+            default:
+                break;
         }
-        
+
         return iconInset;
     }
-
 }

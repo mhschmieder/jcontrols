@@ -36,50 +36,48 @@ import com.mhschmieder.jcontrols.table.DataViewTableModel;
 import com.mhschmieder.jcontrols.table.TableVectorizationUtilities;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 
-import javax.swing.JTable;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.util.HashSet;
 
+import javax.swing.JTable;
+import javax.swing.table.TableColumn;
+import javax.swing.table.TableModel;
+
 /**
  * {@code DataViewXComponent} is an abstract base class that serves as a
  * specialization of {@link JxComponent} that wraps a data table in appropriate
- * layout and with expected behavior for primary application content components.
+ * layout and with expected behavior for primary application content
+ * components.
  * <p>
  * This component has a specific style applied, for blending in with the
  * background (as opposed to usual black text on white background) and skipping
  * the horizontal and vertical grid lines. Additionally, there is no header.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public abstract class JxDataViewComponent extends JxComponent {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long          serialVersionUID = 1808435503678141938L;
-
-    /**
-     * The Table that hosts the read-only parameter set representing the data.
-     */
-    protected JTable                   table;
-
+    private static final long serialVersionUID = 1808435503678141938L;
     /**
      * The custom cell renderer for read-only table data.
      */
     private final DataViewCellRenderer dataViewCellRenderer;
+    /**
+     * The Table that hosts the read-only parameter set representing the data.
+     */
+    protected JTable table;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs a {@code DataViewXComponent} that hosts an initially empty
      * data table.
-     *
-     * @version 1.0
      */
     protected JxDataViewComponent() {
         // Always call the superclass constructor first!
@@ -106,8 +104,6 @@ public abstract class JxDataViewComponent extends JxComponent {
      * The method is declared final, as any derived classes should avoid
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
-     *
-     * @version 1.0
      */
     private final void initComponent() {
         // Set the default grid layout scheme, to contain the table and its
@@ -122,24 +118,22 @@ public abstract class JxDataViewComponent extends JxComponent {
      * class, as the derived classes cannot pass their domain-specific data to
      * this parent class until after they have invoked their super-constructor.
      *
-     * @param data
-     *            The initial data for the table
-     * @param columnNames
-     *            The names of the table columns
-     * @param horizontalAlignment
-     *            The horizontal alignment to use for row header cells
-     * @param isFirstRowHeader
-     *            {@code true} if the first row is to be treated as column
-     *            headers; {@code false} if it is just a regular data row
-     *
-     * @version 1.0
+     * @param data                The initial data for the table
+     * @param columnNames         The names of the table columns
+     * @param horizontalAlignment The horizontal alignment to use for row header
+     *                            cells
+     * @param isFirstRowHeader    {@code true} if the first row is to be treated
+     *                            as column headers; {@code false} if it is just
+     *                            a regular data row
      */
     protected final void initTable( final Object[][] data,
                                     final Object[] columnNames,
                                     final int horizontalAlignment,
                                     final boolean isFirstRowHeader ) {
         // Set the custom table model for more control over the display of data.
-        final TableModel tableModel = new DataViewTableModel( data, columnNames, false );
+        final TableModel tableModel = new DataViewTableModel( data,
+                                                              columnNames,
+                                                              false );
 
         // Create the table from the custom table model.
         //
@@ -166,20 +160,16 @@ public abstract class JxDataViewComponent extends JxComponent {
     /**
      * This method vectorizes the table, via direct custom graphics calls.
      *
-     * @param graphicsContext
-     *            The {@link Graphics2D} Graphics Context for vectorizing the
-     *            content of this component
-     * @param offsetX
-     *            The initial offset to apply along the x-axis for positioning
-     *            the table rows in the vectorized output
-     * @param offsetY
-     *            The initial offset to apply along the y-axis for positioning
-     *            the table columns in the vectorized output
-     * @param rowsToExclude
-     *            A {@link HashSet} of the rows to exclude from vectorization;
-     *            not required to be contiguous
-     *
-     * @version 1.0
+     * @param graphicsContext The {@link Graphics2D} Graphics Context for
+     *                        vectorizing the content of this component
+     * @param offsetX         The initial offset to apply along the x-axis for
+     *                        positioning the table rows in the vectorized
+     *                        output
+     * @param offsetY         The initial offset to apply along the y-axis for
+     *                        positioning the table columns in the vectorized
+     *                        output
+     * @param rowsToExclude   A {@link HashSet} of the rows to exclude from
+     *                        vectorization; not required to be contiguous
      */
     public final void vectorize( final Graphics2D graphicsContext,
                                  final int offsetX,
@@ -211,9 +201,7 @@ public abstract class JxDataViewComponent extends JxComponent {
      * method override, before adding support for GUI elements unique to the
      * derived class hierarchy.
      *
-     * @param backColor
-     *            The current background color to apply to this component
-     *
+     * @param backColor The current background color to apply to this component
      * @since 1.0
      */
     @Override
@@ -222,7 +210,8 @@ public abstract class JxDataViewComponent extends JxComponent {
         super.setForegroundFromBackground( backColor );
 
         // Make sure the foreground color is never masked by the background.
-        final Color foreColor = ColorUtilities.getForegroundFromBackground( backColor );
+        final Color foreColor = ColorUtilities.getForegroundFromBackground(
+                backColor );
 
         // We bypass the usual table rendering as data view tables are meant to
         // blend in with their background (they are read-only grids of labels
@@ -230,5 +219,4 @@ public abstract class JxDataViewComponent extends JxComponent {
         table.setBackground( backColor );
         table.setForeground( foreColor );
     }
-
 }

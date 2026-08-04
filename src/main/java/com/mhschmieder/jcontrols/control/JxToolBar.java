@@ -32,25 +32,24 @@ package com.mhschmieder.jcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
 
-import javax.swing.JToolBar;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
+import javax.swing.JToolBar;
+
 public class JxToolBar extends JToolBar {
     /**
-     * 
+     *
      */
-    private static final long   serialVersionUID    = 7757728513927647984L;
-
-    // Keep a cached copy of the global rendering hints.
-    private RenderingHints      _renderingHints     = new RenderingHints( null );
-
+    private static final long serialVersionUID = 7757728513927647984L;
     // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties    _clientProperties;
+    protected ClientProperties _clientProperties;
+    // Keep a cached copy of the global rendering hints.
+    private RenderingHints _renderingHints = new RenderingHints( null );
 
     // Default constructor
-    protected JxToolBar(final ClientProperties clientProperties ) {
+    protected JxToolBar( final ClientProperties clientProperties ) {
         // Always call the superclass constructor first!
         super();
 

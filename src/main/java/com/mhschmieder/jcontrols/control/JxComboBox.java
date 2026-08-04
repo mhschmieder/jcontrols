@@ -30,37 +30,36 @@
  */
 package com.mhschmieder.jcontrols.control;
 
+import java.util.HashSet;
+
 import javax.swing.JComboBox;
 import javax.swing.JSlider;
 import javax.swing.ListCellRenderer;
-import java.util.HashSet;
 
 /**
  * {@code XSlider} is an enhancement of the regular {@link JSlider} to formalize
  * much of the parameterization that would otherwise be needed as boilerplate
  * code anywhere a slider is in use. This way, we avoid copy/paste divergence.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxComboBox extends JComboBox< Object > {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long  serialVersionUID = 5061275016607596355L;
+    private static final long serialVersionUID = 5061275016607596355L;
 
     /**
      * Maintains a list of currently disabled list items, by list index.
      */
-    private HashSet< Integer > disabledItems    = new HashSet<>();
+    private HashSet< Integer > disabledItems = new HashSet<>();
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs an {@code XComboBox} with all list cells initially enabled.
-     *
-     * @version 1.0
      */
     public JxComboBox() {
         // Always call the superclass constructor first!
@@ -85,15 +84,13 @@ public class JxComboBox extends JComboBox< Object > {
      * The method is declared final, as any derived classes should avoid
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
-     *
-     * @version 1.0
      */
     private final void initComboBox() {
         // This gives a compiler warning regarding Generics, but there doesn't
         // seem a way around it, as the BasicComboBoxRenderer superclass
         // discards the Generics used by the ListCellRenderer interface.
-        @SuppressWarnings("unchecked") final ListCellRenderer< Object > newRenderer =
-                                                                                    new DisabledItemsRenderer( this );
+        @SuppressWarnings( "unchecked" ) final ListCellRenderer< Object >
+                newRenderer = new DisabledItemsRenderer( this );
         setRenderer( newRenderer );
     }
 
@@ -102,31 +99,27 @@ public class JxComboBox extends JComboBox< Object > {
     /**
      * Returns {@code true} if the list cell at the provided index is disabled.
      *
-     * @param index
-     *            The index of the list cell whose disablement status is
-     *            requested
+     * @param index The index of the list cell whose disablement status is
+     *              requested
      * @return {@code true} if the list cell at the provided index is disabled
-     *
-     * @version 1.0
      */
     protected boolean isItemDisabledAt( final int index ) {
-        return disabledItems.contains( Integer.valueOf( index ) ) ? true : false;
+        return disabledItems.contains( Integer.valueOf( index ) )
+               ? true
+               : false;
     }
 
     /**
      * Sets the list cell at the provided index to be disabled or enabled based
      * on the passed {@code disabled} parameter.
      *
-     * @param index
-     *            The index of the list cell whose disablement status is to be
-     *            updated
-     * @param disabled
-     *            {@code true} if the list cell at the provided index should be
-     *            disabled
-     *
-     * @version 1.0
+     * @param index    The index of the list cell whose disablement status is to
+     *                 be updated
+     * @param disabled {@code true} if the list cell at the provided index
+     *                 should be disabled
      */
-    protected void setItemDisabledAt( final int index, final boolean disabled ) {
+    protected void setItemDisabledAt( final int index,
+                                      final boolean disabled ) {
         if ( disabled ) {
             disabledItems.add( Integer.valueOf( index ) );
         }
@@ -146,15 +139,12 @@ public class JxComboBox extends JComboBox< Object > {
      * <p>
      * This is basically just a wrapper around {@link JComboBox#addItem}
      *
-     * @param object
-     *            The object to add to the list
-     * @param disabled
-     *            {@code true} if the list cell at the provided index should be
-     *            disabled
-     *
-     * @version 1.0
+     * @param object   The object to add to the list
+     * @param disabled {@code true} if the list cell at the provided index
+     *                 should be disabled
      */
-    public void addItem( final Object object, final boolean disabled ) {
+    public void addItem( final Object object,
+                         final boolean disabled ) {
         super.addItem( object );
 
         if ( disabled ) {
@@ -167,15 +157,12 @@ public class JxComboBox extends JComboBox< Object > {
     /**
      * Selects the item in the list at the provided {@code index}.
      *
-     * @param index
-     *            An integer specifying the list item to select, where 0
-     *            specifies the first item in the list and -1 indicates no
-     *            selection
-     * @exception IllegalArgumentException
-     *                If {@code index} &lt; -1 or {@code index} is greater than
-     *                or equal to size
-     *
-     * @version 1.0
+     * @param index An integer specifying the list item to select, where 0
+     *              specifies the first item in the list and -1 indicates no
+     *              selection
+     * @throws IllegalArgumentException If {@code index} &lt; -1 or
+     *                                  {@code index} is greater than or equal
+     *                                  to size
      */
     @Override
     public void setSelectedIndex( final int index ) {
@@ -190,10 +177,7 @@ public class JxComboBox extends JComboBox< Object > {
      * This method works only if the {@code XComboBox} uses a mutable data
      * model.
      *
-     * @param object
-     *            The object to remove from the item list
-     *
-     * @version 1.0
+     * @param object The object to remove from the item list
      */
     @Override
     public void removeItem( final Object object ) {
@@ -211,10 +195,7 @@ public class JxComboBox extends JComboBox< Object > {
      * This method works only if the {@code XComboBox} uses a mutable data
      * model.
      *
-     * @param index
-     *            An integer specifying the list item to remove
-     *
-     * @version 1.0
+     * @param index An integer specifying the list item to remove
      */
     @Override
     public void removeItemAt( final int index ) {
@@ -225,8 +206,6 @@ public class JxComboBox extends JComboBox< Object > {
 
     /**
      * Removes all of the items from the item list.
-     *
-     * @version 1.0
      */
     @Override
     public void removeAllItems() {
@@ -244,13 +223,10 @@ public class JxComboBox extends JComboBox< Object > {
      * cases where the client doesn't know what value to use. It reasserts the
      * current value, which generally causes a necessary re-layout of the
      * component after it has been fully initialized. This is a common hack.
-     *
-     * @version 1.0
      */
     public void setPreferredSize() {
         if ( isPreferredSizeSet() ) {
             setPreferredSize( getPreferredSize() );
         }
     }
-
 }

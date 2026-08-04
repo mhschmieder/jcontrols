@@ -30,71 +30,70 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Component;
+
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
 
 /**
  * {@code JxSpinnerCellRenderer} is a further specialization of
  * {@link JxCellRenderer} to handle cells that host spinners, which we generally
  * want to fill the entire cell and which replace the current value display.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxSpinnerCellRenderer extends JxCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long serialVersionUID     = 6162479275552501309L;
+    private static final long serialVersionUID = 6162479275552501309L;
 
     /**
      * Spinners aren't likely to be used as row headers but may have a text
      * label in that position so should be left-justified in such a case.
      */
-    private static final int  ROW_HEADER_ALIGNMENT = SwingConstants.LEFT;
+    private static final int ROW_HEADER_ALIGNMENT = SwingConstants.LEFT;
 
     /**
      * The {@link Color} to use for row header cell background.
      */
-    private final Color       rowHeaderBackground;
+    private final Color rowHeaderBackground;
 
     /**
      * The {@link Color} to use for row header cell foreground.
      */
-    private final Color       rowHeaderForeground;
+    private final Color rowHeaderForeground;
 
     /**
      * The {@link Color} to use for regular cell background.
      */
-    private final Color       cellBackground;
+    private final Color cellBackground;
 
     /**
      * The {@link Color} to use for regular cell foreground.
      */
-    private final Color       cellForeground;
+    private final Color cellForeground;
 
     //////////////////////////// Constructors ////////////////////////////////
 
     /**
      * Constructs a Table Cell Renderer that is specialized to host spinners in
-     * place of cell values, using the default background and foreground colors.
+     * place of cell values, using the default background and foreground
+     * colors.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param cellAlignment
-     *            The alignment to use if this cell is not a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     *
-     * @version 1.0
+     * @param setAsRowHeader {@code true} if this cell should be used as a row
+     *                       header
+     * @param cellAlignment  The alignment to use if this cell is not a row
+     *                       header
+     * @param fontSize       The preferred size of the fonts to be used by this
+     *                       table cell renderer
      */
-    public JxSpinnerCellRenderer(final boolean setAsRowHeader,
-                                 final int cellAlignment,
-                                 final float fontSize ) {
+    public JxSpinnerCellRenderer( final boolean setAsRowHeader,
+                                  final int cellAlignment,
+                                  final float fontSize ) {
         this( setAsRowHeader,
               cellAlignment,
               fontSize,
@@ -108,31 +107,28 @@ public class JxSpinnerCellRenderer extends JxCellRenderer {
      * Constructs a Table Cell Renderer that is specialized to host spinners in
      * place of cell values, using custom background and foreground colors.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param cellAlignment
-     *            The alignment to use if this cell is not a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     * @param rowHeaderBackgroundColor
-     *            The {@link Color} to use for row header cell background
-     * @param rowHeaderForegroundColor
-     *            The {@link Color} to use for row header cell foreground
-     * @param cellBackgroundColor
-     *            The {@link Color} to use for regular cell background
-     * @param cellForegroundColor
-     *            The {@link Color} to use for regular cell foreground
-     *
-     * @version 1.0
+     * @param setAsRowHeader           {@code true} if this cell should be used
+     *                                 as a row header
+     * @param cellAlignment            The alignment to use if this cell is not
+     *                                 a row header
+     * @param fontSize                 The preferred size of the fonts to be
+     *                                 used by this table cell renderer
+     * @param rowHeaderBackgroundColor The {@link Color} to use for row header
+     *                                 cell background
+     * @param rowHeaderForegroundColor The {@link Color} to use for row header
+     *                                 cell foreground
+     * @param cellBackgroundColor      The {@link Color} to use for regular cell
+     *                                 background
+     * @param cellForegroundColor      The {@link Color} to use for regular cell
+     *                                 foreground
      */
-    public JxSpinnerCellRenderer(final boolean setAsRowHeader,
-                                 final int cellAlignment,
-                                 final float fontSize,
-                                 final Color rowHeaderBackgroundColor,
-                                 final Color rowHeaderForegroundColor,
-                                 final Color cellBackgroundColor,
-                                 final Color cellForegroundColor ) {
+    public JxSpinnerCellRenderer( final boolean setAsRowHeader,
+                                  final int cellAlignment,
+                                  final float fontSize,
+                                  final Color rowHeaderBackgroundColor,
+                                  final Color rowHeaderForegroundColor,
+                                  final Color cellBackgroundColor,
+                                  final Color cellForegroundColor ) {
         // Always call the superclass constructor first!
         super( setAsRowHeader, ROW_HEADER_ALIGNMENT, cellAlignment, fontSize );
 
@@ -155,22 +151,15 @@ public class JxSpinnerCellRenderer extends JxCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellRendererComponent( final JTable table,
@@ -180,8 +169,10 @@ public class JxSpinnerCellRenderer extends JxCellRenderer {
                                                     final int row,
                                                     final int column ) {
         final Object newValue = ( value instanceof Number )
-            ? ( Number ) value
-            : ( value instanceof String ) ? ( String ) value : new Integer( 1 );
+                                ? ( Number ) value
+                                : ( value instanceof String )
+                                  ? ( String ) value
+                                  : new Integer( 1 );
 
         final Component component = super.getTableCellRendererComponent( table,
                                                                          newValue,
@@ -190,21 +181,24 @@ public class JxSpinnerCellRenderer extends JxCellRenderer {
                                                                          row,
                                                                          column );
 
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
         // Set the background and foreground colors based on whether the cell is
         // in the header column location and is to be treated as a row header.
         final Color background = applyRowHeaderStyle
-            ? rowHeaderBackground
-            : isSelected ? table.getSelectionBackground() : cellBackground;
+                                 ? rowHeaderBackground
+                                 : isSelected
+                                   ? table.getSelectionBackground()
+                                   : cellBackground;
         final Color foreground = applyRowHeaderStyle
-            ? rowHeaderForeground
-            : isSelected ? table.getSelectionForeground() : cellForeground;
+                                 ? rowHeaderForeground
+                                 : isSelected
+                                   ? table.getSelectionForeground()
+                                   : cellForeground;
         component.setBackground( background );
         component.setForeground( foreground );
 
         return component;
     }
-
 }

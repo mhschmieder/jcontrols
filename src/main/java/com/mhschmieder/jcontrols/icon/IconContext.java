@@ -34,9 +34,8 @@ package com.mhschmieder.jcontrols.icon;
  * {@code IconContext} is an enumeration of different contexts where icons are
  * used in Swing/AWT. This can help in determining proper sizing, insets, etc.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public enum IconContext {
     /**
@@ -56,5 +55,4 @@ public enum IconContext {
      * most cases to the tool bar context.
      */
     CONTROL_PANEL;
-
 }

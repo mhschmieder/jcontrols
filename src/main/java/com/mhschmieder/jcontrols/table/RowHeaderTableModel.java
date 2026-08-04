@@ -45,35 +45,31 @@ import javax.swing.table.AbstractTableModel;
  * of the usual column headers that are used for property tables and multi-row
  * data tables and property tables. This can be thought of as a headless table.
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class RowHeaderTableModel extends AbstractTableModel {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
-    private static final long  serialVersionUID = 2902218461650797475L;
-
-    /**
-     * Flag for whether the Row Header (first column) is editable or not.
-     */
-    private final boolean      rowHeaderEditable;
-
-    /**
-     * The names of the table columns.
-     */
-    private final String[]     columnNames;
-
-    /**
-     * List of class types by Table Column.
-     */
-    private final Class< ? >[] types;
-
+    private static final long serialVersionUID = 2902218461650797475L;
     /**
      * The data for the Table Model; expected to be just one row.
      */
     protected final Object[][] data;
+    /**
+     * Flag for whether the Row Header (first column) is editable or not.
+     */
+    private final boolean rowHeaderEditable;
+    /**
+     * The names of the table columns.
+     */
+    private final String[] columnNames;
+    /**
+     * List of class types by Table Column.
+     */
+    private final Class< ? >[] types;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -82,22 +78,23 @@ public class RowHeaderTableModel extends AbstractTableModel {
      * first column as a Row Header, which is a feature that is missing from
      * Swing's table implementation.
      *
-     * @param rowName
-     *            The label (name) to use for the Row Header (first) column
-     * @param rowHeaderIsEditable
-     *            {@code true} if the Row Header (first column) is editable
-     * @param numberOfDataColumns
-     *            The number of columns for this model
-     * @param dataType
-     *            The data type for all of the columns in this model
-     *
-     * @version 1.0
+     * @param rowName             The label (name) to use for the Row Header
+     *                            (first) column
+     * @param rowHeaderIsEditable {@code true} if the Row Header (first column)
+     *                            is editable
+     * @param numberOfDataColumns The number of columns for this model
+     * @param dataType            The data type for all of the columns in this
+     *                            model
      */
     public RowHeaderTableModel( final String rowName,
                                 final boolean rowHeaderIsEditable,
                                 final int numberOfDataColumns,
                                 final Class< ? > dataType ) {
-        this( rowName, rowHeaderIsEditable, numberOfDataColumns, dataType, null );
+        this( rowName,
+              rowHeaderIsEditable,
+              numberOfDataColumns,
+              dataType,
+              null );
     }
 
     /**
@@ -105,26 +102,28 @@ public class RowHeaderTableModel extends AbstractTableModel {
      * first column as a Row Header, which is a feature that is missing from
      * Swing's table implementation.
      *
-     * @param rowName
-     *            The label (name) to use for the Row Header (first) column
-     * @param rowHeaderIsEditable
-     *            {@code true} if the Row Header (first column) is editable
-     * @param numberOfDataColumns
-     *            The number of columns for this model
-     * @param dataType
-     *            The data type for all of the columns in this model
-     * @param dataValues
-     *            The initial data, or {@code null} if all should be defaulted
-     *
-     * @version 1.0
+     * @param rowName             The label (name) to use for the Row Header
+     *                            (first) column
+     * @param rowHeaderIsEditable {@code true} if the Row Header (first column)
+     *                            is editable
+     * @param numberOfDataColumns The number of columns for this model
+     * @param dataType            The data type for all of the columns in this
+     *                            model
+     * @param dataValues          The initial data, or {@code null} if all
+     *                            should be defaulted
      */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     public RowHeaderTableModel( final String rowName,
                                 final boolean rowHeaderIsEditable,
                                 final int numberOfDataColumns,
                                 final Class< ? > dataType,
                                 final Object[] dataValues ) {
-        this( rowName, rowHeaderIsEditable, numberOfDataColumns, dataType, dataValues, "" );
+        this( rowName,
+              rowHeaderIsEditable,
+              numberOfDataColumns,
+              dataType,
+              dataValues,
+              "" );
     }
 
     /**
@@ -132,48 +131,19 @@ public class RowHeaderTableModel extends AbstractTableModel {
      * first column as a Row Header, which is a feature that is missing from
      * Swing's table implementation.
      *
-     * @param rowName
-     *            The label (name) to use for the Row Header (first) column
-     * @param rowHeaderIsEditable
-     *            {@code true} if the Row Header (first column) is editable
-     * @param numberOfDataColumns
-     *            The number of columns for this model
-     * @param dataType
-     *            The data type for all of the columns in this model
-     * @param defaultDataValue
-     *            The default data value to use when there is no initial data
-     *
-     * @version 1.0
+     * @param rowName             The label (name) to use for the Row Header
+     *                            (first) column
+     * @param rowHeaderIsEditable {@code true} if the Row Header (first column)
+     *                            is editable
+     * @param numberOfDataColumns The number of columns for this model
+     * @param dataType            The data type for all of the columns in this
+     *                            model
+     * @param dataValues          The initial data, or {@code null} if all
+     *                            should be defaulted
+     * @param defaultDataValue    The default data value to use when there is no
+     *                            initial data
      */
-    public RowHeaderTableModel( final String rowName,
-                                final boolean rowHeaderIsEditable,
-                                final int numberOfDataColumns,
-                                final Class< ? > dataType,
-                                final Object defaultDataValue ) {
-        this( rowName, rowHeaderIsEditable, numberOfDataColumns, dataType, null, defaultDataValue );
-    }
-
-    /**
-     * Constructs a {@code RowHeaderTableModel} that is specialized to use the
-     * first column as a Row Header, which is a feature that is missing from
-     * Swing's table implementation.
-     *
-     * @param rowName
-     *            The label (name) to use for the Row Header (first) column
-     * @param rowHeaderIsEditable
-     *            {@code true} if the Row Header (first column) is editable
-     * @param numberOfDataColumns
-     *            The number of columns for this model
-     * @param dataType
-     *            The data type for all of the columns in this model
-     * @param dataValues
-     *            The initial data, or {@code null} if all should be defaulted
-     * @param defaultDataValue
-     *            The default data value to use when there is no initial data
-     *
-     * @version 1.0
-     */
-    @SuppressWarnings("nls")
+    @SuppressWarnings( "nls" )
     public RowHeaderTableModel( final String rowName,
                                 final boolean rowHeaderIsEditable,
                                 final int numberOfDataColumns,
@@ -201,8 +171,38 @@ public class RowHeaderTableModel extends AbstractTableModel {
             // Initial empty column headers to work around some Java weirdness.
             columnNames[ i ] = "";
             types[ i ] = dataType;
-            data[ 0 ][ i ] = ( dataValues != null ) ? dataValues[ i - 1 ] : defaultDataValue;
+            data[ 0 ][ i ] = ( dataValues != null )
+                             ? dataValues[ i - 1 ]
+                             : defaultDataValue;
         }
+    }
+
+    /**
+     * Constructs a {@code RowHeaderTableModel} that is specialized to use the
+     * first column as a Row Header, which is a feature that is missing from
+     * Swing's table implementation.
+     *
+     * @param rowName             The label (name) to use for the Row Header
+     *                            (first) column
+     * @param rowHeaderIsEditable {@code true} if the Row Header (first column)
+     *                            is editable
+     * @param numberOfDataColumns The number of columns for this model
+     * @param dataType            The data type for all of the columns in this
+     *                            model
+     * @param defaultDataValue    The default data value to use when there is no
+     *                            initial data
+     */
+    public RowHeaderTableModel( final String rowName,
+                                final boolean rowHeaderIsEditable,
+                                final int numberOfDataColumns,
+                                final Class< ? > dataType,
+                                final Object defaultDataValue ) {
+        this( rowName,
+              rowHeaderIsEditable,
+              numberOfDataColumns,
+              dataType,
+              null,
+              defaultDataValue );
     }
 
     ////////////////// AbstractTableModel method overrides ///////////////////
@@ -210,11 +210,8 @@ public class RowHeaderTableModel extends AbstractTableModel {
     /**
      * Returns the name of the specified Table Column
      *
-     * @param column
-     *            The index of the Table Column whose name is needed
+     * @param column The index of the Table Column whose name is needed
      * @return The name of the specified Table Column
-     *
-     * @version 1.0
      */
     @Override
     public String getColumnName( final int column ) {
@@ -224,11 +221,8 @@ public class RowHeaderTableModel extends AbstractTableModel {
     /**
      * Returns the class type for the specified Table Column
      *
-     * @param column
-     *            The index of the Table Column whose class type is needed
+     * @param column The index of the Table Column whose class type is needed
      * @return The class type for the specified Table Column
-     *
-     * @version 1.0
      */
     @Override
     public Class< ? > getColumnClass( final int column ) {
@@ -239,18 +233,17 @@ public class RowHeaderTableModel extends AbstractTableModel {
      * Returns {@code true} if the specified cell is editable; {@code false}
      * otherwise.
      *
-     * @param row
-     *            The row index for the cell whose editable status is needed
-     * @param column
-     *            The column index for the cell whose editable status is needed
+     * @param row    The row index for the cell whose editable status is needed
+     * @param column The column index for the cell whose editable status is
+     *               needed
      * @return {@code true} if the specified cell is editable; {@code false}
      *         otherwise
-     *
-     * @version 1.0
      */
     @Override
-    public boolean isCellEditable( final int row, final int column ) {
-        return ( column != TableConstants.COLUMN_ROW_HEADER ) || rowHeaderEditable;
+    public boolean isCellEditable( final int row,
+                                   final int column ) {
+        return ( column != TableConstants.COLUMN_ROW_HEADER )
+               || rowHeaderEditable;
     }
 
     ////////////////////// TableModel method overrides ///////////////////////
@@ -262,8 +255,6 @@ public class RowHeaderTableModel extends AbstractTableModel {
      *
      * @return The number of rows in the Table Model
      * @see #getColumnCount
-     *
-     * @version 1.0
      */
     @Override
     public int getRowCount() {
@@ -277,8 +268,6 @@ public class RowHeaderTableModel extends AbstractTableModel {
      *
      * @return The number of columns in the Table Model
      * @see #getRowCount
-     *
-     * @version 1.0
      */
     @Override
     public int getColumnCount() {
@@ -289,15 +278,13 @@ public class RowHeaderTableModel extends AbstractTableModel {
      * Returns the value for the cell at {@code columnIndex} and
      * {@code rowIndex}.
      *
-     * @param rowIndex
-     *            The row whose value is to be queried
-     * @param columnIndex
-     *            The column whose value is to be queried
+     * @param rowIndex    The row whose value is to be queried
+     * @param columnIndex The column whose value is to be queried
      * @return The value Object at the specified cell
      */
     @Override
-    public Object getValueAt( final int rowIndex, final int columnIndex ) {
+    public Object getValueAt( final int rowIndex,
+                              final int columnIndex ) {
         return data[ rowIndex ][ columnIndex ];
     }
-
 }

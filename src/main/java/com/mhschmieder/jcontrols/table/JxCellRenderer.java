@@ -32,10 +32,11 @@ package com.mhschmieder.jcontrols.table;
 
 import org.apache.commons.math3.util.FastMath;
 
-import javax.swing.JTable;
-import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.Component;
 import java.awt.Font;
+
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
 
 /**
  * {@code JxCellRenderer} is a custom base class that extends
@@ -45,35 +46,31 @@ import java.awt.Font;
  * This class will usually not be used directly, as it is designed to be
  * sub-classed for type-specific behavior (such as for text, numbers, etc.).
  *
- * @version 1.0
- *
  * @author Mark Schmieder
+ * @version 1.0
  */
 public class JxCellRenderer extends DefaultTableCellRenderer {
     /**
-     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     * Unique Serial Version ID for this class, to avoid class loader
+     * conflicts.
      */
     private static final long serialVersionUID = 2502047223102184045L;
-
-    /**
-     * Flag for whether this cell (if {@code true}) is a row header or not.
-     */
-    protected boolean         cellIsRowHeader;
-
     /**
      * The horizontal alignment to use for row header cells.
      */
-    private final int         rowHeaderAlignment;
-
+    private final int rowHeaderAlignment;
     /**
      * The horizontal alignment to use for regular cells.
      */
-    private final int         horizontalAlignment;
-
+    private final int horizontalAlignment;
     /**
      * The preferred font size to use for table cell rendering, if available.
      */
-    private final float       preferredFontSize;
+    private final float preferredFontSize;
+    /**
+     * Flag for whether this cell (if {@code true}) is a row header or not.
+     */
+    protected boolean cellIsRowHeader;
 
     //////////////////////////// Constructors ////////////////////////////////
 
@@ -81,22 +78,19 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
      * Constructs a Table Cell Renderer that is generalized for use in regular
      * cells but can be sub-classed for specific type-based rendering.
      *
-     * @param setAsRowHeader
-     *            {@code true} if this cell should be used as a row header
-     * @param rowHeaderCellAlignment
-     *            The alignment to use if this cell is a row header
-     * @param cellAlignment
-     *            The alignment to use if this cell is not a row header
-     * @param fontSize
-     *            The preferred size of the fonts to be used by this table cell
-     *            renderer
-     *
-     * @version 1.0
+     * @param setAsRowHeader         {@code true} if this cell should be used as
+     *                               a row header
+     * @param rowHeaderCellAlignment The alignment to use if this cell is a row
+     *                               header
+     * @param cellAlignment          The alignment to use if this cell is not a
+     *                               row header
+     * @param fontSize               The preferred size of the fonts to be used
+     *                               by this table cell renderer
      */
-    public JxCellRenderer(final boolean setAsRowHeader,
-                          final int rowHeaderCellAlignment,
-                          final int cellAlignment,
-                          final float fontSize ) {
+    public JxCellRenderer( final boolean setAsRowHeader,
+                           final int rowHeaderCellAlignment,
+                           final int cellAlignment,
+                           final float fontSize ) {
         // Always call the superclass constructor first!
         super();
 
@@ -119,22 +113,15 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
      * check the return value from
      * {@link javax.swing.JComponent#isPaintingForPrint()}.
      *
-     * @param table
-     *            The {@link JTable} that uses this header cell renderer
-     * @param value
-     *            The value to assign to the cell at {@code [row, column]}
-     * @param isSelected
-     *            {@code true} if cell is selected
-     * @param hasFocus
-     *            {@code true} if cell has focus
-     * @param row
-     *            The row index of the cell to render
-     * @param column
-     *            The column index of the cell to render
+     * @param table      The {@link JTable} that uses this header cell renderer
+     * @param value      The value to assign to the cell at
+     *                   {@code [row, column]}
+     * @param isSelected {@code true} if cell is selected
+     * @param hasFocus   {@code true} if cell has focus
+     * @param row        The row index of the cell to render
+     * @param column     The column index of the cell to render
      * @return The default table cell renderer for the specified cell
      * @see javax.swing.JComponent#isPaintingForPrint()
-     *
-     * @version 1.0
      */
     @Override
     public Component getTableCellRendererComponent( final JTable table,
@@ -143,12 +130,12 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
                                                     final boolean hasFocus,
                                                     final int row,
                                                     final int column ) {
-        final boolean applyRowHeaderStyle = cellIsRowHeader
-                && ( column == TableConstants.COLUMN_ROW_HEADER );
+        final boolean applyRowHeaderStyle = cellIsRowHeader && ( column
+                                                                 == TableConstants.COLUMN_ROW_HEADER );
 
         final int horizontalAlignmentAdjusted = applyRowHeaderStyle
-            ? rowHeaderAlignment
-            : horizontalAlignment;
+                                                ? rowHeaderAlignment
+                                                : horizontalAlignment;
         setHorizontalAlignment( horizontalAlignmentAdjusted );
         setHorizontalTextPosition( horizontalAlignmentAdjusted );
 
@@ -172,8 +159,10 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
         final float boldFontSize = FastMath.max( 11.0f, preferredFontSize );
         final float plainFontSize = FastMath.min( 12.0f, preferredFontSize );
         final Font tableCellFont = applyRowHeaderStyle
-            ? defaultFont.deriveFont( Font.BOLD | Font.ITALIC, boldFontSize )
-            : defaultFont.deriveFont( Font.PLAIN, plainFontSize );
+                                   ? defaultFont.deriveFont(
+                Font.BOLD | Font.ITALIC, boldFontSize )
+                                   : defaultFont.deriveFont( Font.PLAIN,
+                                                             plainFontSize );
         component.setFont( tableCellFont );
 
         // This is temporary code for debugging purposes, to see what fonts are
@@ -182,5 +171,4 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
 
         return component;
     }
-
 }
