@@ -43,6 +43,7 @@ import javax.swing.JTable;
  * @version 1.0
  */
 public class JxCheckBoxCellEditor extends JxCellEditor {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

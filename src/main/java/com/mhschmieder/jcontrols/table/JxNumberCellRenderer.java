@@ -48,6 +48,7 @@ import javax.swing.SwingConstants;
  * @version 1.0
  */
 public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
+
     /**
      * Numbers are generally right-justified so that the magnitude is obvious.
      */

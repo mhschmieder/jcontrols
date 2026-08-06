@@ -69,6 +69,7 @@ import javax.swing.text.JTextComponent;
  * @version 1.0
  */
 public class JxTable extends JTable implements ForegroundManager {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

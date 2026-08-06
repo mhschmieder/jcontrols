@@ -64,6 +64,7 @@ import javax.swing.border.SoftBevelBorder;
  * @version 1.0
  */
 public class JxButton extends JButton {
+
     /**
      *
      */

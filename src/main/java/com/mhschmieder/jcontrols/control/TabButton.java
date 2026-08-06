@@ -49,6 +49,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.plaf.basic.BasicButtonUI;
 
 public class TabButton extends JButton implements ActionListener {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

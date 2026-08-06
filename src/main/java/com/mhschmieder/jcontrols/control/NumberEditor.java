@@ -51,6 +51,7 @@ import javax.swing.JTextField;
  * @version 1.0
  */
 public class NumberEditor extends JTextField {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

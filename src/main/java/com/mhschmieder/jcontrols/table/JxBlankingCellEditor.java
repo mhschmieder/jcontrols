@@ -48,6 +48,7 @@ import javax.swing.JTable;
  * @version 1.0
  */
 public class JxBlankingCellEditor extends JxTextFieldCellEditor {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

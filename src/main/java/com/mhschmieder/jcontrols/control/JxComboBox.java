@@ -45,6 +45,7 @@ import javax.swing.ListCellRenderer;
  * @version 1.0
  */
 public class JxComboBox extends JComboBox< Object > {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

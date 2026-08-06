@@ -53,6 +53,7 @@ import javax.swing.border.Border;
  * @version 1.0
  */
 public class JxSlider extends JSlider implements ForegroundManager {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

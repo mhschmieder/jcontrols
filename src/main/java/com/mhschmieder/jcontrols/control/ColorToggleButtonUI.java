@@ -44,6 +44,7 @@ import javax.swing.plaf.basic.BasicToggleButtonUI;
  * look-and-feel based approaches to setting colors in custom toggle buttons.
  */
 public class ColorToggleButtonUI extends BasicToggleButtonUI {
+
     public static final int HSSIZE = 4;
     public static final int VSSIZE = 4;
 

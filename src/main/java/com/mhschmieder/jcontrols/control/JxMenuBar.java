@@ -39,6 +39,7 @@ import java.awt.RenderingHints;
 import javax.swing.JMenuBar;
 
 public class JxMenuBar extends JMenuBar {
+
     /**
      *
      */

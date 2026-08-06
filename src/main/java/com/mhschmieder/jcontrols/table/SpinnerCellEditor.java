@@ -58,6 +58,7 @@ import javax.swing.table.TableCellEditor;
  */
 public class SpinnerCellEditor extends AbstractCellEditor
         implements TableCellEditor {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

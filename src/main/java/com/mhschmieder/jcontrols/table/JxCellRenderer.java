@@ -50,6 +50,7 @@ import javax.swing.table.DefaultTableCellRenderer;
  * @version 1.0
  */
 public class JxCellRenderer extends DefaultTableCellRenderer {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

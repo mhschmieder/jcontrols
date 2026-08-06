@@ -46,6 +46,7 @@ import javax.swing.border.LineBorder;
  * @version 1.0
  */
 public class JxTextFieldCellEditor extends JxCellEditor {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

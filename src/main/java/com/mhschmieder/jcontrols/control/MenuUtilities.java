@@ -43,6 +43,7 @@ import javax.swing.KeyStroke;
 // TODO: See how much of this got replicated in fxguitoolkit, merge the
 //  best code into this utility, then delete the redundant copies.
 public class MenuUtilities {
+
     // The MRU cache size is currently limited to in-line menu items using
     // numeric mnemonics from 1-9.
     public static final int MRU_CACHE_SIZE = 9;

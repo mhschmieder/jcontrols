@@ -65,6 +65,7 @@ import javax.swing.border.SoftBevelBorder;
  * @version 1.0
  */
 public class JxToggleButton extends JToggleButton {
+
     protected static final int WIDTH_FACTOR_DEFAULT = 2;
     protected static final int HEIGHT_FACTOR_DEFAULT = 1;
     /**

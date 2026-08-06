@@ -49,6 +49,7 @@ import javax.swing.table.AbstractTableModel;
  * @version 1.0
  */
 public class RowHeaderTableModel extends AbstractTableModel {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

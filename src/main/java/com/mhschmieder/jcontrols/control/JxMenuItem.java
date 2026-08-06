@@ -40,6 +40,7 @@ import javax.swing.Icon;
 import javax.swing.JMenuItem;
 
 public class JxMenuItem extends JMenuItem {
+
     /**
      *
      */

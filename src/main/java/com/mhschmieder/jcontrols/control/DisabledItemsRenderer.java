@@ -48,6 +48,7 @@ import javax.swing.plaf.nimbus.NimbusLookAndFeel;
  * @version 1.0
  */
 public class DisabledItemsRenderer extends BasicComboBoxRenderer {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

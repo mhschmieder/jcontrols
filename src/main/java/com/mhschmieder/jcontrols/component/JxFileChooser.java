@@ -56,6 +56,7 @@ import javax.swing.filechooser.FileSystemView;
  * @version 1.0
  */
 public class JxFileChooser extends JFileChooser implements ForegroundManager {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

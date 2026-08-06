@@ -46,6 +46,7 @@ import javax.swing.table.DefaultTableModel;
  * @version 1.0
  */
 public class ColumnHeaderTableModel extends DefaultTableModel {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

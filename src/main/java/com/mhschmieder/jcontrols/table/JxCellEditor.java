@@ -45,6 +45,7 @@ import javax.swing.JTextField;
  * @version 1.0
  */
 public abstract class JxCellEditor extends DefaultCellEditor {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

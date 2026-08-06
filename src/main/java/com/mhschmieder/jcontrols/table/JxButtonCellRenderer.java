@@ -45,6 +45,7 @@ import javax.swing.SwingConstants;
  * @version 1.0
  */
 public class JxButtonCellRenderer extends JxCellRenderer {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

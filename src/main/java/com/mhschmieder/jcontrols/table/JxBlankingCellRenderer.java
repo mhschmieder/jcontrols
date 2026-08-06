@@ -50,6 +50,7 @@ import javax.swing.SwingConstants;
  * @version 1.0
  */
 public class JxBlankingCellRenderer extends JxTextFieldCellRenderer {
+
     /**
      * The "no content" blanking symbol is always centered for clarity.
      */

@@ -61,6 +61,7 @@ import javax.swing.border.TitledBorder;
  */
 public class JxComponent extends JComponent
         implements RenderingHintSource, ForegroundManager {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

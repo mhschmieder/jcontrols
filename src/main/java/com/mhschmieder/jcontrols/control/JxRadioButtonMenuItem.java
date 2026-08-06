@@ -40,6 +40,7 @@ import javax.swing.Icon;
 import javax.swing.JRadioButtonMenuItem;
 
 public class JxRadioButtonMenuItem extends JRadioButtonMenuItem {
+
     /**
      *
      */

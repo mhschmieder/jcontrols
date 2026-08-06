@@ -59,6 +59,7 @@ import javax.swing.table.TableModel;
  * @version 1.0
  */
 public abstract class JxDataViewComponent extends JxComponent {
+
     /**
      * Unique Serial Version ID for this class, to avoid class loader
      * conflicts.

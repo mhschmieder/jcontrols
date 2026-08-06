@@ -49,6 +49,7 @@ import javax.swing.table.DefaultTableCellRenderer;
  * @version 1.0
  */
 public class DataViewCellRenderer extends DefaultTableCellRenderer {
+
     /**
      *
      */

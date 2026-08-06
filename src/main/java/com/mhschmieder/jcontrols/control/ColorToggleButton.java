@@ -38,6 +38,7 @@ import java.awt.Font;
 import javax.swing.BorderFactory;
 
 public class ColorToggleButton extends JxToggleButton {
+
     /**
      *
      */

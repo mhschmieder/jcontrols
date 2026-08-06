@@ -39,6 +39,7 @@ import java.awt.RenderingHints;
 import javax.swing.JToolBar;
 
 public class JxToolBar extends JToolBar {
+
     /**
      *
      */

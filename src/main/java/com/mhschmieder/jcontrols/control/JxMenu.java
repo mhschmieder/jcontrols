@@ -39,6 +39,7 @@ import java.util.ResourceBundle;
 import javax.swing.JMenu;
 
 public class JxMenu extends JMenu {
+
     /**
      *
      */
