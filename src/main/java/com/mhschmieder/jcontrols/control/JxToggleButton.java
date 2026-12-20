@@ -38,6 +38,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FontMetrics;
 import java.awt.Insets;
+import java.io.Serial;
 import java.util.ResourceBundle;
 
 import javax.swing.Icon;
@@ -66,31 +67,37 @@ import javax.swing.border.SoftBevelBorder;
  */
 public class JxToggleButton extends JToggleButton {
 
-    protected static final int WIDTH_FACTOR_DEFAULT = 2;
-    protected static final int HEIGHT_FACTOR_DEFAULT = 1;
     /**
      *
      */
-    private static final long serialVersionUID = 3870029518274867867L;
+    @Serial
+    private static final long serialVersionUID = 3_870_029_518_274_867_867L;
+
+    protected static final int WIDTH_FACTOR_DEFAULT = 2;
+    protected static final int HEIGHT_FACTOR_DEFAULT = 1;
+
     private static final int HSSIZE = 12;
     private static final int VSSIZE = 2;
     private static final int ICON_SIZE_MINIMUM = 24;
     private static final int ICON_SIZE_MAXIMUM = 32;
-    private final int _widthFactor;
-    private final int _heightFactor;
+
+    private final int widthFactor;
+    private final int heightFactor;
+
     // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
-    private String _selectedText;
-    private String _deselectedText;
-    private Color _selectedBackgroundColor;
-    private Color _deselectedBackgroundColor;
+    protected ClientProperties clientProperties;
+
+    private String selectedText;
+    private String deselectedText;
+    private Color selectedBackgroundColor;
+    private Color deselectedBackgroundColor;
 
     // This is the constructor for cases where the text isn't state dependent.
-    public JxToggleButton( final ClientProperties clientProperties,
+    public JxToggleButton( final ClientProperties pClientProperties,
                            final String text,
                            final String toolTipText,
                            final String iconFilename ) {
-        this( clientProperties,
+        this( pClientProperties,
               text,
               text,
               toolTipText,
@@ -102,25 +109,25 @@ public class JxToggleButton extends JToggleButton {
     }
 
     // This is the constructor for cases where the text is state dependent.
-    public JxToggleButton( final ClientProperties clientProperties,
-                           final String selectedText,
-                           final String deselectedText,
+    public JxToggleButton( final ClientProperties pClientProperties,
+                           final String pSelectedText,
+                           final String pDeselectedText,
                            final String toolTipText,
                            final String iconFilename,
-                           final int widthFactor,
-                           final int heightFactor,
+                           final int pWidthFactor,
+                           final int pHeightFactor,
                            final boolean sizeToFit,
                            final boolean selected ) {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
-        _selectedText = selectedText;
-        _deselectedText = deselectedText;
+        selectedText = pSelectedText;
+        deselectedText = pDeselectedText;
 
-        _widthFactor = widthFactor;
-        _heightFactor = heightFactor;
+        widthFactor = pWidthFactor;
+        heightFactor = pHeightFactor;
 
         try {
             initToggleButton( toolTipText, iconFilename, sizeToFit, selected );
@@ -130,10 +137,10 @@ public class JxToggleButton extends JToggleButton {
         }
     }
 
-    private final void initToggleButton( final String toolTipText,
-                                         final String iconFilename,
-                                         final boolean sizeToFit,
-                                         final boolean selected ) {
+    private void initToggleButton( final String toolTipText,
+                                   final String iconFilename,
+                                   final boolean sizeToFit,
+                                   final boolean selected ) {
         // Set the button icon from the JAR-resident resource, if applicable,
         // but set the button text if no icon is loaded.
         if ( ButtonUtilities.setButtonIcons( this, iconFilename ) ) {
@@ -159,17 +166,17 @@ public class JxToggleButton extends JToggleButton {
                 // Attempt to resize this button to fit the longest text, to
                 // accommodate selected vs. deselected state.
                 // NOTE: It may be necessary to instead override the various
-                // getSize() functions to return the desired size.
+                //  getSize() methods to return the desired size.
                 final FontMetrics fontMetrics = getFontMetrics( getFont() );
-                final int slen = ( _selectedText.length()
-                                   > _deselectedText.length() )
-                                 ? fontMetrics.stringWidth( _selectedText )
-                                 : fontMetrics.stringWidth( _deselectedText );
+                final int slen = ( selectedText.length()
+                                   > deselectedText.length() )
+                                 ? fontMetrics.stringWidth( selectedText )
+                                 : fontMetrics.stringWidth( deselectedText );
                 final int sht = fontMetrics.getHeight();
                 final Insets margin = getMargin();
                 final Dimension psize = new Dimension(
-                        margin.left + ( slen * _widthFactor ) + margin.right,
-                        margin.bottom + ( sht * _heightFactor ) + margin.top );
+                        margin.left + ( slen * widthFactor ) + margin.right,
+                        margin.bottom + ( sht * heightFactor ) + margin.top );
                 setSize( psize );
                 setPreferredSize( psize );
                 setMinimumSize( psize );
@@ -187,14 +194,14 @@ public class JxToggleButton extends JToggleButton {
         // cluttered appearance, and try to force border and rollover painting.
         setRolloverEnabled( true );
         setMargin( new Insets( VSSIZE, HSSIZE, VSSIZE, HSSIZE ) );
-        setAlignmentX( Component.CENTER_ALIGNMENT );
-        setAlignmentY( Component.CENTER_ALIGNMENT );
+        setAlignmentX( CENTER_ALIGNMENT );
+        setAlignmentY( CENTER_ALIGNMENT );
 
         // Set the initial state of this toggle button.
         setSelected( selected );
     }
 
-    public JxToggleButton( final ClientProperties clientProperties,
+    public JxToggleButton( final ClientProperties pClientProperties,
                            final String bundleName,
                            final String groupName,
                            final String itemName,
@@ -203,12 +210,12 @@ public class JxToggleButton extends JToggleButton {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
-        _widthFactor = 1;
-        _heightFactor = 1;
+        widthFactor = 1;
+        heightFactor = 1;
 
         try {
             initToggleButton( bundleName,
@@ -223,15 +230,15 @@ public class JxToggleButton extends JToggleButton {
         }
     }
 
-    private final void initToggleButton( final String bundleName,
-                                         final String groupName,
-                                         final String itemName,
-                                         final Icon icon,
-                                         final boolean sizeToFit,
-                                         final boolean toggleStateLabelsDiffer ) {
+    private void initToggleButton( final String bundleName,
+                                   final String groupName,
+                                   final String itemName,
+                                   final Icon icon,
+                                   final boolean sizeToFit,
+                                   final boolean toggleStateLabelsDiffer ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // Set the button icon to a custom class-based implementation, if
@@ -258,21 +265,21 @@ public class JxToggleButton extends JToggleButton {
             // Set the selection-based text for this button, whether an image is
             // used or it only has standard button text.
             if ( toggleStateLabelsDiffer ) {
-                _selectedText
+                selectedText
                         = ButtonUtilities.getButtonSelectedText( groupName,
                                                                  itemName,
                                                                  resourceBundle );
-                _deselectedText = ButtonUtilities.getButtonDeselectedText(
+                deselectedText = ButtonUtilities.getButtonDeselectedText(
                         groupName,
                         itemName,
                         resourceBundle );
             }
             else {
-                _selectedText
+                selectedText
                         = ButtonUtilities.getButtonSelectedText( groupName,
                                                                  itemName,
                                                                  resourceBundle );
-                _deselectedText = ButtonUtilities.getButtonDeselectedText(
+                deselectedText = ButtonUtilities.getButtonDeselectedText(
                         groupName,
                         itemName,
                         resourceBundle );
@@ -281,18 +288,18 @@ public class JxToggleButton extends JToggleButton {
             // Attempt to resize this button to fit the longest text, to
             // accommodate selected vs. deselected state.
             // NOTE: It may be necessary to instead override the various
-            // getSize() functions to return the desired size.
+            //  getSize() methods to return the desired size.
             if ( sizeToFit ) {
                 final FontMetrics fontMetrics = getFontMetrics( getFont() );
-                final int slen = ( _selectedText.length()
-                                   > _deselectedText.length() )
-                                 ? fontMetrics.stringWidth( _selectedText )
-                                 : fontMetrics.stringWidth( _deselectedText );
+                final int slen = ( selectedText.length()
+                                   > deselectedText.length() )
+                                 ? fontMetrics.stringWidth( selectedText )
+                                 : fontMetrics.stringWidth( deselectedText );
                 final int sht = fontMetrics.getHeight();
                 final Insets margin = getMargin();
                 final Dimension psize = new Dimension(
-                        margin.left + ( slen * _widthFactor ) + margin.right,
-                        margin.bottom + ( sht * _heightFactor ) + margin.top );
+                        margin.left + ( slen * widthFactor ) + margin.right,
+                        margin.bottom + ( sht * heightFactor ) + margin.top );
                 setSize( psize );
                 setPreferredSize( psize );
                 setMinimumSize( psize );
@@ -314,11 +321,11 @@ public class JxToggleButton extends JToggleButton {
         // cluttered appearance, and try to force border and rollover painting.
         setRolloverEnabled( true );
         setMargin( new Insets( VSSIZE, HSSIZE, VSSIZE, HSSIZE ) );
-        setAlignmentX( Component.CENTER_ALIGNMENT );
-        setAlignmentY( Component.CENTER_ALIGNMENT );
+        setAlignmentX( CENTER_ALIGNMENT );
+        setAlignmentY( CENTER_ALIGNMENT );
     }
 
-    public JxToggleButton( final ClientProperties clientProperties,
+    public JxToggleButton( final ClientProperties pClientProperties,
                            final String bundleName,
                            final String groupName,
                            final String itemName,
@@ -327,12 +334,12 @@ public class JxToggleButton extends JToggleButton {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
-        // :TODO: Pass these in for more custom control over proportions, along
-        // with a "size to fit" flag?
-        _widthFactor = WIDTH_FACTOR_DEFAULT;
-        _heightFactor = HEIGHT_FACTOR_DEFAULT;
+        // TODO: Pass these in for more custom control over proportions, along
+        //  with a "size to fit" flag?
+        widthFactor = WIDTH_FACTOR_DEFAULT;
+        heightFactor = HEIGHT_FACTOR_DEFAULT;
 
         try {
             initToggleButton( bundleName,
@@ -347,15 +354,15 @@ public class JxToggleButton extends JToggleButton {
         }
     }
 
-    private final void initToggleButton( final String bundleName,
-                                         final String groupName,
-                                         final String itemName,
-                                         final String iconFilename,
-                                         final boolean sizeToFit,
-                                         final boolean toggleStateLabelsDiffer ) {
+    private void initToggleButton( final String bundleName,
+                                   final String groupName,
+                                   final String itemName,
+                                   final String iconFilename,
+                                   final boolean sizeToFit,
+                                   final boolean toggleStateLabelsDiffer ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // Set the button icon from the JAR-resident resource, if applicable,
@@ -382,37 +389,37 @@ public class JxToggleButton extends JToggleButton {
             // Set the selection-based text for this button, whether an image is
             // used or it only has standard button text.
             if ( toggleStateLabelsDiffer ) {
-                _selectedText
+                selectedText
                         = ButtonUtilities.getButtonSelectedText( groupName,
                                                                  itemName,
                                                                  resourceBundle );
-                _deselectedText = ButtonUtilities.getButtonDeselectedText(
+                deselectedText = ButtonUtilities.getButtonDeselectedText(
                         groupName,
                         itemName,
                         resourceBundle );
             }
             else {
-                _selectedText
+                selectedText
                         = ButtonUtilities.getButtonSelectedText( groupName,
                                                                  itemName,
                                                                  resourceBundle );
-                _deselectedText = ButtonUtilities.getButtonDeselectedText(
+                deselectedText = ButtonUtilities.getButtonDeselectedText(
                         groupName,
                         itemName,
                         resourceBundle );
             }
 
             // Attempt to resize this button to fit the text.
-            // :NOTE: It may be necessary to instead override the various
-            // getSize() functions to return the desired size.
+            // NOTE: It may be necessary to instead override the various
+            //  getSize() methods to return the desired size.
             if ( sizeToFit ) {
                 final FontMetrics fontMetrics = getFontMetrics( getFont() );
                 final int slen = fontMetrics.stringWidth( getText() );
                 final int sht = fontMetrics.getHeight();
                 final Insets margin = getMargin();
                 final Dimension psize = new Dimension(
-                        margin.left + ( slen * _widthFactor ) + margin.right,
-                        margin.bottom + ( sht * _heightFactor ) + margin.top );
+                        margin.left + ( slen * widthFactor ) + margin.right,
+                        margin.bottom + ( sht * heightFactor ) + margin.top );
                 setSize( psize );
                 setPreferredSize( psize );
                 setMinimumSize( psize );
@@ -441,8 +448,8 @@ public class JxToggleButton extends JToggleButton {
     @Override
     public String getText() {
         return isSelected()
-               ? _selectedText
-               : _deselectedText;
+               ? selectedText
+               : deselectedText;
     }
 
     @Override
@@ -452,7 +459,7 @@ public class JxToggleButton extends JToggleButton {
         // NOTE: It appears this may be what causes background color to not be
         //  honored on deselected state, so we now make this conditional on
         //  whether there is a non-null background color set on this component.
-        if ( _deselectedBackgroundColor == null ) {
+        if ( deselectedBackgroundColor == null ) {
             setContentAreaFilled( selected );
         }
 
@@ -461,30 +468,30 @@ public class JxToggleButton extends JToggleButton {
 
     // This is the constructor for cases where the text and background color are
     // state dependent.
-    public JxToggleButton( final ClientProperties clientProperties,
-                           final String selectedText,
-                           final String deselectedText,
+    public JxToggleButton( final ClientProperties pClientProperties,
+                           final String pSelectedText,
+                           final String pDeselectedText,
                            final String toolTipText,
                            final String iconFilename,
-                           final Color selectedBackgroundColor,
-                           final Color deselectedBackgroundColor,
-                           final int widthFactor,
-                           final int heightFactor,
+                           final Color pSelectedBackgroundColor,
+                           final Color pDeselectedBackgroundColor,
+                           final int pWidthFactor,
+                           final int pHeightFactor,
                            final boolean sizeToFit,
                            final boolean selected ) {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
-        _selectedText = selectedText;
-        _deselectedText = deselectedText;
+        selectedText = pSelectedText;
+        deselectedText = pDeselectedText;
 
-        _widthFactor = widthFactor;
-        _heightFactor = heightFactor;
+        widthFactor = pWidthFactor;
+        heightFactor = pHeightFactor;
 
-        _selectedBackgroundColor = selectedBackgroundColor;
-        _deselectedBackgroundColor = deselectedBackgroundColor;
+        selectedBackgroundColor = pSelectedBackgroundColor;
+        deselectedBackgroundColor = pDeselectedBackgroundColor;
 
         try {
             initToggleButton( toolTipText, iconFilename, sizeToFit, selected );
@@ -497,8 +504,8 @@ public class JxToggleButton extends JToggleButton {
     @Override
     public Color getBackground() {
         final Color backgroundColor = isSelected()
-                                      ? _selectedBackgroundColor
-                                      : _deselectedBackgroundColor;
+                                      ? selectedBackgroundColor
+                                      : deselectedBackgroundColor;
         return ( backgroundColor != null )
                ? backgroundColor
                : super.getBackground();

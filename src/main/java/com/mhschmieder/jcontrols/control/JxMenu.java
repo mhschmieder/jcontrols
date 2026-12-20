@@ -34,6 +34,7 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.SystemType;
 
+import java.io.Serial;
 import java.util.ResourceBundle;
 
 import javax.swing.JMenu;
@@ -43,20 +44,21 @@ public class JxMenu extends JMenu {
     /**
      *
      */
-    private static final long serialVersionUID = -4966855058902105917L;
+    @Serial
+    private static final long serialVersionUID = -4_966_855_058_902_105_917L;
 
     // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
+    protected ClientProperties clientProperties;
 
     // Default constructor
-    protected JxMenu( final ClientProperties clientProperties,
+    protected JxMenu( final ClientProperties pClientProperties,
                       final String bundleName,
                       final String menuName,
                       final String iconFilename ) {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
         try {
             initMenu( bundleName, menuName, iconFilename );
@@ -70,23 +72,22 @@ public class JxMenu extends JMenu {
                                  final String menuName,
                                  final String iconFilename ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
-        // Set all of the resources for the menu item (e.g. text, mnemonic,
-        // icon).
+        // Set all the resources for the menu item (e.g. text, mnemonic, icon).
         ButtonUtilities.setButtonResources( this,
                                             menuName,
                                             null,
                                             iconFilename,
                                             resourceBundle,
-                                            !SystemType.MACOS.equals(
-                                                    _clientProperties.systemType ) );
+                                            clientProperties.systemType
+                                            != SystemType.MACOS );
     }
 
     // Fully qualified constructor
-    public JxMenu( final ClientProperties clientProperties,
+    public JxMenu( final ClientProperties pClientProperties,
                    final String bundleName,
                    final String menuName,
                    final String enabledIconFilename,
@@ -94,7 +95,7 @@ public class JxMenu extends JMenu {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
         try {
             initMenu( bundleName,
@@ -107,24 +108,23 @@ public class JxMenu extends JMenu {
         }
     }
 
-    private final void initMenu( final String bundleName,
-                                 final String menuName,
-                                 final String enabledIconFilename,
-                                 final String disabledIconFilename ) {
+    private void initMenu( final String bundleName,
+                           final String menuName,
+                           final String enabledIconFilename,
+                           final String disabledIconFilename ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
-        // Set all of the resources for the menu item (e.g. text, mnemonic,
-        // icon).
+        // Set all the resources for the menu item (e.g. text, mnemonic, icon).
         ButtonUtilities.setButtonResources( this,
                                             menuName,
                                             null,
                                             enabledIconFilename,
                                             disabledIconFilename,
                                             resourceBundle,
-                                            !SystemType.MACOS.equals(
-                                                    _clientProperties.systemType ) );
+                                            clientProperties.systemType
+                                            != SystemType.MACOS );
     }
 }

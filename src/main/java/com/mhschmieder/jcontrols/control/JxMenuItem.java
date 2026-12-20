@@ -34,6 +34,7 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.SystemType;
 
+import java.io.Serial;
 import java.util.ResourceBundle;
 
 import javax.swing.Icon;
@@ -44,13 +45,14 @@ public class JxMenuItem extends JMenuItem {
     /**
      *
      */
-    private static final long serialVersionUID = 9056529776684900534L;
+    @Serial
+    private static final long serialVersionUID = 9_056_529_776_684_900_534L;
 
     // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
+    protected ClientProperties clientProperties;
 
     // TODO: Investigate the XIcon class that was in the API before.
-    public JxMenuItem( final ClientProperties clientProperties,
+    public JxMenuItem( final ClientProperties pClientProperties,
                        final String bundleName,
                        final String menuName,
                        final String itemName,
@@ -58,7 +60,7 @@ public class JxMenuItem extends JMenuItem {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
         try {
             initMenuItem( bundleName, menuName, itemName, icon );
@@ -68,31 +70,30 @@ public class JxMenuItem extends JMenuItem {
         }
     }
 
-    private final void initMenuItem( final String bundleName,
-                                     final String menuName,
-                                     final String itemName,
-                                     final Icon icon ) {
+    private void initMenuItem( final String bundleName,
+                               final String menuName,
+                               final String itemName,
+                               final Icon icon ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
-        // Set all of the resources for the menu item (e.g. text, mnemonic,
-        // icon).
+        // Set all the resources for the menu item (e.g. text, mnemonic, icon).
         ButtonUtilities.setButtonResources( this,
                                             menuName,
                                             itemName,
                                             icon,
                                             resourceBundle,
-                                            !SystemType.MACOS.equals(
-                                                    _clientProperties.systemType ) );
+                                            clientProperties.systemType
+                                            != SystemType.MACOS );
 
         // If an accelerator is assigned, set it by platform.
         MenuUtilities.setMenuItemAccelerator( this,
                                               menuName,
                                               itemName,
                                               resourceBundle,
-                                              _clientProperties.systemType );
+                                              clientProperties.systemType );
     }
 
     public JxMenuItem( final ClientProperties sessionContext,
@@ -103,7 +104,7 @@ public class JxMenuItem extends JMenuItem {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = sessionContext;
+        clientProperties = sessionContext;
 
         try {
             initMenuItem( bundleName, menuName, itemName, iconFilename );
@@ -113,82 +114,80 @@ public class JxMenuItem extends JMenuItem {
         }
     }
 
-    private final void initMenuItem( final String bundleName,
-                                     final String menuName,
-                                     final String itemName,
-                                     final String iconFilename ) {
+    private void initMenuItem( final String bundleName,
+                               final String menuName,
+                               final String itemName,
+                               final String iconFilename ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
-        // Set all of the resources for the menu item (e.g. text, mnemonic,
-        // icon).
+        // Set all the resources for the menu item (e.g. text, mnemonic, icon).
         ButtonUtilities.setButtonResources( this,
                                             menuName,
                                             itemName,
                                             iconFilename,
                                             resourceBundle,
-                                            !SystemType.MACOS.equals(
-                                                    _clientProperties.systemType ) );
+                                            clientProperties.systemType
+                                            != SystemType.MACOS );
 
         // If an accelerator is assigned, set it by platform.
         MenuUtilities.setMenuItemAccelerator( this,
                                               menuName,
                                               itemName,
                                               resourceBundle,
-                                              _clientProperties.systemType );
+                                              clientProperties.systemType );
     }
 
     public JxMenuItem( final ClientProperties sessionContext,
                        final String bundleName,
                        final String menuName,
                        final String itemName,
-                       final String enabledconFilename,
-                       final String disabledconFilename ) {
+                       final String enabledIconFilename,
+                       final String disabledIconFilename ) {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = sessionContext;
+        clientProperties = sessionContext;
 
         try {
             initMenuItem( bundleName,
                           menuName,
                           itemName,
-                          enabledconFilename,
-                          disabledconFilename );
+                          enabledIconFilename,
+                          disabledIconFilename );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initMenuItem( final String bundleName,
-                                     final String menuName,
-                                     final String itemName,
-                                     final String enabledIconFilename,
-                                     final String disabledIconFilename ) {
+    private void initMenuItem( final String bundleName,
+                               final String menuName,
+                               final String itemName,
+                               final String enabledIconFilename,
+                               final String disabledIconFilename ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
-        // Set all of the resources for the menu item (e.g. text, mnemonic,
-        // icon).
+        // Set all the resources for the menu item (e.g. text, mnemonic, icon).
         ButtonUtilities.setButtonResources( this,
                                             menuName,
                                             itemName,
                                             enabledIconFilename,
                                             disabledIconFilename,
                                             resourceBundle,
-                                            !SystemType.MACOS.equals(
-                                                    _clientProperties.systemType ) );
+                                            clientProperties.systemType
+                                            != SystemType.MACOS );
 
         // If an accelerator is assigned, set it by platform.
         MenuUtilities.setMenuItemAccelerator( this,
                                               menuName,
                                               itemName,
                                               resourceBundle,
-                                              _clientProperties.systemType );
+                                              clientProperties.systemType );
     }
 }

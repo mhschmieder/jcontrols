@@ -38,6 +38,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FontMetrics;
 import java.awt.Insets;
+import java.io.Serial;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -68,7 +69,8 @@ public class JxButton extends JButton {
     /**
      *
      */
-    private static final long serialVersionUID = -4989429288902434206L;
+    @Serial
+    private static final long serialVersionUID = -4_989_429_288_902_434_206L;
 
     private static final int HSSIZE = 12;
     private static final int VSSIZE = 2;
@@ -78,23 +80,24 @@ public class JxButton extends JButton {
 
     private static final int WIDTH_FACTOR_DEFAULT = 2;
     private static final int HEIGHT_FACTOR_DEFAULT = 1;
-    private final int _widthFactor;
-    private final int _heightFactor;
+
+    private final int widthFactor;
+    private final int heightFactor;
+
     // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
+    protected ClientProperties clientProperties;
 
     // TODO: Extract resource strings for all buttons that use this
     //  constructor, so we can have it invoke the fully-qualified constructor
-    //  and
-    //  use the resource extraction methodology for localization.
-    public JxButton( final ClientProperties clientProperties,
+    //  and use the resource extraction methodology for localization.
+    public JxButton( final ClientProperties pClientProperties,
                      final String buttonText,
                      final String toolTipText,
                      final String iconFilename,
                      final Color backgroundColor,
                      final Color foregroundColor ) {
         // Always call the superclass constructor first!
-        this( clientProperties, buttonText, toolTipText, iconFilename );
+        this( pClientProperties, buttonText, toolTipText, iconFilename );
 
         setBackground( backgroundColor );
         setForeground( foregroundColor );
@@ -102,21 +105,20 @@ public class JxButton extends JButton {
 
     // TODO: Extract resource strings for all buttons that use this
     //  constructor, so we can have it invoke the fully-qualified constructor
-    //  and
-    //  use the resource extraction methodology for localization.
-    public JxButton( final ClientProperties clientProperties,
+    //  and use the resource extraction methodology for localization.
+    public JxButton( final ClientProperties pClientProperties,
                      final String buttonText,
                      final String toolTipText,
                      final String iconFilename ) {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
-        _widthFactor = WIDTH_FACTOR_DEFAULT;
-        _heightFactor = HEIGHT_FACTOR_DEFAULT;
+        widthFactor = WIDTH_FACTOR_DEFAULT;
+        heightFactor = HEIGHT_FACTOR_DEFAULT;
 
         try {
             initButton( buttonText, toolTipText, iconFilename, false );
@@ -126,10 +128,10 @@ public class JxButton extends JButton {
         }
     }
 
-    private final void initButton( final String buttonText,
-                                   final String toolTipText,
-                                   final String iconFilename,
-                                   final boolean sizeToFit ) {
+    private void initButton( final String buttonText,
+                             final String toolTipText,
+                             final String iconFilename,
+                             final boolean sizeToFit ) {
         // Set the button icon from the JAR-resident resource, if applicable,
         // but set the button text if no icon is loaded.
         if ( ButtonUtilities.setButtonIcons( this, iconFilename ) ) {
@@ -154,16 +156,16 @@ public class JxButton extends JButton {
             setText( buttonText );
 
             // Attempt to resize this button to fit the text.
-            // :NOTE: It may be necessary to instead override the various
-            // getSize() functions to return the desired size.
+            // NOTE: It may be necessary to instead override the various
+            //  getSize() methods to return the desired size.
             if ( sizeToFit ) {
                 final FontMetrics fontMetrics = getFontMetrics( getFont() );
                 final int slen = fontMetrics.stringWidth( buttonText );
                 final int sht = fontMetrics.getHeight();
                 final Insets margin = getMargin();
                 final Dimension psize = new Dimension(
-                        margin.left + ( slen * _widthFactor ) + margin.right,
-                        margin.bottom + ( sht * _heightFactor ) + margin.top );
+                        margin.left + ( slen * widthFactor ) + margin.right,
+                        margin.bottom + ( sht * heightFactor ) + margin.top );
                 setSize( psize );
                 setPreferredSize( psize );
                 setMinimumSize( psize );
@@ -185,7 +187,7 @@ public class JxButton extends JButton {
         setAlignmentY( Component.CENTER_ALIGNMENT );
     }
 
-    public JxButton( final ClientProperties clientProperties,
+    public JxButton( final ClientProperties pClientProperties,
                      final String bundleName,
                      final String groupName,
                      final String itemName,
@@ -193,29 +195,33 @@ public class JxButton extends JButton {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
-        // :TODO: Pass these in for more custom control over proportions, along
-        // with a "size to fit" flag?
-        _widthFactor = WIDTH_FACTOR_DEFAULT;
-        _heightFactor = HEIGHT_FACTOR_DEFAULT;
+        // TODO: Pass these in for more custom control over proportions, along
+        //  with a "size to fit" flag?
+        widthFactor = WIDTH_FACTOR_DEFAULT;
+        heightFactor = HEIGHT_FACTOR_DEFAULT;
 
         try {
-            initButton( bundleName, groupName, itemName, iconFilename, false );
+            initButton( bundleName,
+                        groupName,
+                        itemName,
+                        iconFilename,
+                        false );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initButton( final String bundleName,
-                                   final String groupName,
-                                   final String itemName,
-                                   final String iconFilename,
-                                   final boolean sizeToFit ) {
+    private void initButton( final String bundleName,
+                             final String groupName,
+                             final String itemName,
+                             final String iconFilename,
+                             final boolean sizeToFit ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // Set the button icon from the JAR-resident resource, if applicable,
@@ -248,16 +254,16 @@ public class JxButton extends JButton {
                                            false );
 
             // Attempt to resize this button to fit the text.
-            // :NOTE: It may be necessary to instead override the various
-            // getSize() functions to return the desired size.
+            // NOTE: It may be necessary to instead override the various
+            //  getSize() methods to return the desired size.
             if ( sizeToFit ) {
                 final FontMetrics fontMetrics = getFontMetrics( getFont() );
                 final int slen = fontMetrics.stringWidth( getText() );
                 final int sht = fontMetrics.getHeight();
                 final Insets margin = getMargin();
                 final Dimension psize = new Dimension(
-                        margin.left + ( slen * _widthFactor ) + margin.right,
-                        margin.bottom + ( sht * _heightFactor ) + margin.top );
+                        margin.left + ( slen * widthFactor ) + margin.right,
+                        margin.bottom + ( sht * heightFactor ) + margin.top );
                 setSize( psize );
                 setPreferredSize( psize );
                 setMinimumSize( psize );
@@ -285,7 +291,7 @@ public class JxButton extends JButton {
         setAlignmentY( Component.CENTER_ALIGNMENT );
     }
 
-    public JxButton( final ClientProperties clientProperties,
+    public JxButton( final ClientProperties pClientProperties,
                      final String bundleName,
                      final String groupName,
                      final String itemName,
@@ -294,12 +300,12 @@ public class JxButton extends JButton {
         // Always call the superclass constructor first!
         super();
 
-        _clientProperties = clientProperties;
+        clientProperties = pClientProperties;
 
-        // :TODO: Pass these in for more custom control over proportions, along
-        // with a "size to fit" flag?
-        _widthFactor = WIDTH_FACTOR_DEFAULT;
-        _heightFactor = HEIGHT_FACTOR_DEFAULT;
+        // TODO: Pass these in for more custom control over proportions, along
+        //  with a "size to fit" flag?
+        widthFactor = WIDTH_FACTOR_DEFAULT;
+        heightFactor = HEIGHT_FACTOR_DEFAULT;
 
         try {
             initButton( bundleName,
@@ -314,15 +320,15 @@ public class JxButton extends JButton {
         }
     }
 
-    private final void initButton( final String bundleName,
-                                   final String groupName,
-                                   final String itemName,
-                                   final String enabledIconFilename,
-                                   final String disabledIconFilename,
-                                   final boolean sizeToFit ) {
+    private void initButton( final String bundleName,
+                             final String groupName,
+                             final String itemName,
+                             final String enabledIconFilename,
+                             final String disabledIconFilename,
+                             final boolean sizeToFit ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                _clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // Set the button icons from the JAR-resident resources, if applicable,
@@ -365,8 +371,8 @@ public class JxButton extends JButton {
                 final int sht = fontMetrics.getHeight();
                 final Insets margin = getMargin();
                 final Dimension psize = new Dimension(
-                        margin.left + ( slen * _widthFactor ) + margin.right,
-                        margin.bottom + ( sht * _heightFactor ) + margin.top );
+                        margin.left + ( slen * widthFactor ) + margin.right,
+                        margin.bottom + ( sht * heightFactor ) + margin.top );
                 setSize( psize );
                 setPreferredSize( psize );
                 setMinimumSize( psize );
@@ -390,7 +396,7 @@ public class JxButton extends JButton {
         // cluttered appearance, and try to force border and rollover painting.
         setRolloverEnabled( true );
         setMargin( new Insets( VSSIZE, HSSIZE, VSSIZE, HSSIZE ) );
-        setAlignmentX( Component.CENTER_ALIGNMENT );
-        setAlignmentY( Component.CENTER_ALIGNMENT );
+        setAlignmentX( CENTER_ALIGNMENT );
+        setAlignmentY( CENTER_ALIGNMENT );
     }
 }
