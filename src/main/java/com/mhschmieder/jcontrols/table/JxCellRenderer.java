@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Component;
 import java.awt.Font;
 
@@ -157,8 +155,8 @@ public class JxCellRenderer extends DefaultTableCellRenderer {
         // We also avoid fonts larger than 12-point, as Nimbus uses large fonts
         // by default, which causes clipping problems when inside cell editors.
         final Font defaultFont = component.getFont();
-        final float boldFontSize = FastMath.max( 11.0f, preferredFontSize );
-        final float plainFontSize = FastMath.min( 12.0f, preferredFontSize );
+        final float boldFontSize = StrictMath.max( 11.0f, preferredFontSize );
+        final float plainFontSize = StrictMath.min( 12.0f, preferredFontSize );
         final Font tableCellFont = applyRowHeaderStyle
                                    ? defaultFont.deriveFont(
                 Font.BOLD | Font.ITALIC, boldFontSize )

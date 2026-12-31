@@ -32,7 +32,6 @@ package com.mhschmieder.jcontrols.control;
 
 import com.mhschmieder.jcontrols.util.ForegroundManager;
 import com.mhschmieder.jgraphics.color.ColorUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
@@ -162,7 +161,7 @@ public class JxSlider extends JSlider implements ForegroundManager {
             @Override
             public void mouseClicked( final MouseEvent me ) {
                 if ( me.getClickCount() == 2 ) {
-                    setValue( ( int ) FastMath.round( defaultValue ) );
+                    setValue( ( int ) StrictMath.round( defaultValue ) );
                     numberEditor.reset();
                 }
             }
@@ -251,8 +250,8 @@ public class JxSlider extends JSlider implements ForegroundManager {
      */
     public final void setTickSpacing( final double minimumValue,
                                       final double maximumValue ) {
-        setTickSpacing( ( int ) FastMath.round( minimumValue ),
-                        ( int ) FastMath.round( maximumValue ) );
+        setTickSpacing( ( int ) StrictMath.round( minimumValue ),
+                        ( int ) StrictMath.round( maximumValue ) );
     }
 
     /////////////// ForegroundManager implementation methods /////////////////
@@ -295,7 +294,7 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * @param minimumValue The new minimum value allowed for this slider
      */
     public final void setMinimum( final double minimumValue ) {
-        setMinimum( ( int ) FastMath.round( minimumValue ) );
+        setMinimum( ( int ) StrictMath.round( minimumValue ) );
     }
 
     /**
@@ -307,6 +306,6 @@ public class JxSlider extends JSlider implements ForegroundManager {
      * @param maximumValue The new maximum value allowed for this slider
      */
     public final void setMaximum( final double maximumValue ) {
-        setMaximum( ( int ) FastMath.round( maximumValue ) );
+        setMaximum( ( int ) StrictMath.round( maximumValue ) );
     }
 }

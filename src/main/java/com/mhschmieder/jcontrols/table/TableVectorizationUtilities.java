@@ -31,7 +31,6 @@
 package com.mhschmieder.jcontrols.table;
 
 import com.mhschmieder.jgraphics.color.ColorUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -266,7 +265,7 @@ public final class TableVectorizationUtilities {
                 // alignment.
                 break;
             case SwingConstants.CENTER:
-                rowXAligned += ( int ) FastMath.round(
+                rowXAligned += ( int ) StrictMath.round(
                         0.5d * ( columnWidth - cellDataWidth ) );
                 break;
             case SwingConstants.RIGHT:

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jcontrols.icon;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
@@ -144,7 +142,7 @@ public class TextIcon extends ButtonIcon {
         graphicsContext.setColor( Color.DARK_GRAY );
 
         // As a rough guess, use a bold font that is 3/4 the icon height.
-        final int fontSize = ( int ) FastMath.floor( 0.75f * getIconHeight() );
+        final int fontSize = ( int ) StrictMath.floor( 0.75f * getIconHeight() );
         final Font iconFont = new Font( "SansSerif", Font.BOLD, fontSize );
         graphicsContext.setFont( iconFont );
 

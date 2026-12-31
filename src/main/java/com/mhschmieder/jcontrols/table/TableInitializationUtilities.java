@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jcontrols.table;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Component;
 import java.awt.EventQueue;
 
@@ -142,7 +140,7 @@ public class TableInitializationUtilities {
                                                                   row,
                                                                   rowHeight,
                                                                   margin );
-            rowHeight = FastMath.max( rowHeight, preferredRowHeight );
+            rowHeight = StrictMath.max( rowHeight, preferredRowHeight );
         }
 
         // Set the row heights for the entire table, based on the assigned cell
@@ -183,7 +181,7 @@ public class TableInitializationUtilities {
                                                                column );
             final int preferredCellHeight = component.getPreferredSize().height
                                             + ( margin * 2 );
-            preferredRowHeight = FastMath.max( preferredRowHeight,
+            preferredRowHeight = StrictMath.max( preferredRowHeight,
                                                preferredCellHeight );
         }
 

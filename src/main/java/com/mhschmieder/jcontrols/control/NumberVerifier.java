@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -153,7 +151,7 @@ public class NumberVerifier extends InputVerifier implements ActionListener {
     public double getNormalizedValue( final double value ) {
         return ( value < minimum )
                ? minimum
-               : FastMath.min( value, maximum );
+               : StrictMath.min( value, maximum );
     }
 
     ///////////////// ActionListener implementation methods //////////////////
