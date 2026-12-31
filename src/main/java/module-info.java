@@ -35,7 +35,6 @@ module jcontrols {
     exports com.mhschmieder.jcontrols.icon;
     exports com.mhschmieder.jcontrols.table;
     exports com.mhschmieder.jcontrols.util;
-    requires commons.math3;
     requires java.desktop;
     requires jcommons;
     requires jgraphics;
