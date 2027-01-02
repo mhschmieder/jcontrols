@@ -33,7 +33,6 @@ package com.mhschmieder.jcontrols.table;
 import java.awt.Color;
 import java.awt.Component;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
@@ -163,9 +162,9 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
      * unwanted side effects and simply write their own GUI initialization
      * method that adds any extended behaviour or components to the layout.
      */
-    private final void initCellRenderer() {
+    private void initCellRenderer() {
         // Initialize the Number Formatters, using the host's default Locale.
-        initNumberFormatters( Locale.getDefault() );
+        initNumberFormatters();
     }
 
     /////////////////////// Initialization methods ///////////////////////////
@@ -178,14 +177,12 @@ public class JxNumberCellRenderer extends JxTextFieldCellRenderer {
      * unwanted side effects and simply write their own number formatter
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
-     *
-     * @param locale The locale to use for number formatting purposes
      */
-    private final void initNumberFormatters( final Locale locale ) {
+    private final void initNumberFormatters() {
         // Cache the number formats so that we don't have to get information
         // about locale from the OS each time we format a number.
-        numberFormat = NumberFormat.getNumberInstance( locale );
-        numberParse = ( NumberFormat ) numberFormat.clone();
+        numberFormat = NumberFormat.getNumberInstance();
+        numberParse = NumberFormat.getNumberInstance();
 
         // Set the default precision for floating-point text formatting.
         numberFormat.setMinimumFractionDigits( 0 );

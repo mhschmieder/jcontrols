@@ -34,7 +34,6 @@ import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 
 import java.awt.Dimension;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 import javax.swing.SwingConstants;
 
@@ -58,38 +57,31 @@ public final class FrequencyRangeInformationComponent
 
     // Declare strings for the static part of the table data formatting.
     public static final String RELATIVE_BANDWIDTH_LABEL = "Relative Bandwidth";
-    //$NON-NLS-1$
     public static final String CENTER_FREQUENCY_LABEL = "Center Frequency";
-    //$NON-NLS-1$
     public static final String START_FREQUENCY_LABEL = "Start Frequency";
-    //$NON-NLS-1$
     public static final String STOP_FREQUENCY_LABEL = "Stop Frequency";
+
     /**
      *
      */
     private static final long serialVersionUID = 345263636179115540L;
-    //$NON-NLS-1$
+
     private static final String BANDWIDTH_UNITS = " octave";
-    //$NON-NLS-1$
 
     // Declare default formatted data for each table row.
     // NOTE: Unless we modify FrequencyRange.java, it is hard to special
-    // case for not pre-computing the start and stop frequencies, so we just
-    // null them all out.
+    //  case for not pre-computing the start and stop frequencies, so we just
+    //  null them all out.
     private static final String RELATIVE_BANDWIDTH_DEFAULT = " Not Available";
-    //$NON-NLS-1$
     private static final String CENTER_FREQUENCY_DEFAULT = " Not Available";
-    //$NON-NLS-1$
     private static final String START_FREQUENCY_DEFAULT = " Not Available";
-    //$NON-NLS-1$
     private static final String STOP_FREQUENCY_DEFAULT = " Not Available";
-    //$NON-NLS-1$
 
     // Declare the array of column names to be displayed in the table header.
     // NOTE: These are all empty strings, but are necessary to imply table
-    // width.
+    //  width.
     private final Object[] _columnNames = { "" };
-    //$NON-NLS-1$
+
 
     // Declare an array of row data to be displayed in the rows of the table.
     private final Object[][] _rowData = {
@@ -127,10 +119,13 @@ public final class FrequencyRangeInformationComponent
 
     private void initComponent() {
         // First make sure the table components exist and are initialized.
-        super.initTable( _rowData, _columnNames, SwingConstants.LEFT, false );
+        initTable( _rowData,
+                   _columnNames,
+                   SwingConstants.LEFT,
+                   false );
 
         // Initialize the Number Formatters, using the host's default Locale.
-        initNumberFormatters( Locale.getDefault() );
+        initNumberFormatters();
 
         // This is generally the second-narrowest table, but attempt to force a
         // size that accommodates its largest values.
@@ -148,13 +143,11 @@ public final class FrequencyRangeInformationComponent
      * unwanted side effects and simply write their own number formatter
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
-     *
-     * @param locale The locale to use for number formatting purposes
      */
-    private void initNumberFormatters( final Locale locale ) {
+    private void initNumberFormatters() {
         // Cache the number formats so that we don't have to get information
         // about locale from the OS each time we format a number.
-        numberFormat = NumberFormat.getNumberInstance( locale );
+        numberFormat = NumberFormat.getNumberInstance();
     }
 
     public void reset() {

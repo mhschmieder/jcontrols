@@ -30,9 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
-
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -84,21 +81,16 @@ public class JxToggleButton extends JToggleButton {
     private final int widthFactor;
     private final int heightFactor;
 
-    // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties clientProperties;
-
     private String selectedText;
     private String deselectedText;
     private Color selectedBackgroundColor;
     private Color deselectedBackgroundColor;
 
     // This is the constructor for cases where the text isn't state dependent.
-    public JxToggleButton( final ClientProperties pClientProperties,
-                           final String text,
+    public JxToggleButton( final String text,
                            final String toolTipText,
                            final String iconFilename ) {
-        this( pClientProperties,
-              text,
+        this( text,
               text,
               toolTipText,
               iconFilename,
@@ -109,8 +101,7 @@ public class JxToggleButton extends JToggleButton {
     }
 
     // This is the constructor for cases where the text is state dependent.
-    public JxToggleButton( final ClientProperties pClientProperties,
-                           final String pSelectedText,
+    public JxToggleButton( final String pSelectedText,
                            final String pDeselectedText,
                            final String toolTipText,
                            final String iconFilename,
@@ -120,8 +111,6 @@ public class JxToggleButton extends JToggleButton {
                            final boolean selected ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         selectedText = pSelectedText;
         deselectedText = pDeselectedText;
@@ -201,16 +190,13 @@ public class JxToggleButton extends JToggleButton {
         setSelected( selected );
     }
 
-    public JxToggleButton( final ClientProperties pClientProperties,
-                           final String bundleName,
+    public JxToggleButton( final String bundleName,
                            final String groupName,
                            final String itemName,
                            final Icon icon,
                            final boolean toggleStateLabelsDiffer ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
@@ -236,10 +222,8 @@ public class JxToggleButton extends JToggleButton {
                                    final Icon icon,
                                    final boolean sizeToFit,
                                    final boolean toggleStateLabelsDiffer ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Set the button icon to a custom class-based implementation, if
         // applicable, but set the button text if no icon is loaded.
@@ -325,16 +309,13 @@ public class JxToggleButton extends JToggleButton {
         setAlignmentY( CENTER_ALIGNMENT );
     }
 
-    public JxToggleButton( final ClientProperties pClientProperties,
-                           final String bundleName,
+    public JxToggleButton( final String bundleName,
                            final String groupName,
                            final String itemName,
                            final String iconFilename,
                            final boolean toggleStateLabelsDiffer ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
@@ -360,10 +341,8 @@ public class JxToggleButton extends JToggleButton {
                                    final String iconFilename,
                                    final boolean sizeToFit,
                                    final boolean toggleStateLabelsDiffer ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Set the button icon from the JAR-resident resource, if applicable,
         // but set the button text if no icon is loaded.
@@ -468,8 +447,7 @@ public class JxToggleButton extends JToggleButton {
 
     // This is the constructor for cases where the text and background color are
     // state dependent.
-    public JxToggleButton( final ClientProperties pClientProperties,
-                           final String pSelectedText,
+    public JxToggleButton( final String pSelectedText,
                            final String pDeselectedText,
                            final String toolTipText,
                            final String iconFilename,
@@ -481,8 +459,6 @@ public class JxToggleButton extends JToggleButton {
                            final boolean selected ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         selectedText = pSelectedText;
         deselectedText = pDeselectedText;

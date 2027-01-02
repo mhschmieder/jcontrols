@@ -30,9 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
-
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -84,20 +81,16 @@ public class JxButton extends JButton {
     private final int widthFactor;
     private final int heightFactor;
 
-    // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties clientProperties;
-
     // TODO: Extract resource strings for all buttons that use this
     //  constructor, so we can have it invoke the fully-qualified constructor
     //  and use the resource extraction methodology for localization.
-    public JxButton( final ClientProperties pClientProperties,
-                     final String buttonText,
+    public JxButton( final String buttonText,
                      final String toolTipText,
                      final String iconFilename,
                      final Color backgroundColor,
                      final Color foregroundColor ) {
         // Always call the superclass constructor first!
-        this( pClientProperties, buttonText, toolTipText, iconFilename );
+        this( buttonText, toolTipText, iconFilename );
 
         setBackground( backgroundColor );
         setForeground( foregroundColor );
@@ -106,14 +99,11 @@ public class JxButton extends JButton {
     // TODO: Extract resource strings for all buttons that use this
     //  constructor, so we can have it invoke the fully-qualified constructor
     //  and use the resource extraction methodology for localization.
-    public JxButton( final ClientProperties pClientProperties,
-                     final String buttonText,
+    public JxButton( final String buttonText,
                      final String toolTipText,
                      final String iconFilename ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
@@ -187,15 +177,12 @@ public class JxButton extends JButton {
         setAlignmentY( Component.CENTER_ALIGNMENT );
     }
 
-    public JxButton( final ClientProperties pClientProperties,
-                     final String bundleName,
+    public JxButton( final String bundleName,
                      final String groupName,
                      final String itemName,
                      final String iconFilename ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
@@ -219,10 +206,8 @@ public class JxButton extends JButton {
                              final String itemName,
                              final String iconFilename,
                              final boolean sizeToFit ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Set the button icon from the JAR-resident resource, if applicable,
         // but set the button text if no icon is loaded.
@@ -250,8 +235,7 @@ public class JxButton extends JButton {
             ButtonUtilities.setButtonText( this,
                                            groupName,
                                            itemName,
-                                           resourceBundle,
-                                           false );
+                                           resourceBundle );
 
             // Attempt to resize this button to fit the text.
             // NOTE: It may be necessary to instead override the various
@@ -291,16 +275,13 @@ public class JxButton extends JButton {
         setAlignmentY( Component.CENTER_ALIGNMENT );
     }
 
-    public JxButton( final ClientProperties pClientProperties,
-                     final String bundleName,
+    public JxButton( final String bundleName,
                      final String groupName,
                      final String itemName,
                      final String enabledIconFilename,
                      final String disabledIconFilename ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         // TODO: Pass these in for more custom control over proportions, along
         //  with a "size to fit" flag?
@@ -326,10 +307,8 @@ public class JxButton extends JButton {
                              final String enabledIconFilename,
                              final String disabledIconFilename,
                              final boolean sizeToFit ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Set the button icons from the JAR-resident resources, if applicable,
         // but set the button text if no icon is loaded.
@@ -359,8 +338,7 @@ public class JxButton extends JButton {
             ButtonUtilities.setButtonText( this,
                                            groupName,
                                            itemName,
-                                           resourceBundle,
-                                           false );
+                                           resourceBundle );
 
             // Attempt to resize this button to fit the text.
             // :NOTE: It may be necessary to instead override the various

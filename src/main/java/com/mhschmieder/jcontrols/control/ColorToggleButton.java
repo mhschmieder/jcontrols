@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.awt.Color;
 import java.awt.Font;
 
@@ -46,14 +44,13 @@ public class ColorToggleButton extends JxToggleButton {
 
     private static final int FONT_SIZE_DEFAULT = 14;
 
-    // Cache all of the configurable colors, for callbacks.
+    // Cache all the configurable colors, for callbacks.
     private final Color _selectedColor;
     private final Color _deselectedColor;
     private final Color _selectedTextColor;
     private final Color _deselectedTextColor;
 
-    public ColorToggleButton( final ClientProperties clientProperties,
-                              final String selectedText,
+    public ColorToggleButton( final String selectedText,
                               final String deselectedText,
                               final String selectedToolTipText,
                               final String deselectedToolTipText,
@@ -63,8 +60,7 @@ public class ColorToggleButton extends JxToggleButton {
                               final Color selectedTextColor,
                               final Color deselectedTextColor,
                               final boolean enabled ) {
-        this( clientProperties,
-              selectedText,
+        this( selectedText,
               deselectedText,
               selectedToolTipText,
               deselectedToolTipText,
@@ -80,8 +76,7 @@ public class ColorToggleButton extends JxToggleButton {
     }
 
     // TODO: Review the apparently mothballed deselected tool tip text.
-    public ColorToggleButton( final ClientProperties clientProperties,
-                              final String selectedText,
+    public ColorToggleButton( final String selectedText,
                               final String deselectedText,
                               final String selectedToolTipText,
                               final String deselectedToolTipText,
@@ -95,8 +90,7 @@ public class ColorToggleButton extends JxToggleButton {
                               final int heightFactor,
                               final boolean selected ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               selectedText,
+        super( selectedText,
                deselectedText,
                selectedToolTipText,
                 //deselectedToolTipText,

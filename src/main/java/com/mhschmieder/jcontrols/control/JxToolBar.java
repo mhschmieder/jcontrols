@@ -30,11 +30,10 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.io.Serial;
 
 import javax.swing.JToolBar;
 
@@ -43,18 +42,16 @@ public class JxToolBar extends JToolBar {
     /**
      *
      */
+    @Serial
     private static final long serialVersionUID = 7757728513927647984L;
-    // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
+
     // Keep a cached copy of the global rendering hints.
     private RenderingHints _renderingHints = new RenderingHints( null );
 
     // Default constructor
-    protected JxToolBar( final ClientProperties clientProperties ) {
+    protected JxToolBar( ) {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = clientProperties;
 
         // TODO: Switch to lazy initialization, like XFrame.
         try {

@@ -30,6 +30,8 @@
  */
 package com.mhschmieder.jcontrols.control;
 
+import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.util.SystemType;
 import com.mhschmieder.jcontrols.icon.IconFactory;
 
 import java.util.Locale;
@@ -225,9 +227,8 @@ public class ButtonUtilities {
         final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
                                   ? mnemonicMarkerIndex + 1
                                   : 0;
-        //final char mnemonicLabel = key.toUpperCase( Locale.getDefault() )
-        final char mnemonicLabel = key.toUpperCase( new Locale( "en", "US" ) )
-                                      .charAt( mnemonicIndex );
+        final char mnemonicLabel = key.toUpperCase(
+                Locale.forLanguageTag( "en-US" ) ).charAt( mnemonicIndex );
         final KeyStroke mnemonicKeyStroke = KeyStroke.getKeyStroke(
                 mnemonicLabel );
         //final AWTKeyStroke mnemonicAWTKeyStroke = KeyStroke
@@ -241,8 +242,7 @@ public class ButtonUtilities {
                                               final String groupName,
                                               final String itemName,
                                               final Icon icon,
-                                              final ResourceBundle resourceBundle,
-                                              final boolean useMnemonic ) {
+                                              final ResourceBundle resourceBundle ) {
         // Set the button icons to the supplied enabled icon reference.
         setButtonIcons( button, icon, icon );
 
@@ -251,8 +251,7 @@ public class ButtonUtilities {
         return setButtonText( button,
                               groupName,
                               itemName,
-                              resourceBundle,
-                              useMnemonic );
+                              resourceBundle );
     }
 
     public static boolean setButtonIcons( final AbstractButton button,
@@ -281,8 +280,7 @@ public class ButtonUtilities {
     public static boolean setButtonText( final AbstractButton button,
                                          final String groupName,
                                          final String itemName,
-                                         final ResourceBundle resourceBundle,
-                                         final boolean useMnemonic ) {
+                                         final ResourceBundle resourceBundle ) {
         // Fail-safe check to avoid unnecessary null pointer exceptions.
         if ( button == null ) {
             return false;
@@ -309,7 +307,7 @@ public class ButtonUtilities {
         // TODO: Switch back to requesting the key code vs. the mnemonic
         //  character, once that function returns a proper key code vs. the
         //  undefined key code (zero).
-        if ( useMnemonic ) {
+        if ( ClientProperties.getSystemType() != SystemType.MACOS ) {
             final char mnemonicCharacter = getMnemonicChar( buttonLabel );
             button.setMnemonic( mnemonicCharacter );
 
@@ -338,8 +336,7 @@ public class ButtonUtilities {
         final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
                                   ? mnemonicMarkerIndex + 1
                                   : 0;
-        //final char mnemonicLabel = key.toUpperCase( Locale.getDefault() )
-        return key.toUpperCase( new Locale( "en", "US" ) )
+        return key.toUpperCase( Locale.forLanguageTag( "en-US" ) )
                   .charAt( mnemonicIndex );
     }
 
@@ -348,8 +345,7 @@ public class ButtonUtilities {
                                               final String groupName,
                                               final String itemName,
                                               final String iconFilename,
-                                              final ResourceBundle resourceBundle,
-                                              final boolean useMnemonic ) {
+                                              final ResourceBundle resourceBundle ) {
         // Set the button icon from a JAR-resident resource, if applicable.
         setButtonIcons( button, iconFilename );
 
@@ -358,8 +354,7 @@ public class ButtonUtilities {
         return setButtonText( button,
                               groupName,
                               itemName,
-                              resourceBundle,
-                              useMnemonic );
+                              resourceBundle );
     }
 
     // Set button icons from a JAR-resident resource, if applicable.
@@ -378,8 +373,7 @@ public class ButtonUtilities {
                                               final String itemName,
                                               final String enabledIconFilename,
                                               final String disabledIconFilename,
-                                              final ResourceBundle resourceBundle,
-                                              final boolean useMnemonic ) {
+                                              final ResourceBundle resourceBundle ) {
         // Set the button icons from JAR-resident resources, if applicable.
         setButtonIcons( button, enabledIconFilename, disabledIconFilename );
 
@@ -388,8 +382,7 @@ public class ButtonUtilities {
         return setButtonText( button,
                               groupName,
                               itemName,
-                              resourceBundle,
-                              useMnemonic );
+                              resourceBundle );
     }
 
     // Set button icons from JAR-resident resources, if applicable.

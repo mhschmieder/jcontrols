@@ -30,10 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
-import com.mhschmieder.jcommons.util.SystemType;
-
 import java.io.Serial;
 import java.util.ResourceBundle;
 
@@ -48,18 +44,12 @@ public class JxRadioButtonMenuItem extends JRadioButtonMenuItem {
     @Serial
     private static final long serialVersionUID = -9_008_635_327_960_173_145L;
 
-    // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties clientProperties;
-
-    public JxRadioButtonMenuItem( final ClientProperties pClientProperties,
-                                  final String bundleName,
+    public JxRadioButtonMenuItem( final String bundleName,
                                   final String menuName,
                                   final String itemName,
                                   final Icon icon ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         try {
             initRadioButtonMenuItem( bundleName, menuName, itemName, icon );
@@ -69,41 +59,34 @@ public class JxRadioButtonMenuItem extends JRadioButtonMenuItem {
         }
     }
 
-    private final void initRadioButtonMenuItem( final String bundleName,
-                                                final String menuName,
-                                                final String itemName,
-                                                final Icon icon ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+    private void initRadioButtonMenuItem( final String bundleName,
+                                          final String menuName,
+                                          final String itemName,
+                                          final Icon icon ) {
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Set all the resources for the menu item (e.g. text, mnemonic, icon).
-        ButtonUtilities.setButtonResources( this,
-                                            menuName,
-                                            itemName,
-                                            icon,
-                                            resourceBundle,
-                                            clientProperties.systemType
-                                            != SystemType.MACOS );
+        ButtonUtilities.setButtonResources(
+                this,
+                menuName,
+                itemName,
+                icon,
+                resourceBundle );
 
         // If an accelerator is assigned, set it by platform.
         MenuUtilities.setMenuItemAccelerator( this,
                                               menuName,
                                               itemName,
-                                              resourceBundle,
-                                              clientProperties.systemType );
+                                              resourceBundle );
     }
 
-    public JxRadioButtonMenuItem( final ClientProperties pClientProperties,
-                                  final String bundleName,
+    public JxRadioButtonMenuItem( final String bundleName,
                                   final String menuName,
                                   final String itemName,
                                   final String iconFilename ) {
         // Always call the superclass constructor first!
         super();
-
-        clientProperties = pClientProperties;
 
         try {
             initRadioButtonMenuItem( bundleName,
@@ -120,25 +103,21 @@ public class JxRadioButtonMenuItem extends JRadioButtonMenuItem {
                                           final String menuName,
                                           final String itemName,
                                           final String iconFilename ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Set all the resources for the menu item (e.g. text, mnemonic, icon).
-        ButtonUtilities.setButtonResources( this,
-                                            menuName,
-                                            itemName,
-                                            iconFilename,
-                                            resourceBundle,
-                                            clientProperties.systemType
-                                            != SystemType.MACOS );
+        ButtonUtilities.setButtonResources(
+                this,
+                menuName,
+                itemName,
+                iconFilename,
+                resourceBundle );
 
         // If an accelerator is assigned, set it by platform.
         MenuUtilities.setMenuItemAccelerator( this,
                                               menuName,
                                               itemName,
-                                              resourceBundle,
-                                              clientProperties.systemType );
+                                              resourceBundle );
     }
 }

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.awt.Color;
 import java.awt.Font;
 
@@ -52,21 +50,19 @@ public class ColorButton extends JxButton {
     private static final int WIDTH_FACTOR_DEFAULT = 1;
     private static final int HEIGHT_FACTOR_DEFAULT = 1;
 
-    // Cache all of the configurable colors, for callbacks.
+    // Cache all the configurable colors, for callbacks.
     private final Color _enabledColor;
     private final Color _disabledColor;
     private final Color _enabledTextColor;
     private final Color _disabledTextColor;
 
-    public ColorButton( final ClientProperties clientProperties,
-                        final String text,
+    public ColorButton( final String text,
                         final String toolTipText,
                         final String iconFilename,
                         final Color enabledColor,
                         final Color enabledTextColor,
                         final boolean enabled ) {
-        this( clientProperties,
-              text,
+        this( text,
               toolTipText,
               iconFilename,
               enabledColor,
@@ -79,8 +75,7 @@ public class ColorButton extends JxButton {
               enabled );
     }
 
-    public ColorButton( final ClientProperties clientProperties,
-                        final String text,
+    public ColorButton( final String text,
                         final String toolTipText,
                         final String iconFilename,
                         final Color enabledColor,
@@ -92,7 +87,7 @@ public class ColorButton extends JxButton {
                         final int heightFactor,
                         final boolean enabled ) {
         // Always call the superclass constructor first!
-        super( clientProperties, text, toolTipText, iconFilename );
+        super( text, toolTipText, iconFilename );
 
         _enabledColor = enabledColor;
         _disabledColor = disabledColor;

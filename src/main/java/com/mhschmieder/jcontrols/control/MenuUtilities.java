@@ -30,6 +30,7 @@
  */
 package com.mhschmieder.jcontrols.control;
 
+import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.SystemType;
 
 import java.util.MissingResourceException;
@@ -56,8 +57,7 @@ public class MenuUtilities {
     public static void setMenuItemAccelerator( final JCheckBoxMenuItem menuItem,
                                                final String menuName,
                                                final String itemName,
-                                               final ResourceBundle resourceBundle,
-                                               final SystemType systemType ) {
+                                               final ResourceBundle resourceBundle ) {
         // Fail-safe check to avoid unnecessary null pointer exceptions.
         if ( menuItem == null ) {
             return;
@@ -67,8 +67,7 @@ public class MenuUtilities {
         final KeyStroke acceleratorKeyStroke
                 = getAcceleratorKeyStroke( menuName,
                                            itemName,
-                                           resourceBundle,
-                                           systemType );
+                                           resourceBundle );
         if ( acceleratorKeyStroke != null ) {
             menuItem.setAccelerator( acceleratorKeyStroke );
         }
@@ -77,8 +76,7 @@ public class MenuUtilities {
     // If an accelerator is assigned, get it from a resource bundle.
     private static KeyStroke getAcceleratorKeyStroke( final String menuName,
                                                       final String itemName,
-                                                      final ResourceBundle resourceBundle,
-                                                      final SystemType systemType ) {
+                                                      final ResourceBundle resourceBundle ) {
         // There must always be both a menu name and an item name for each menu
         // item, in order to find its accelerator from the resource bundle.
         if ( ( menuName == null ) || menuName.isEmpty() || ( itemName == null )
@@ -87,13 +85,14 @@ public class MenuUtilities {
         }
 
         // Composite the menu item name from the menu and item names.
-        final String menuItemName = menuName + "." + itemName; //$NON-NLS-1$
+        final String menuItemName = menuName + "." + itemName;
 
         // Generate the resource lookup key for the menu item accelerator.
-        final String resourceKey = menuItemName + ".accelerator" //$NON-NLS-1$
-                                   + ( SystemType.MACOS.equals( systemType )
-                                       ? ".mac"
-                                       : "" ); //$NON-NLS-1$ //$NON-NLS-2$
+        final String resourceKey
+                = menuItemName + ".accelerator"
+                  + ( ClientProperties.getSystemType() == SystemType.MACOS
+                      ? ".mac"
+                      : "" );
 
         try {
             // :NOTE: Not all menu items have accelerators, so we have to check
@@ -120,8 +119,7 @@ public class MenuUtilities {
     public static void setMenuItemAccelerator( final JMenuItem menuItem,
                                                final String menuName,
                                                final String itemName,
-                                               final ResourceBundle resourceBundle,
-                                               final SystemType systemType ) {
+                                               final ResourceBundle resourceBundle ) {
         // Fail-safe check to avoid unnecessary null pointer exceptions.
         if ( menuItem == null ) {
             return;
@@ -131,8 +129,7 @@ public class MenuUtilities {
         final KeyStroke acceleratorKeyStroke
                 = getAcceleratorKeyStroke( menuName,
                                            itemName,
-                                           resourceBundle,
-                                           systemType );
+                                           resourceBundle );
         if ( acceleratorKeyStroke != null ) {
             menuItem.setAccelerator( acceleratorKeyStroke );
         }
@@ -142,8 +139,7 @@ public class MenuUtilities {
     public static void setMenuItemAccelerator( final JRadioButtonMenuItem menuItem,
                                                final String menuName,
                                                final String itemName,
-                                               final ResourceBundle resourceBundle,
-                                               final SystemType systemType ) {
+                                               final ResourceBundle resourceBundle ) {
         // Fail-safe check to avoid unnecessary null pointer exceptions.
         if ( menuItem == null ) {
             return;
@@ -153,8 +149,7 @@ public class MenuUtilities {
         final KeyStroke acceleratorKeyStroke
                 = getAcceleratorKeyStroke( menuName,
                                            itemName,
-                                           resourceBundle,
-                                           systemType );
+                                           resourceBundle );
         if ( acceleratorKeyStroke != null ) {
             menuItem.setAccelerator( acceleratorKeyStroke );
         }

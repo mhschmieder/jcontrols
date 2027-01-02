@@ -30,11 +30,10 @@
  */
 package com.mhschmieder.jcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.io.Serial;
 
 import javax.swing.JMenuBar;
 
@@ -43,18 +42,16 @@ public class JxMenuBar extends JMenuBar {
     /**
      *
      */
+    @Serial
     private static final long serialVersionUID = -6016060768634838520L;
-    // Cache the Client Properties (System Type, Locale, etc.).
-    protected ClientProperties _clientProperties;
+
     // Keep a cached copy of the global rendering hints.
     private RenderingHints _renderingHints;
 
     // Default constructor
-    protected JxMenuBar( final ClientProperties clientProperties ) {
+    protected JxMenuBar( ) {
         // Always call the superclass constructor first!
         super();
-
-        _clientProperties = clientProperties;
     }
 
     // Override the repaint callback function, so we can force rendering hints.

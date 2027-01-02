@@ -32,7 +32,6 @@ package com.mhschmieder.jcontrols.control;
 
 import java.text.FieldPosition;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 import javax.swing.JTextField;
 
@@ -126,10 +125,10 @@ public class NumberEditor extends JTextField {
      *                                    to parse
      */
     @SuppressWarnings( "nls" )
-    private final void initTextField( final int minimumFractionDigitsFormat,
-                                      final int maximumFractionDigitsFormat,
-                                      final int minimumFractionDigitsParse,
-                                      final int maximumFractionDigitsParse ) {
+    private void initTextField( final int minimumFractionDigitsFormat,
+                                final int maximumFractionDigitsFormat,
+                                final int minimumFractionDigitsParse,
+                                final int maximumFractionDigitsParse ) {
         // This column initialization hack is necessary to secure the desired
         // size for the display area of the Text Field.
         setColumns( 0 );
@@ -139,8 +138,7 @@ public class NumberEditor extends JTextField {
         }
 
         // Initialize the Number Formatters, using the host's default Locale.
-        initNumberFormatters( Locale.getDefault(),
-                              minimumFractionDigitsFormat,
+        initNumberFormatters( minimumFractionDigitsFormat,
                               maximumFractionDigitsFormat,
                               minimumFractionDigitsParse,
                               maximumFractionDigitsParse );
@@ -160,8 +158,6 @@ public class NumberEditor extends JTextField {
      * initialization method that resets precision to what is preferred in the
      * context of that tighter scope. These defaults are fairly common ones.
      *
-     * @param locale                      The locale to use for number
-     *                                    formatting purposes
      * @param minimumFractionDigitsFormat The minimum number of fraction digits
      *                                    to be shown
      * @param maximumFractionDigitsFormat The maximum number of fraction digits
@@ -171,15 +167,14 @@ public class NumberEditor extends JTextField {
      * @param maximumFractionDigitsParse  The maximum number of fraction digits
      *                                    to parse
      */
-    private final void initNumberFormatters( final Locale locale,
-                                             final int minimumFractionDigitsFormat,
+    private final void initNumberFormatters( final int minimumFractionDigitsFormat,
                                              final int maximumFractionDigitsFormat,
                                              final int minimumFractionDigitsParse,
                                              final int maximumFractionDigitsParse ) {
         // Cache the number formats so that we don't have to get information
         // about locale from the OS each time we format a number.
-        numberFormat = NumberFormat.getNumberInstance( locale );
-        numberParse = ( NumberFormat ) numberFormat.clone();
+        numberFormat = NumberFormat.getNumberInstance();
+        numberParse = NumberFormat.getNumberInstance();
 
         // Set the precision for floating-point text formatting.
         numberFormat.setMinimumFractionDigits( minimumFractionDigitsFormat );
